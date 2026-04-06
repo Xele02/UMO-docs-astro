@@ -1,0 +1,46 @@
+{
+    "settings":
+    {
+        "id":4017,
+        "name":"\u7B2C17\u56DE\u30DF\u30B9\u30DE\u30AF\u30ED\u30B9\u30B3\u30F3\u30C6\u30B9\u30C8",
+        "ranking_name":"\u30B9\u30B3\u30A2\u30E9\u30F3\u30AD\u30F3\u30B0",
+        "name_for_api":"score_ranking_4017",
+        "ranking_start":1539669600,
+        "ranking_end":1539864000,
+        "ranking_end2":1539867600,
+        "reward_start":1539871200,
+        "reward_end":1540479599,
+        "reward_end2":1540479599,
+        "ranking_reward_scene":40001,
+        "month_odd":0,
+        "day_group":2,
+        "save_idx":3,
+        "extream_open":1,
+        "ranking_support":1,
+        "free_music":"413",
+        "key_prefix":"event_score_reward_m0_d2_",
+        "ranking_threshold":[
+            1,
+            50,
+            100,
+            500,
+            1000]
+    },
+    "int_params":
+    {
+        "ranking_point_max":99999999
+    },
+    "string_params":
+    {
+    },
+    "ADPFKHEMNBL":
+    [
+        {"id":1, "v1":30, "v2":50},
+        {"id":2, "v1":30, "v2":50},
+        {"id":3, "v1":30, "v2":50},
+        {"id":4, "v1":30, "v2":50},
+        {"id":5, "v1":30, "v2":50}
+    ],
+    "rewards":[],
+    "players_results":[]
+}

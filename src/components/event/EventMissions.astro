@@ -1,0 +1,57 @@
+---
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import ItemLink from '@components/item/ItemLink/Component';
+import { ItemLinkType } from '@components/item/ItemLink/helpers_client2';
+import type { EventDatabases, EventMissionsProps } from './helpers_client';
+
+
+
+export interface Props<T extends EventDatabases = "event_collections"> extends EventMissionsProps<T> {}
+
+const { database, data, pageData, eventIdx } = Astro.props;
+
+
+---
+
+
+<ul>
+{data.sort((a, b) => (a.order) - (b.order )).map((c, idx) => {
+  return (<li><span class="inline_item_image">{c.link_quest_id ? <span class="next_icon">⤷</span> : ""} {c.enabled != 2 ? "[Disabled] ":""}<DatabaseValue database_name={database} path="[].quests[].desc" indexes={[eventIdx, idx]} pageData={pageData} /> <ItemLink id={c.item_id} pageData={pageData} type={ItemLinkType.Image} />x<DatabaseValue database_name={database} path="[].quests[].item_count" indexes={[eventIdx, idx]} pageData={pageData} /></div><br/>
+      {c.opened_at ? <frag>Start : <DatabaseValue database_name={database} path="[].quests[].opened_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></frag>: ""}
+      {c.close_at ? <frag>End : <DatabaseValue database_name={database} path="[].quests[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></frag>: ""}
+    <details>
+    <summary>More...</summary>
+    <ul>
+      {c.desc_balloon ? <li>Desc balloon : <DatabaseValue database_name={database} path="[].quests[].desc_balloon" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      <li>Enabled : <DatabaseValue database_name={database} path="[].quests[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>LMPPENOILPF : <DatabaseValue database_name={database} path="[].quests[].LMPPENOILPF" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>id : <DatabaseValue database_name={database} path="[].quests[].id" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>type : <DatabaseValue database_name={database} path="[].quests[].type" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      {c.group ? <li>group : <DatabaseValue database_name={database} path="[].quests[].group" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      <li>Target Music Type : <DatabaseValue database_name={database} path="[].quests[].target_music_type" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Music Condition Id : <DatabaseValue database_name={database} path="[].quests[].target_music_condition_id" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Difficulty Type : <DatabaseValue database_name={database} path="[].quests[].target_difficulty_type" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Unit Type : <DatabaseValue database_name={database} path="[].quests[].target_unit_type" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Unit Condition Id : <DatabaseValue database_name={database} path="[].quests[].target_unit_condition_id" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Unit Condition Value : <DatabaseValue database_name={database} path="[].quests[].target_unit_condition_value" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Clear Type : <DatabaseValue database_name={database} path="[].quests[].target_clear_type" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Clear Condition Id : <DatabaseValue database_name={database} path="[].quests[].target_clear_condition_id" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Clear Condition Value : <DatabaseValue database_name={database} path="[].quests[].target_clear_condition_value" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Target Clear Count : <DatabaseValue database_name={database} path="[].quests[].target_clear_count" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      {c.target_next_music ? <li>Target Next Music : <DatabaseValue database_name={database} path="[].quests[].target_next_music" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      {c.OOLNFBFBONH ? <li>Target Next Music : <DatabaseValue database_name={database} path="[].quests[].OOLNFBFBONH" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      {c.JAFIPGKNCAA ? <li>Target Next Music : <DatabaseValue database_name={database} path="[].quests[].JAFIPGKNCAA" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      {c.JJALDEPKCIJ ? <li>Target Next Music : <DatabaseValue database_name={database} path="[].quests[].JJALDEPKCIJ" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      {c.HJNLDPMJFLB ? <li>Target Next Music : <DatabaseValue database_name={database} path="[].quests[].HJNLDPMJFLB" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
+      <li>Item Id : <DatabaseValue database_name={database} path="[].quests[].item_id" indexes={[eventIdx, idx]} pageData={pageData} /><ItemLink id={c.item_id} pageData={pageData} type={ItemLinkType.Image} /></li>
+      <li>Item Count : <DatabaseValue database_name={database} path="[].quests[].item_count" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Slt : <DatabaseValue database_name={database} path="[].quests[].slt" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      <li>Slt2 : <DatabaseValue database_name={database} path="[].quests[].slt2" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      {c.link_quest_id && c.link_quest_id != 0 ? <li>Link quest : <DatabaseValue database_name={database} path="[].quests[].link_quest_id" indexes={[eventIdx, idx]} pageData={pageData} /></li>:""}
+      <li>Order : <DatabaseValue database_name={database} path="[].quests[].order" indexes={[eventIdx, idx]} pageData={pageData} /></li>
+      {c.is_limited !== undefined ? (<li>Is Limited : {c.is_limited ? "True" : "False"}</li>) : ""}
+    </ul>
+    </details></li>)
+})}
+</ul>
+

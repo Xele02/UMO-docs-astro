@@ -1,0 +1,88 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+//import { TranslatedStringHepler } from "@components/language/TranslatedString/helpers_server";
+import { ErrorDisplay } from "@components/PageContext";
+
+/*const testsDef:{[key:string]:HelperDef} = {
+    TranslatedString1: {
+        helper: new TranslatedStringHepler({ id: "diva_02", bank: "master", language: "fr" }),
+        reactElem:"TranslatedString",
+        astroElem:TranslatedStringAstro
+    },
+    TranslatedString2: {
+        helper: new TranslatedStringHepler({ id: "diva_01", bank: "master", language: "fr" }),
+        reactElem:"TranslatedString",
+        astroElem:TranslatedStringAstro
+    },
+    TranslatedString3: {
+        helper: new TranslatedStringHepler({ id: "profile_diva002_favorite", bank: "common", language: "fr" }),
+        reactElem:"TranslatedString",
+        astroElem:TranslatedStringAstro
+    },
+    TranslatedString4: {
+        helper: new TranslatedStringHepler({ id: "diva_01", bank: "master", language: "jp" }),
+        reactElem:"TranslatedString",
+        astroElem:TranslatedStringAstro
+    },
+};
+
+const testList = [
+    {
+        title:"TranslatedString",
+        list:
+        [
+            {
+                title:"One value",
+                tests:[
+                    new Test([
+                        testsDef.TranslatedString1
+                    ]),
+                    new Test([
+                        testsDef.TranslatedString2
+                    ]),
+                    new Test([
+                        testsDef.TranslatedString3
+                    ]),
+                    new Test([
+                        testsDef.TranslatedString4
+                    ])
+                ]
+            },
+            {
+                title:"Multiple values",
+                tests:[
+                    new Test([
+                        testsDef.TranslatedString1,
+                        testsDef.TranslatedString2,
+                        testsDef.TranslatedString3,
+                        testsDef.TranslatedString4
+                    ]),
+                ]
+            }
+        ]
+    }
+]*/
+
+---
+<StarlightPage frontmatter={{ title: "Unit Tests"}}>
+
+<ErrorDisplay />
+
+<!-- {testList.map(tests => {
+    return (
+        <Fragment>
+        <h2>{tests.title}</h2>
+        {
+            tests.list.map((subTests) => {                
+                return (
+                <Fragment><h3>{subTests.title}</h3>
+                {subTests.tests.map(test => <TestDisplay test={test} />)}
+                </Fragment>
+                )
+            })
+        }
+        </Fragment>
+    )
+})} -->
+
+</StarlightPage>

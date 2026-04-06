@@ -1,0 +1,45 @@
+---
+import { DivasList, pageDataDivaListSpec } from './Component.tsx'
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer} from '@components/pagedatabuilder/helpers_client';
+import type { DeepType } from '@components/helpers_client';
+import type { PageDataDatabase } from '@components/database/helpers_client';
+
+export const _pageDataValid = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("diva", "CDENCMNHNGA[].AHHJLDLAPAN")
+)
+export const pageDataDivaFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(pageDataDivaListSpec)
+    .addBuilder(_pageDataValid)
+    .addFlag("DivaFilterList"))
+type PageDataDivaFilterList = PageDataSpecBuilderInfer<typeof pageDataDivaFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataDivaFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+const isValid = (divaInfo:DeepType<PageDataSpecBuilderInfer<typeof _pageDataValid>, "database.diva.CDENCMNHNGA[]">) =>
+{
+    return divaInfo && (!Astro.props.ids || Astro.props.ids.includes(divaInfo.AHHJLDLAPAN));
+}
+
+const hydrate = Astro.props.hydrate || false;
+
+const divaList = Astro.props.pageData.database.diva.CDENCMNHNGA.filter(c => c && isValid(c)).map(d => d.AHHJLDLAPAN);
+
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataDivaListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataDivaListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataDivaListSpec)
+        .addArrayFilter("database.diva.CDENCMNHNGA",  (data:DeepType<PageDataDatabase<["diva"]>, "database.diva.CDENCMNHNGA[]">, _:number) => divaList.includes(data.AHHJLDLAPAN))
+    filteredPageData = pageDataDivaListSpec2.filter(filteredPageData);
+}
+
+---
+{hydrate && <DivasList ids={divaList} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <DivasList ids={divaList} pageData={filteredPageData} hydrate={hydrate} />}

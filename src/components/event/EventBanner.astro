@@ -1,0 +1,14 @@
+---
+
+export interface Props{
+    id:number;
+}
+
+const { id } = Astro.props;
+
+
+
+---
+<div style={ {overflow:"hidden"} }>
+    <img style={ {marginTop:"-90px", marginBottom:"-70px", width:"256px", height:"256px"} } src={"/data/images/event/banner/"+id.toString().padStart(4, '0')+".png"} loading="lazy" />
+</div>

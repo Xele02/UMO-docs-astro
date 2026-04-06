@@ -1,0 +1,59 @@
+---
+import { _NKGPGMOHAFMDbSchemaPartial } from '@data/json/database/epi_item/epi_item.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import { EpisodeItemsList, pageDataEpisodeItemsSpec } from './Component';
+
+export const _pageDataDatabaseValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("epi_item", "CDENCMNHNGA[].PPFNGGCBJKC"))
+type PageDataDatabaseValid = PageDataSpecBuilderInfer<typeof _pageDataDatabaseValidSpec>
+
+export const pageDataEpisodeItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataDatabaseValidSpec)
+    .addBuilder(pageDataEpisodeItemsSpec)
+    .addFlag("EpisodeItemsFilterList"))
+type PageDataEpisodeItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataEpisodeItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataEpisodeItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataDatabaseValid, "database.epi_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PPFNGGCBJKC && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["epi_item"])
+    .then(b => b.addSlugData("episodeitem"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                epi_item:{
+                    CDENCMNHNGA:data.database?.epi_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _NKGPGMOHAFMDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.epi_item.CDENCMNHNGA.filter(c => c && isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <EpisodeItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <EpisodeItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

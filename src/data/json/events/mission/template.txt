@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "id": 2005,
+    "name": "---",
+    "ranking_name": "",
+    "name_for_api": "mission_ranking_2005",
+    "desc": "---",
+    "ranking_start": -1,
+    "ranking_end": -1,
+    "EHHFFKAFOMC": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
+    "inventory_end_date": -1,
+    "ranking_reward_scene": -1,
+    "DPJCFLKFEPN": -1,
+    "item_type": -1,
+    "EKJFNHHKBPL": -1,
+    "month_odd": -1,
+    "day_group": -1,
+    "save_idx": -1,
+    "ranking_support": 0,
+    "extream_open": 1,
+    "lb": "",
+    "key_prefix": "---",
+    "NJKIMJAFCPC": -1,
+    "ranking_threshold": [
+      1,
+      100,
+      500,
+      1000
+    ],
+    "start_adventure_id": -1,
+    "end_adventure_id": -1,
+    "help_ids": [
+      2001,
+      2002
+    ],
+    "songs": [
+    ],
+    "drops": [
+    ],
+    "play_cost": [
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "BKBEPOFJOJG": [
+    ],
+    "HEABAENHIDE": [
+    ],
+    "EPHAKDAPAHE": [
+    ]
+  },
+  "total_rewards": [
+  ],
+  "quests": [
+  ],
+  "event_music": [
+  ],
+  "missions": [
+  ],
+  "missions_cond": [
+  ],
+  "missions_set": [
+  ],
+  "FHDCGHEKJLL": [
+  ],
+  "JFJJOCODMIB": [
+  ],
+  "episode_bonus_info": [
+  ],
+  "ADPFKHEMNBL": [
+  ],
+  "MBHDIJJEOFL": [
+  ],
+  "banner_info": [
+  ],
+  "int_params": {
+    "ranking_point_max": -1,
+    "reset_disable": -1,
+    "fail_point_disable": -1,
+    "lucky_disable": -1,
+    "decoration_award_coef": -1,
+    "decoration_item_id": -1,
+    "gacha_box_event_id": -1,
+    "event_prologue_achv_item_id": -1,
+    "event_epilogue_achv_item_id": -1,
+    "new_episode_mver": -1,
+    "new_episode_help_pict_id": -1
+  },
+  "string_params": {
+    "event_prologue_achv_key": "---",
+    "event_epilogue_achv_key": "---",
+    "total_reward_feature_option": "---"
+  }
+}

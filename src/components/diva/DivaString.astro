@@ -1,0 +1,11 @@
+---
+import TranslatedString from "@components/language/TranslatedString/Component";
+import type { TranslatedStringDataInput } from "@components/language/TranslatedString/helpers_client";
+
+export type Props<T extends TranslatedStringDataInput> = T
+
+// const { id, bank, textId } = Astro.props;
+// const id = divaId.toString().padStart(2, '0');
+// const str = props.id.replace("##ID##", id);
+---
+<TranslatedString {...Astro.props} />

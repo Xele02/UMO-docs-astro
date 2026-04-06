@@ -1,0 +1,66 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { getCollection } from 'astro:content';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import TranslatedTextTable from '@components/language/TranslatedTextTable/Component.astro';
+import type { Languages } from '@components/PageContext';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import SNSCharaImage from '@components/sns/SNSCharaImage/Component'
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataSnsCharaImageSpec } from '@components/sns/SNSCharaImage/helpers_client';
+
+
+export async function getStaticPaths() {
+  const charas = await getCollection('sns_chara_db');
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["sns_chara"].build())//.addSlugData("sns_chara")
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["sns"])
+    .addLanguage(["snsDb_text"])
+    .addBuilder(pageDataSnsCharaImageSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return charas.map(s =>
+    ({
+      params:{id:getSlugParam("sns_chara", s.data.IDELKEKDIFD, pageData)},
+      props:{id:s.data.IDELKEKDIFD, pageData:pageData2}
+    })
+  )
+}
+
+const { id:charaId, pageData } = Astro.props;
+const charaIdx = charaId - 1;
+
+const charaData = pageData.database.sns.KHCACDIKJLG[charaIdx];
+const charaName = pageData.language.snsDb_text.jp["chara_name_"+(charaIdx).toString().padStart(4, '0')+"_txt"];
+const col = pageData.database.sns.LOCEHOMKJEI.find(c => c.PPFNGGCBJKC == charaData.HEHKNMCDBJJ)?.DOKKMMFKLJI || 0;
+
+const txt_data = [{
+    name:"Name",
+    id:"chara_name_"+charaIdx.toString().padStart(4, '0')+"_txt",
+    bank:"snsDb_text"
+}] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+---
+<StarlightPage frontmatter={{title:charaName+charaData.HAPAFECPFEK}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-140px', right:'-50px', width:'40%'}}><SNSCharaImage id={charaId} pageData={pageData} /></div></div>
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Serie : <DatabaseValue pageData={pageData} database_name="sns" path={"KHCACDIKJLG[].CPKMLLNADLJ"} indexes={[charaIdx]} /></li>
+    <li>Color : <DatabaseValue pageData={pageData} database_name="sns" path={"KHCACDIKJLG[].HEHKNMCDBJJ"} indexes={[charaIdx]} /> <span style={ {backgroundColor:"#"+col} }>#{col}</span></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:{language:Languages}) => <TranslatedTextTable pageData={pageData} data={txt_data.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>
+

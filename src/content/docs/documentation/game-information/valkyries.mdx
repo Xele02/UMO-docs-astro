@@ -1,0 +1,16 @@
+---
+title: Valkyries
+sidebar:
+    order: 2
+---
+
+import { ErrorDisplay } from '@components/PageContext'
+import ValkyriesList from '@components/valkyrie/ValkyrieFilterList/Component.astro'
+import { UniqueTooltip } from '@components/tooltip/Tooltip'
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server'
+import { slugSpecBuilder } from '@components/route_helpers_client';
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<ValkyriesList hydrate={true} pageData={await new PageDataBuilder().addDatabaseData(["valkyrie"]).then(b => b.addLanguageData({"master":["jp"]})).then(b => b.addSpec(slugSpecBuilder["valkyrie"].build())).then(b => b.build())} />

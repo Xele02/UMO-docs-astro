@@ -1,0 +1,51 @@
+---
+import { reportError } from '@components/PageContext';
+import DivaStatsTableRow, { pageDataDivaStatsTableRowSpec } from './DivaStatsTableRow.astro';
+import type { EPPOHFLMDBCDbSchema } from '@data/json/database/diva/diva.schema';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const pageDataDivaStatsTableRowsSpec = (
+  new PageDataSpecBuilder()
+  .addBuilder(pageDataDivaStatsTableRowSpec)
+  .addDatabaseDeepPick("diva", "AGNCAAFGLBE")
+  .addFlag("DivaStatsTableRows"));
+type PageDataDivaStatsTableRows = PageDataSpecBuilderInfer<typeof pageDataDivaStatsTableRowsSpec>
+
+export interface Props {
+    values_list?:number[],
+    divaId:number,
+    pageData:PageDataDivaStatsTableRows
+}
+
+const { values_list, divaId, pageData } = Astro.props;
+
+const data_db = pageData.database.diva;
+const divaIdx = divaId - 1;
+
+const valueDb = data_db.AGNCAAFGLBE;
+if(!valueDb)
+    reportError('Missing database value AGNCAAFGLBE in path data.database.diva.AGNCAAFGLBE');
+
+if(!data_db.CDENCMNHNGA[divaIdx].CMCKNKKCNDK)
+    reportError('Missing diva datas data.database.diva.CDENCMNHNGA.['+divaIdx+'].CMCKNKKCNDK');
+
+const maxLevels = valueDb || 0;
+
+const stats = data_db.CDENCMNHNGA[(divaId - 1)].CMCKNKKCNDK;
+var prev:EPPOHFLMDBCDbSchema | undefined = undefined;
+
+const levelList = stats.sort((keyA, keyB) => (keyA.ANAJIAENLNB || 0) - (keyB.ANAJIAENLNB || 0)).map((k, idx) => {
+    const _p = prev;
+    const lvl = k.ANAJIAENLNB || 0;
+    if(!values_list || values_list.includes(lvl))
+      prev = k;
+    if(lvl <= maxLevels && (!values_list || values_list.includes(lvl)))
+      return {data:k, prevData:_p, idx:idx}
+    else
+      return undefined;
+}).filter(c => c !== undefined)
+
+---
+{
+levelList.map(c => <DivaStatsTableRow data={c.data} prevData={c.prevData} idx={c.idx} divaId={divaId} pageData={pageData} />)
+}

@@ -1,0 +1,75 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import UcItemImage from '@components/ucitem/UcItemImage/Component';
+import { getUcItemImageUrl, pageDataUcItemImageSpec } from '@components/ucitem/UcItemImage/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["ucitem"].build())
+    .then(b => b.addDatabaseData(["uc_item"]))
+    .then(b => b.build());
+    
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["uc_item"])
+    .addLanguage(["master"])
+    .addBuilder(pageDataUcItemImageSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.uc_item.CDENCMNHNGA.map(s =>
+    ({
+      params:{id:getSlugParam("ucitem", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+//const growItemData = pageData.database.grow_item.CDENCMNHNGA[id - 1];
+//const id4 = id.toString().padStart(4, '0');
+const itemName = pageData.language.master.jp["vc_0003"];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"vc_0003",
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"vc_dsc_0003",
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+const ogImage = Astro.site + getUcItemImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:itemName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><UcItemImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="uc_item" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Rarity : <DatabaseValue database_name="uc_item" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Value : <DatabaseValue database_name="uc_item" path={`CDENCMNHNGA[].JBGEEPFKIGG`} indexes={[id - 1]} pageData={pageData} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

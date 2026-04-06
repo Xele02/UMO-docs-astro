@@ -1,0 +1,23 @@
+---
+title: Divas
+sidebar:
+    order: 1
+---
+
+import { ErrorDisplay } from '@components/PageContext'
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import { UniqueTooltip } from '@components/tooltip/Tooltip'
+import DivaFilterList from '@components/diva/DivasFilterList/Component.astro'
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server'
+import { slugSpecBuilder } from '@components/route_helpers_client';
+
+export const pageData = await new PageDataBuilder().addDatabaseData(["diva"]).then(b => b.addSpec(slugSpecBuilder["diva"].build())).then(b => b.build());
+ 
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+The game has 10 playable characters comming from 4 Macross series.
+
+Max levels : <DatabaseValue database_name="diva" path="AGNCAAFGLBE" pageData={pageData} />
+
+<DivaFilterList pageData={pageData} hydrate={true} />

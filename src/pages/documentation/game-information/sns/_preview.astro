@@ -1,0 +1,19 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server"
+import { getUrl, removeHtmlTags } from "@components/route_helpers_client";
+
+
+const pageData = await new PageDataBuilder().addDatabaseData(["sns"])
+    .then(b => b.build());
+
+const roomList = pageData.database.sns.NPKPBDIDBBG.filter(r => r != undefined)
+    .map(r => ({name:removeHtmlTags(r.OPFGFINHFCE), id:r.MALFHCHNEFN, url:getUrl("sns_room", r.MALFHCHNEFN, pageData)}))
+
+---
+<section class="row">
+{roomList.map(r => (
+    <article class="col col--5 margin-bottom--lg">
+    <a href={r.url}>{r.name}</a>
+    </article>
+))}
+</section>

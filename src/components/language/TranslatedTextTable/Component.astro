@@ -1,0 +1,29 @@
+---
+import { getTranslatedTextTableData, type TranslatedTextTableCompProps } from './helpers_client'
+import type { TranslatedTextTableRowProps, TranslatedTextTableRowPropsArray } from './Row/helpers_client';
+import TranslatedTextTableRow from './Row/Component.astro'
+
+export type Props<T extends TranslatedTextTableRowPropsArray = TranslatedTextTableRowProps<"menu","fr">[]> = TranslatedTextTableCompProps<T>
+const data = getTranslatedTextTableData(Astro.props);
+---
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>String Id</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+{data.data.map((k) => (
+    <TranslatedTextTableRow {...k}>
+        <fragment slot={Astro.slots.has('link') ? "link" : "ignore_link"}>
+            {async (context:any) => (<Fragment set:html={await Astro.slots.render('link', [context])} />)}
+        </fragment>
+        <fragment slot={Astro.slots.has('string') ? "string" : "ignore_string"}>
+            {async (context:any) => (<Fragment set:html={await Astro.slots.render('string', [context])} />)}
+        </fragment>
+    </TranslatedTextTableRow>
+))}
+</tbody>
+</table>

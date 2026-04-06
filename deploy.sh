@@ -1,0 +1,1 @@
+rsync -avLK --delete dist/ ../../umo-docusaurus/build/

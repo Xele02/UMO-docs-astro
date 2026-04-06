@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import MedalsFilterList, { pageDataMedalsFilterListSpec } from "@components/medal/MedalsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataMedalsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.medal.CDENCMNHNGA.filter(c => c.PLALNIIBLOF == 2).map(c => c.PPFNGGCBJKC);
+
+---
+
+<MedalsFilterList ids={ids} pageData={pageData} hydrate={false} />

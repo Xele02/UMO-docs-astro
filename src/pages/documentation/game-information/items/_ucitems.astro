@@ -1,0 +1,15 @@
+---
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import UcItemsFilterList, { pageDataUcItemsFilterListSpec } from "@components/ucitem/UcItemsFilterList/Component.astro";
+
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataUcItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.uc_item.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<UcItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

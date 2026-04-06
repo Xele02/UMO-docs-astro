@@ -1,0 +1,120 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import EpisodeImage from '@components/episode/EpisodeImage/Component';
+import { getEpisodeImageUrl } from '@components/episode/EpisodeImage/helpers_client';
+import FbValue from '@components/database/FbValue/Component.astro';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import ItemLink from '@components/item/ItemLink/Component.astro';
+import { pageDataItemLinkSpec } from '@components/item/ItemLink/helpers_client';
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
+import { getItemId } from '@components/item/herlper_client';
+import SceneList, { pageDataSceneFilterListSpec } from '@components/scene/SceneFilterList/Component.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["episode"].build())
+    .then(b => b.addDatabaseData(["episode"]))
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataSceneFilterListSpec)
+    .addBuilder(pageDataItemLinkSpec)
+    .addBuilder(pageDataGameVersionSpec)
+    .addDatabase(["episode"])
+    .addFb(["episode"])
+    .addLanguage(["master"])
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+
+  return pageData.database.episode.BBAJKJPKOHD.filter(c => c.PPEGAKEIEGM == 2).map(s =>
+    ({
+      params:{id:getSlugParam("episode", s.KELFCMEOPPM, pageData)},
+      props:{id:s.KELFCMEOPPM, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+const id4 = id.toString().padStart(4, '0');
+const itemName = pageData.language.master.jp["ep_nm_"+id4];
+const textsData = [
+  {
+    name:"Name",
+    id:"ep_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"ep_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+const ogImage = Astro.site + getEpisodeImageUrl({id:id});
+
+const stepId = pageData.database.episode.BBAJKJPKOHD[id - 1].IOFHEGJPHKG;
+const rewards = pageData.database.episode.BBAJKJPKOHD[id - 1].HHJGBJCIFON.map(d => pageData.database.episode.LFAAEPAAEMB[d - 1]);
+
+const scenes = pageData.database.scene.CDENCMNHNGA.filter(c => c.PPEGAKEIEGM == 2 && c.KELFCMEOPPM == id);
+
+---
+<StarlightPage frontmatter={{title:itemName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><EpisodeImage id={id} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="episode" path={"BBAJKJPKOHD[].KELFCMEOPPM"} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Version : <FbValue database_name="episode" path={`BHHFEPOGOIG[].OFMGALJGDAO`} indexes={[id - 1]} pageData={pageData} /><GameVersion pageData={pageData} version={pageData.fb.episode.BHHFEPOGOIG[id - 1].OFMGALJGDAO} /></li>
+    <li>Steps Id : <DatabaseValue database_name="episode" path={`BBAJKJPKOHD[].IOFHEGJPHKG`} indexes={[id - 1]} pageData={pageData} />
+        <ul>
+            <li>Count : <DatabaseValue database_name="episode" path={`KODIKHBMBBJ[].FGOGPCMHPIN`} indexes={[stepId - 1]} pageData={pageData} /></li>
+            <li>Points : <DatabaseValue database_name="episode" path={`KODIKHBMBBJ[].JENFHJDFFAD`} indexes={[stepId - 1]} pageData={pageData} /></li>
+        </ul>
+    </li>
+    <li>Order : <DatabaseValue database_name="episode" path={`BBAJKJPKOHD[].EILKGEADKGH`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Count : <DatabaseValue database_name="episode" path={`BBAJKJPKOHD[].FGOGPCMHPIN`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Rewards Id : <DatabaseValue database_name="episode" path={`BBAJKJPKOHD[].HHJGBJCIFON`} indexes={[id - 1]} pageData={pageData} />
+        <table>
+            <tr><th>ItemId</th><th>IsVc</th><th>Count</th></tr>
+            {rewards.map((c, idx) => (
+              <tr>
+                <td class="inline_item_image">
+                  <DatabaseValue database_name="episode" path={`LFAAEPAAEMB[].KIJAPOFAGPN`} indexes={[pageData.database.episode.BBAJKJPKOHD[id - 1].HHJGBJCIFON[idx] - 1]} pageData={pageData} />
+                  <ItemLink pageData={pageData} id={getItemId(0, "", c.KIJAPOFAGPN)} type={ItemLinkType.Image} />
+                </td>
+                <td>
+                  <DatabaseValue database_name="episode" path={`LFAAEPAAEMB[].MFKJAOLIPMA`} indexes={[pageData.database.episode.BBAJKJPKOHD[id - 1].HHJGBJCIFON[idx] - 1]} pageData={pageData} />
+                </td>
+                <td>
+                  <DatabaseValue database_name="episode" path={`LFAAEPAAEMB[].JDLJPNMLFID`} indexes={[pageData.database.episode.BBAJKJPKOHD[id - 1].HHJGBJCIFON[idx] - 1]} pageData={pageData} />
+                </td>
+              </tr>))}
+        </table>
+    </li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h3>Scenes</h3>
+
+<SceneList ids={scenes.map(d => d.BCCHOBPJJKE)} pageData={pageData} hydrate={false} />
+
+</StarlightPage>

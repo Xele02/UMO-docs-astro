@@ -1,0 +1,46 @@
+---
+import type { PageDataDatabase } from '@components/database/helpers_client';
+import { pageDataValkyriesListSpec, ValkyriesList } from './Component.tsx'
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("valkyrie", "CDENCMNHNGA[].PPEGAKEIEGM")
+    .addDatabaseDeepPick("valkyrie", "CDENCMNHNGA[].GPPEFLKGGGJ"))
+export const pageDataValkyrieFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataValkyriesListSpec)
+    .addFlag("ValkyrieFilterList"))
+type PageDataValkyrieFilterList = PageDataSpecBuilderInfer<typeof pageDataValkyrieFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataValkyrieFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+type Valid = DeepType<PageDataValid, "database.valkyrie.CDENCMNHNGA[]">
+
+const isValid = (valk:Valid) =>
+{
+    return valk && valk.PPEGAKEIEGM == 2 && (!Astro.props.ids || Astro.props.ids.includes(valk.GPPEFLKGGGJ));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const valkList = Astro.props.pageData.database.valkyrie.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.GPPEFLKGGGJ);
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataValkyriesListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataValkyriesListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataValkyriesListSpec)
+        .addArrayFilter("database.valkyrie.CDENCMNHNGA",  (data:DeepType<PageDataDatabase<["valkyrie"]>, "database.valkyrie.CDENCMNHNGA[]">, _:number) => valkList.includes(data.GPPEFLKGGGJ))
+    filteredPageData = pageDataValkyriesListSpec2.filter(filteredPageData);
+}
+
+---
+{hydrate && <ValkyriesList ids={valkList} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <ValkyriesList ids={valkList} pageData={filteredPageData} hydrate={hydrate} />}

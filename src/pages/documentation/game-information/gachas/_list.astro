@@ -1,0 +1,21 @@
+---
+import { gachaList } from "@components/database/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl } from "@components/route_helpers_client";
+import type { CollectionKey } from "astro:content";
+import { getCollection } from "astro:content";
+
+
+
+const pageData = await new PageDataBuilder().addLanguageData(["string_literals"])
+    .then(b => b.build());
+
+const ids = (await Promise.all(gachaList.map(async c => {
+    const gachas = await getCollection(("gacha_"+c) as CollectionKey);
+    return gachas;
+}))).flat(1).sort((a, b) => parseInt(a.id)-parseInt(b.id));
+
+---
+<ul>
+{ids.map(c => <li><a href={getUrl("gacha", parseInt(c.id), {})}>{c.id} - {c.data[0].description.original_name.startsWith("UMO") ? pageData.language.string_literals.jp[c.data[0].description.name] : c.data[0].description.original_name}</a></li>)}
+</ul>

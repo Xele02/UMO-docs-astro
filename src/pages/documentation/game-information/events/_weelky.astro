@@ -1,0 +1,10 @@
+---
+import DateDisplay from "@components/date/DateDisplay";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl } from '@components/route_helpers_client'
+
+const pageData = await new PageDataBuilder().addDatabaseData(["event_weekday"])
+    .then(b => b.build());
+    
+---
+{pageData.database.event_weekday.MPCJGPEBCCD.map(c => <div><a href={getUrl("event-weekday", c.JCADAMLIOKK, pageData)}><DateDisplay date={c.KINJOEIAHFK} client:load /> - <DateDisplay date={c.PCCFAKEOBIC} client:load  /> : {c.CIOJJBOHEEJ}</a></div>)}

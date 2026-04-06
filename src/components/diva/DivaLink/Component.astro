@@ -1,0 +1,11 @@
+---
+import DivaLink, { DivaTooltipRegister } from "./Component";
+import type { DivaLinkCompProps } from "./helpers_client";
+
+export interface Props extends DivaLinkCompProps {
+    
+}
+
+---
+<DivaTooltipRegister client:load />
+<DivaLink {...Astro.props} />

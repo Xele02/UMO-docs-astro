@@ -1,0 +1,11 @@
+---
+import EmblemLink, { EmblemTooltipRegister } from "./Component";
+import type { EmblemLinkCompProps } from "./helpers_client";
+
+export interface Props extends EmblemLinkCompProps {
+    
+}
+
+---
+<EmblemTooltipRegister client:load />
+<EmblemLink {...Astro.props} />

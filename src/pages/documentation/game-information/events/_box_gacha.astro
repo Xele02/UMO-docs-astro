@@ -1,0 +1,16 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl } from '@components/route_helpers_client'
+
+const pageData = await new PageDataBuilder().addDatabaseData(["event_box_gachas"])
+    .then(b => b.build());
+
+---
+<section class="row not-content">
+    {pageData.database.event_box_gachas.sort((a, b) => (a.settings.id) - (b.settings.id)).map(c => (
+        <article class="col col--5 margin-bottom--lg" style={{marginTop:'0px'}}>
+            <a href={getUrl("event-box-gacha", c.settings.id, pageData)}>{c.home_banner_image ? <img style={{width:"100%"}} src={"/data/images/home_banners/events/"+c.home_banner_image+".png"} /> : <Fragment>{c.settings.id} - {c.settings.name}</Fragment>}</a>
+        </article>
+    ))}
+
+</section>

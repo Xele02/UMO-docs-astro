@@ -1,0 +1,43 @@
+---
+import { getAdvData, getAdvList, getCharactersList, type AdvSchema } from '@components/adventure/helpers_server'
+import TranslatedString from '@components/language/TranslatedString/Component';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+
+const pageData = await new PageDataBuilder().addLanguageData(["snsDb_text"])
+    .then(b => b.build())
+
+const charaList = await getCharactersList();
+const advInfo = await getAdvList();
+const advByChara = Object.fromEntries(Object.entries(charaList).map(([k, c]) => {
+    return [k,Object.fromEntries(c.map((d):[number,string[]] => ([d, []])))]
+}));
+for(var adv of advInfo)
+{
+    const adv_data:AdvSchema = await getAdvData(adv);
+    adv_data.PIIOHCJFHBD.forEach((d) => 
+    {
+        d.IIBAJDOLFBM.filter((e) => e.BNFLNMGOJCM==1 || e.BNFLNMGOJCM==6).forEach((e) => 
+        {
+            const diva = e.BPODDGNIDBG[0]?.replace("\r","");
+            const face = e.BPODDGNIDBG[1]?.replace("\r","");
+            if(diva in advByChara && face in advByChara[diva])
+                advByChara[diva][face].push(adv)
+        })
+    })
+}
+
+---
+<section class="row">
+{Object.entries(charaList).map(([_id, poses], idx) => {
+    const id = parseInt(_id);
+    return(
+        <Fragment key={idx}><h2><TranslatedString pageData={pageData} bank="snsDb_text" id={"chara_name_"+((id - 1).toString().padStart(4, '0'))+"_txt"} language="fr" fallbackToJp={true} /></h2><section class="row">{poses.map(p => (
+            (<article class="col col--5 margin-bottom--lg" >
+            <h3>Pose {p}</h3>
+            <img src={"/data/images/adv/chara/"+_id.padStart(4, '0')+"_"+p.toString().padStart(3, '0')+".png"} />
+            {advByChara[_id][p].map((c, idx) => <Fragment key={idx}>{!!idx && " - "}{c}</Fragment>)}
+            </article>)
+        ))}</section></Fragment>
+    )}
+)}
+</section>

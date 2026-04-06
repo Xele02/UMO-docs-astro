@@ -1,0 +1,11 @@
+---
+import EnergyItemLink, { EnergyItemTooltipRegister } from "./Component";
+import type { EnergyItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends EnergyItemLinkCompProps {
+    
+}
+
+---
+<EnergyItemTooltipRegister client:load />
+<EnergyItemLink {...Astro.props} />

@@ -1,0 +1,11 @@
+---
+import UcItemLink, { UcItemTooltipRegister } from "./Component";
+import type { UcItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends UcItemLinkCompProps {
+    
+}
+
+---
+<UcItemTooltipRegister client:load />
+<UcItemLink {...Astro.props} />

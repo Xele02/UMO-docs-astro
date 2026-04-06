@@ -1,0 +1,85 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import EnergyItemImage from '@components/energyitem/EnergyItemImage/Component';
+import { getEnergyItemImageUrl } from '@components/energyitem/EnergyItemImage/helpers_client';
+import FbValue from '@components/database/FbValue/Component.astro';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["energyitem"].build())
+    .then(b => b.addDatabaseData(["energy_item"]))
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addDatabase(["energy_item"])
+    .addFb(["energy_item"])
+    .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+
+  return pageData.database.energy_item.CDENCMNHNGA.filter(c => c.PPEGAKEIEGM == 2).map(s =>
+    ({
+      params:{id:getSlugParam("energyitem", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+//const itemData = pageData.database.energy_item.CDENCMNHNGA[id - 1];
+const id4 = id.toString().padStart(4, '0');
+const itemName = pageData.language.master.jp["eng_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"eng_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"eng_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+const ogImage = Astro.site + getEnergyItemImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:itemName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><EnergyItemImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="energy_item" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Limit : <DatabaseValue database_name="energy_item" path={`CDENCMNHNGA[].HJAFPEBIBOP`} indexes={[id - 1]}  pageData={pageData} /></li>
+    <li>Max : <DatabaseValue database_name="energy_item" path={`CDENCMNHNGA[].DOOGFEGEKLG`} indexes={[id - 1]}  pageData={pageData} /></li>
+    <li>Value : <DatabaseValue database_name="energy_item" path={`CDENCMNHNGA[].JBGEEPFKIGG`} indexes={[id - 1]}  pageData={pageData} /></li>
+    <li>Order : <DatabaseValue database_name="energy_item" path={`CDENCMNHNGA[].FPOMEEJFBIG`} indexes={[id - 1]}  pageData={pageData} /></li>
+    <li>Rarity : <DatabaseValue database_name="energy_item" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]}  pageData={pageData} /></li>
+    <li>Version : <FbValue database_name="energy_item" path={`JIHMDOCLAPK[].OFMGALJGDAO`} indexes={[id - 1]}  pageData={pageData} /><GameVersion pageData={pageData} version={pageData.fb.energy_item.JIHMDOCLAPK[id - 1].OFMGALJGDAO} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

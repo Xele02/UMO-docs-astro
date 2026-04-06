@@ -1,0 +1,33 @@
+{
+    "id":38011,
+    "name":"Sheryl birthday",
+    "description":"Sheryl birthday",
+    "name_for_apis":"campaign_0001_bg_708",
+    "opened_at":1511362800,
+    "closed_at":1511449199,
+    "reset_at":1511362800,
+    "max_count":1,
+    "max_period":null,
+    "repeat_with_count":false,
+    "repeat_with_period":false,
+    "prizes":[
+        {
+            "inventory_message":"?",
+            "is_lot":false,
+            "items":[
+                {
+                    "count":25,
+                    "name":"StringLiteral_10137",
+                    "type":1,
+                    "value":1001
+                }
+            ],
+            "required_count":1
+        }
+    ],
+    "status":2,
+    "home_banner_image":762,
+    "refs":["2017-11-22T15-13-34_933352763085414402_1.jpg",
+        "2017-11-22T15-13-34_933352763085414402_2.jpg"
+    ]
+}

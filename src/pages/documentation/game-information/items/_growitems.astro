@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import GrowItemsFilterList, { pageDataGrowItemsFilterListSpec } from "@components/growitem/GrowItemsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataGrowItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.grow_item.CDENCMNHNGA.filter(c => c.PPEGAKEIEGM == 2).map(c => c.PPFNGGCBJKC);
+
+---
+
+<GrowItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

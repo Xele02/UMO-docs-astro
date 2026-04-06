@@ -1,0 +1,104 @@
+---
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import FreeMusicsFilterList, { pageDataFreeMusicsFilterListSpec } from '@components/music/FreeMusicsFilterList/Component.astro'
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["event-weekday"].build())
+    .then(b => b.addDatabaseData(["event_weekday"]))
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["music", "event_weekday"])
+    .addBuilder(pageDataFreeMusicsFilterListSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.event_weekday.MPCJGPEBCCD.map(s =>
+    ({
+      params:{id:getSlugParam("event-weekday", s.JCADAMLIOKK, pageData)},
+      props:{id:s.JCADAMLIOKK, pageData:pageData2}
+    })
+  )
+}
+
+const {id:eventId, pageData} = Astro.props;
+
+const eventData = pageData.database.event_weekday.MPCJGPEBCCD.find(c => c.JCADAMLIOKK == eventId);
+if(!eventData)
+  throw new Error("Event not found")
+const eventName = eventId.toString();
+
+//const freeMusicList = eventData.BEPAMEEBPGI.flat(2);
+//const musicList = pageData.database.music.GEAANLPDJBP.filter(c => freeMusicList.includes(c.GHBPLHBNMBK)).map(c => c.DLAEJOBELBH);
+//const txtList = musicList.map(c => "musicName_"+c.toString().padStart(4, '0')+"_musicname")
+
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const imgs:string[] = [];
+if(eventId < 2)
+{
+  imgs.push(...["5057","5058","5059","","5054","5055","5056"])
+}
+else if(eventId < 6)
+{
+  imgs.push(...["5064","5065","5066","5060","5061","5062","5063"]);
+}
+else
+{
+  imgs.push(...["5001","5002","5003","5004","5005","5006","5007"])//5007??
+}
+
+const refs:string[] = [];
+if(eventId == 6)
+{
+  refs.push("2017-12-27T15-12-32_946036078552662016_1.jpg")
+}
+
+---
+<StarlightPage frontmatter={{title:eventName}}>
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].JCADAMLIOKK"} indexes={[eventId-1]} pageData={pageData} /></li>
+    <li>Start : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].KINJOEIAHFK"} indexes={[eventId-1]} pageData={pageData} display_type="date" /></li>
+    <li>End : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].PCCFAKEOBIC"} indexes={[eventId-1]} pageData={pageData} display_type="date" /></li>
+    <li>Api name : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].CIOJJBOHEEJ"} indexes={[eventId-1]} pageData={pageData} /></li>
+    <li>Limit : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].ELEPHBOKIGK"} indexes={[eventId-1]} pageData={pageData} /></li>
+    <li>Bonus max count : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].AEHCKNNGAKF"} indexes={[eventId-1]} pageData={pageData} /></li>
+    <li>Songs by day : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].BEPAMEEBPGI"} indexes={[eventId-1]} pageData={pageData} /></li>
+</ul>
+
+<h2>Songs</h2>
+
+<table>
+  <tr><th>Day</th><th>Songs</th></tr>
+{
+  eventData.BEPAMEEBPGI.map((c,idx) => (<tr>
+      <td>{days[idx]}</td>
+      <td><FreeMusicsFilterList ids={c.filter(d => d != undefined)} pageData={pageData} /></td>
+    </tr>))
+}
+</table>
+
+<h2>Images</h2>
+<Tabs>
+{days.map((c, idx) => (imgs[idx] != "" ? <TabItem label={"Banner "+c}><img src={"/data/images/home_banners/events/"+imgs[idx]+".jpg"} /></TabItem>:""))}
+</Tabs>
+
+
+{refs ? (
+<h2>Refs</h2>
+<Tabs>
+{refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>
+) : ""}
+
+</StarlightPage>

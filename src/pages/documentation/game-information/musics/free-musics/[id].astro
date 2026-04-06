@@ -1,0 +1,149 @@
+---
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component';
+import { getMusicName, pageDataGetMusicNameSpec } from '@components/music/helpers_client';
+import MusicImage from '@components/music/MusicImage/Component';
+import { getMusicImageUrl, MusicImageType, pageDataMusicImageSpec } from '@components/music/MusicImage/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import DropTable, { pageDataDropTableSpec } from '@components/drop/DropTable/Component.astro'
+import MusicsList, { pageDataMusicsFilterListSpec } from '@components/music/MusicsFilterList/Component.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["free-music"].build())//.addSlugData("free-music")
+    .then(b => b.build());
+
+    const pageDataSpec = new PageDataSpecBuilder()
+        .addDatabase(["music"])
+        .addBuilder(pageDataGetMusicNameSpec)
+        .addBuilder(pageDataMusicImageSpec)
+        .addBuilder(pageDataMusicsFilterListSpec)
+        .addBuilder(pageDataGameVersionSpec)
+        .addBuilder(pageDataDropTableSpec)
+    const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build())
+        .then(b => b.build());
+
+  return pageData.database.music.GEAANLPDJBP.filter(s => s && s.DLAEJOBELBH != 0/*PPEGAKEIEGM == 2*/).map(s =>
+    ({
+      params:{id:getSlugParam("free-music", s.GHBPLHBNMBK, pageData)},
+      props:{id:s.GHBPLHBNMBK, pageData:pageData2}
+    })
+  )
+}
+const {id:fmId, pageData} = Astro.props;
+const fmIdx = fmId - 1;
+
+const fmData = pageData.database.music.GEAANLPDJBP[fmId - 1];
+const musicId = fmData.DLAEJOBELBH;
+const title = fmId.toString()+" - "+getMusicName(musicId, pageData);
+
+const ogImage = Astro.site + getMusicImageUrl({id:musicId, pageData:pageData, type:MusicImageType.Select});
+
+const version = fmData.IJEKNCDIIAE;
+
+const diff = ["Easy", "Normal", "Hard", "Very hard", "Extreme"];
+const lane = ["4 Lines", "6 Lines"]
+---
+<StarlightPage frontmatter={{title:title, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-140px', right:'-50px', width:'40%'}}><MusicImage type={MusicImageType.Select} id={musicId} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].GHBPLHBNMBK`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Music : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].DLAEJOBELBH`} indexes={[fmIdx]} pageData={pageData} />
+    <MusicsList ids={[fmData.DLAEJOBELBH]}  pageData={pageData}/></li>
+    <li>Category : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].DEPGBBJMFED`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Event Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].EKANGPODCEP`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Bg Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].KEFGPJBKAOD`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>View Order : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].EEFLOOBOAGF`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Normal reward set Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].MGLDIOILOFF`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Rare reward set Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].JCDKMICANJO`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Rare reward set Id 2 : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].CCLIOBOGFHC`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Force Prism Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].BLDDNEJDFON`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>6 Lines : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].GBNOALJPOBM`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Allow multi diva : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].BHJNFBDNFEJ`} indexes={[fmIdx]} pageData={pageData} /></li>
+    <li>Version : <GameVersion version={version} pageData={pageData} /></li>
+    <li>?? : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].ELOGNMFPAHJ`} indexes={[fmIdx]} pageData={pageData} /></li>
+</ul>
+<Tabs syncKey='lane'>
+    <TabItem label={lane[0]}>
+        <ul>
+            <li>Normal reward rate Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].KCNHKNKNGNH`} indexes={[fmIdx]} pageData={pageData} />
+                <DropTable setId={fmData.MGLDIOILOFF} rateId={fmData.KCNHKNKNGNH} pageData={pageData} isRare={false} />
+            </li>
+            <li>Rare reward rate Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].LGNMFFMDIJP`} indexes={[fmIdx]} pageData={pageData} />
+                <DropTable setId={fmData.JCDKMICANJO} rateId={fmData.LGNMFFMDIJP} pageData={pageData} isRare={true} />
+            </li>
+            <li>Rare reward rate Id 2 : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].EFNKJFCJGBB`} indexes={[fmIdx]} pageData={pageData} />
+                <DropTable setId={fmData.CCLIOBOGFHC} rateId={fmData.EFNKJFCJGBB } pageData={pageData} isRare={true} />
+            </li>
+            <li>Target Reward Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].EAEDODGPLEC`} indexes={[fmIdx]} pageData={pageData} /></li>
+        </ul>
+    </TabItem>
+    <TabItem label={lane[1]}>
+        <ul>
+            <li>Normal reward rate Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].CNEMDPMKCPA`} indexes={[fmIdx]} pageData={pageData} />
+                <DropTable setId={fmData.MGLDIOILOFF } rateId={fmData.CNEMDPMKCPA} pageData={pageData} isRare={false} />
+            </li>
+            <li>Rare reward rate Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].AOKEOELIAMH`} indexes={[fmIdx]} pageData={pageData} />
+                <DropTable setId={fmData.JCDKMICANJO} rateId={fmData.AOKEOELIAMH} pageData={pageData} isRare={true} />
+            </li>
+            <li>Rare reward rate Id 2 : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].PNILIOGELFK`} indexes={[fmIdx]} pageData={pageData} />
+                <DropTable setId={fmData.CCLIOBOGFHC} rateId={fmData.PNILIOGELFK} pageData={pageData} isRare={true} />
+            </li>
+            <li>Target Reward Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].LOKLNBLBBFD`} indexes={[fmIdx]} pageData={pageData} /></li>
+        </ul>
+    </TabItem>
+</Tabs>
+
+<h3>By difficulty</h3>
+
+<Tabs syncKey='diff'>
+{diff.map((d, idx) => (
+    <TabItem label={d}>
+
+        <Tabs syncKey='lane'>
+            <TabItem label={lane[0]}>
+                <ul>
+                    <li>Special Notes setup Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].OCOGIADDNDN[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Ennemy Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].LHICAKGHIGF[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Energy sub goal value (Enable valkyrie mode) : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].HLKHOFPAOMK[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Energy goal value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].HLLJIICKNIP[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Max Energy Value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].FENOHOEIJOE[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Enemy defeat damage value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].LJPKLMJPLAC[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Enemy super defeat damage value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].MALHPBKPIDE[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Target Index : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].COGKJBAFBKN[].DJEEFNHADDJ`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Target Score : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].COGKJBAFBKN[].KNIFCANOHOC`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Target Combo : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].COGKJBAFBKN[].NLKEBAOBJCM`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                </ul>
+            </TabItem>
+            <TabItem label={lane[1]}>
+                <ul>
+                    <li>Special Notes setup Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].DPJDHKIIJIJ[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Ennemy Id : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].PJNFOCDANCE[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Energy sub goal value (Enable valkyrie mode) : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].MAGILDGLOKD[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Energy goal value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].JEANDFEBLIG[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Max Energy Value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].KFIDHFOGDPJ[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Enemy defeat damage value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].ILCJOOPIILK[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Enemy super defeat damage value : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].BGILEHEJHHA[]`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Target Index : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].IPFHDCEFLDE[].DJEEFNHADDJ`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Target Score : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].IPFHDCEFLDE[].KNIFCANOHOC`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                    <li>Target Combo : <DatabaseValue database_name="music" path={`GEAANLPDJBP[].IPFHDCEFLDE[].NLKEBAOBJCM`} indexes={[fmIdx, idx]} pageData={pageData} /></li>
+                </ul>
+                <Aside type="note">If target values don't exist, the game use the 4 lines values.</Aside>
+            </TabItem>
+        </Tabs>
+    </TabItem>
+))}
+</Tabs>
+
+</StarlightPage>

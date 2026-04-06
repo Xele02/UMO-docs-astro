@@ -1,0 +1,52 @@
+---
+import { ExportJson } from "./_printjson";
+
+import json_in from './present_campaign_in.json'
+
+const json_out = {
+    settings:
+    {
+        id:json_in.HMBHNLCFDIH.OBGBAOLONDD,
+        name:json_in.HMBHNLCFDIH.OPFGFINHFCE,
+        name_for_api:json_in.HMBHNLCFDIH.OCGFKMHNEOF,
+        ranking_start:json_in.HMBHNLCFDIH.BONDDBOFBND,
+        ranking_end:json_in.HMBHNLCFDIH.HPNOGLIFJOP,
+        ranking_end2:json_in.HMBHNLCFDIH.LNFKGHNHJKE,
+        reward_start:json_in.HMBHNLCFDIH.JGMDAOACOJF,
+        reward_end:json_in.HMBHNLCFDIH.IDDBFFBPNGI,
+        reward_end2:json_in.HMBHNLCFDIH.KNLGKBBIBOH,
+        month_odd:json_in.HMBHNLCFDIH.JMJDLDEIFKE,
+        day_group:json_in.HMBHNLCFDIH.AHKNMANFILO,
+        save_idx:json_in.HMBHNLCFDIH.MOEKELIIDEO,
+        key_prefix:json_in.HMBHNLCFDIH.OCDMGOGMHGE,
+        help_ids:json_in.HMBHNLCFDIH.EJBGHLOOLBC,
+    },
+    EENHCEEKBBD:json_in.MAHEBNDELHE.map(c => ({
+        id:c.PPFNGGCBJKC,
+        month:c.KLCMKLPIDDJ,
+        day:c.BAOFEFFADPD,
+        start:c.FKPEAGGKNLC,
+        end:c.KOMKKBDABJP
+    })),
+    items:json_in.BNHMOENHDFB.map(c => ({
+        id:c.PPFNGGCBJKC,
+        count:c.HMFFHLPNMPH,
+        desc:c.FEMMDNIELFC,
+        key_1:c.MCNPILDHLEE,
+        key_2:c.OJHJLJLCKAC,
+        PNFGDBDNODC:c.PNFGDBDNODC,
+        ticket:c.KCGJGPOFOCD,
+        item_id:c.COCEIPAKJKF,
+        item_count:c.BFINGCJHOHI
+    })),
+    int_params:Object.fromEntries(json_in.BHGDNGHDDAC.map(c => (// BHGDNGHDDAC 
+        [c.LJNAKDMILMC, c.JBGEEPFKIGG]
+    ))),
+    string_params:Object.fromEntries(json_in.MHGMDJNOLMI.map(c => (// MHGMDJNOLMI 
+        [c.LJNAKDMILMC, c.JBGEEPFKIGG]
+    )))
+}
+
+---
+<meta charset="utf-8"/>
+<ExportJson json_data={json_out} client:only="react" />

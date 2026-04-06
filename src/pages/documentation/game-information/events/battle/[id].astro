@@ -1,0 +1,420 @@
+---
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import { pageDataSceneFilterListSpec } from '@components/scene/SceneFilterList/Component.astro'
+import { ItemLinkType } from '@components/item/ItemLink/helpers_client2';
+import { pageDataAdventureLinkSpec } from '@components/adventure/AdventureLink';
+import { pageDataGetAdventureFileIdSpec } from '@components/adventure/helpers_client';
+import { pageDataItemLinkSpec } from '@components/item/ItemLink/helpers_client';
+import { CostumeLink } from '@components/costume/CostumeLink/Component';
+import { getCostumeInfo, pageDataGetCostumeInfoSpec } from '@components/costume/helpers_client';
+import { pageDataCostumeLinkSpec } from '@components/costume/CostumeLink/helpers_client';
+import DivaLink from '@components/diva/DivaLink/Component';
+import { DivaLinkType, pageDataDivaLinkSpec } from '@components/diva/DivaLink/helpers_client';
+import { FreeMusicLink } from '@components/music/FreeMusicLink/Component';
+import { FreeMusicLinkType, pageDataFreeMusicLinkSpec } from '@components/music/FreeMusicLink/helpers_client';
+import { SceneLink } from '@components/scene/SceneLink/Component';
+import EpisodeLink from '@components/episode/EpisodeLink/Component';
+import { pageDataEpisodeLinkSpec } from '@components/episode/EpisodeLink/helpers_client';
+import EmblemLink from '@components/emblem/EmblemLink/Component';
+import { EmblemLinkType } from '@components/emblem/EmblemLink/helpers_client';
+import { LineCharts } from '@components/LineCharts';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import TocAnchor from '@components/TocAnchor.astro'
+import { findToc, type TocItem } from '@components/TocAnchor_helpers_client';
+import EventSettings from '@components/event/EventSettings.astro';
+import { pageDataEventSettingsSpec, pageDataEventPointRewardsSpec, pageDataEventRankingRewardsSpec, pageDataEventMissionsSpec, type InfoTableType } from '@components/event/helpers_client';
+import EventPointRewards from '@components/event/EventPointRewards.astro';
+import EventRankingRewards from '@components/event/EventRankingRewards.astro';
+import EventMissions from '@components/event/EventMissions.astro';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["event-battle"].build())
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+      .addDatabase(["event_battles"])
+      .addBuilder(pageDataSceneFilterListSpec)
+      .addBuilder(pageDataAdventureLinkSpec)
+      .addBuilder(pageDataGetAdventureFileIdSpec)
+      .addBuilder(pageDataItemLinkSpec)
+      .addBuilder(pageDataGetCostumeInfoSpec)
+      .addBuilder(pageDataCostumeLinkSpec)
+      .addBuilder(pageDataDivaLinkSpec)
+      .addBuilder(pageDataFreeMusicLinkSpec)
+      .addBuilder(pageDataEpisodeLinkSpec)
+      .addBuilder(pageDataEventSettingsSpec)
+      .addBuilder(pageDataEventPointRewardsSpec)
+      .addBuilder(pageDataEventRankingRewardsSpec)
+      .addBuilder(pageDataEventMissionsSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.event_battles.map(s =>
+    ({
+      params:{id:getSlugParam("event-battle", s.settings.id, pageData)},
+      props:{id:s.settings.id, pageData:pageData2}
+    })
+  )
+}
+
+
+const {id:eventId, pageData} = Astro.props;
+
+const toc = [
+  {slug:"basic_infos", depth:2, text:"Basic Infos", children:[
+    {slug:"settings", depth:3, text:"Settings", children:[]},
+    {slug:"int_params", depth:3, text:"Int params", children:[]},
+    {slug:"string_params", depth:3, text:"String params", children:[]}
+  ]},
+  {slug:"musics", depth:2, text:"Musics", children:[]},
+  {slug:"GCFOLMHPDBG", depth:2, text:"GCFOLMHPDBG", children:[]},
+  {slug:"rewards", depth:2, text:"Rewards", children:[
+    {slug:"points_rewards", depth:3, text:"Point rewards", children:[]},
+    {slug:"ranking_rewards", depth:3, text:"Ranking rewards", children:[]},
+  ]},
+  {slug:"missions", depth:2, text:"Missions", children:[]},
+  {slug:"AFHHBNBCOKI", depth:2, text:"AFHHBNBCOKI", children:[]},
+  {slug:"default_rivals", depth:2, text:"Default Rivals", children:[]},
+  {slug:"bonus", depth:2, text:"Bonus", children:[]},
+  {slug:"class", depth:2, text:"Class", children:[]},
+  {slug:"MBHDIJJEOFL", depth:2, text:"Unknown values (MBHDIJJEOFL)", children:[]},
+  {slug:"banner_infos", depth:2, text:"Banner Infos", children:[]},
+  {slug:"ADPFKHEMNBL", depth:2, text:"Unknown values (ADPFKHEMNBL)", children:[]},
+  {slug:"users_ranking", depth:2, text:"Users ranking", children:[]},
+  {slug:"images", depth:2, text:"Images", children:[
+    {slug:"refs", depth:3, text:"Refs", children:[]},
+  ]},
+  {slug:"sources", depth:2, text:"Sources", children:[]},
+] as const satisfies TocItem[];
+
+Astro.locals.toc_items = toc;
+
+const eventIdx = pageData.database.event_battles.findIndex(c => c.settings.id == eventId) || 0;
+const eventData = pageData.database.event_battles.find(c => c.settings.id == eventId);
+if(!eventData)
+  throw new Error("Event undefined");
+const eventName = eventData.settings.name;
+
+const data = eventData.players_results && {
+  datasets: [
+    {
+      label: 'Points',
+      data: eventData.players_results.map(c => ({x:c.rank, y:c.point})).sort((a, b) => a.x - b.x),//.map(c => c.score),
+      borderColor: 'rgb(255, 99, 132)',
+      backgroundColor: 'rgba(255, 99, 132, 0.5)',
+    }
+  ],
+};
+
+const filteredData = {};//pageData;
+
+const infosTableSettings = [
+  {name:"Id", path:"[].settings.id"},
+  {name:"Name", path:"[].settings.name"},
+  {name:"Desc", path:"[].settings.desc"},
+  {name:"Ranking Name", path:"[].settings.ranking_name"},
+  {name:"Ranking 2 Name", path:"[].settings.ranking_name2"},
+  {name:"Ranking Api Name", path:"[].settings.name_for_api"},
+  {name:"Ranking 2 Api Name", path:"[].settings.name_for_api2"},
+  {name:"Ranking Start", path:"[].settings.ranking_start", display_type:"datefull"},
+  {name:"???", path:"[].settings.EHHFFKAFOMC", display_type:"datefull"},
+  {name:"Ranking End", path:"[].settings.ranking_end", display_type:"datefull"},
+  {name:"Ranking End 2", path:"[].settings.ranking_end2", display_type:"datefull"},
+  {name:"Reward Start", path:"[].settings.reward_start", display_type:"datefull"},
+  {name:"Reward End", path:"[].settings.reward_end", display_type:"datefull"},
+  {name:"Reward End 2", path:"[].settings.reward_end2", display_type:"datefull"},
+  {name:"Inventory End Date", path:"[].settings.inventory_end_date", display_type:"datefull"},
+  {name:"Ranking reward scene", path:"[].settings.ranking_reward_scene", display_type:"scene"},
+  {name:"Ranking reward scene 2", path:"[].settings.ranking_reward_scene2", display_type:"scene"},
+  {name:"Item type", path:"[].settings.item_type"},
+  {name:"Month odd", path:"[].settings.month_odd"},
+  {name:"Day group", path:"[].settings.day_group"},
+  {name:"Save Idx", path:"[].settings.save_idx"},
+  {name:"Lb", path:"[].settings.lb", display_type:"lb"},
+  {name:"Ranking support", path:"[].settings.ranking_support"},
+  {name:"Extream Open", path:"[].settings.extream_open"},
+  {name:"???", path:"[].settings.EKJFNHHKBPL"},
+  {name:"Songs", path:"[].settings.songs", is_list:true},
+  {name:"Key prefix", path:"[].settings.key_prefix"},
+  {name:"???", path:"[].settings.NJKIMJAFCPC"},
+  {name:"Ranking threshold", path:"[].settings.ranking_threshold", is_list:true},
+  {name:"Cost by difficulty", path:"[].settings.play_cost", is_list:true},
+  {name:"Cost by difficulty for 6 lines", path:"[].settings.play_cost_line6", is_list:true},
+  {name:"Start adventure", path:"[].settings.start_adventure_id", display_type:"adventure"},
+  {name:"End adventure", path:"[].settings.end_adventure_id", display_type:"adventure"},
+  {name:"Help ids", path:"[].settings.help_ids", is_list:true},
+  {name:"Scene Drops", path:"[].settings.drops", is_list:true},
+  {name:"Win point by diff and rank", path:"[].settings.LJENLHCBLEL", is_list:true},
+  {name:"Lose point by diff", path:"[].settings.PLGNGKNPNCN", is_list:true},
+] as const satisfies InfoTableType<"event_battles">[];
+
+---
+<StarlightPage frontmatter={{title:eventName}}>
+<UniqueTooltip client:only="react" pageData={filteredData} />
+
+{eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
+{eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+
+<TocAnchor data={findToc(toc, "basic_infos")} />
+
+<TocAnchor data={findToc(toc, "settings")} />
+
+<EventSettings database="event_battles" data={infosTableSettings} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "int_params")} />
+
+<ul>
+{eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_battles" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "string_params")} />
+
+<ul>
+{eventData.string_params && eventData.string_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_battles" path="[].string_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "musics")} />
+
+<table>
+    <tr>
+        <th>Id</th><th>Enabled</th><th>Free music</th><th>Center SKill</th><th>Live Skill</th><th>Start</th><th>End</th>
+    </tr>
+{eventData.event_music.map((c, idx) => (
+    <tr>
+        <td><DatabaseValue database_name="event_battles" path="[].event_music[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].event_music[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].event_music[].free_music_id" indexes={[eventIdx, idx]} pageData={pageData} /><FreeMusicLink id={c.free_music_id} pageData={pageData} type={FreeMusicLinkType.Image} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].event_music[].center_skill" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].event_music[].live_skill" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td>{c.open_at != 0 ? <DatabaseValue database_name="event_battles" path="[].event_music[].open_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /> : ""}</td>
+        <td>{c.close_at != 0 ? <DatabaseValue database_name="event_battles" path="[].event_music[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /> : ""}</td>
+        <td></td>
+    </tr>
+))}
+</table>
+
+<TocAnchor data={findToc(toc, "GCFOLMHPDBG")} />
+
+<table>
+    <tr>
+        <th>Id</th><th>Enabled</th><th>Event music id</th><th>Start</th><th>End</th>
+    </tr>
+{eventData.GCFOLMHPDBG.map((c, idx) => (
+    <tr>
+        <td><DatabaseValue database_name="event_battles" path="[].GCFOLMHPDBG[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].GCFOLMHPDBG[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].GCFOLMHPDBG[].event_music_id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td>{c.open_at != 0 ? <DatabaseValue database_name="event_battles" path="[].GCFOLMHPDBG[].open_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /> : ""}</td>
+        <td>{c.close_at != 0 ? <DatabaseValue database_name="event_battles" path="[].GCFOLMHPDBG[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /> : ""}</td>
+    </tr>
+))}
+</table>
+
+<TocAnchor data={findToc(toc, "rewards")} />
+<TocAnchor data={findToc(toc, "points_rewards")} />
+
+<EventPointRewards database="event_battles" data={eventData.total_rewards} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "ranking_rewards")} />
+
+{eventData.rewards ? <EventRankingRewards database="event_battles" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="item_group" /> : ""}
+
+<TocAnchor data={findToc(toc, "missions")} />
+
+<EventMissions database="event_battles" data={eventData.quests} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "AFHHBNBCOKI")} />
+
+<table>
+<tr><th>Consecutive Win</th><th>Min</th><th>Max</th><th>Bonus</th><th>HNDOLKNBOIJ</th><th>HHGFOIMIGED</th><th>IBCMDICBGHH</th><th>HKAILALAFDG</th></tr>
+{eventData.AFHHBNBCOKI.map((_, idx) => (<tr>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].consecutive_win" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].min" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].max" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].bonus_value" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].HNDOLKNBOIJ" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].HHGFOIMIGED" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].IBCMDICBGHH" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_battles" path="[].AFHHBNBCOKI[].HKAILALAFDG" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "default_rivals")} />
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Free music</th>
+        <th>Score average</th>
+        <th>Diva</th>
+        <th>Diva Level</th>
+        <th>Costume</th>
+        <th>Scene</th>
+        <th>Scene Level</th>
+        <th>Mlt</th>
+        <th>Total</th>
+        <th>Combo</th>
+        <th>Score</th>
+        <th>Notes result</th>
+        <th>Luck</th>
+        <th>Leaf</th>
+        <th>Excellent ratio</th>
+        <th>Difficulty</th>
+        <th>Enabled</th>
+        <th>Score 1</th>
+        <th>Score 2</th>
+    </tr>
+{eventData.default_rivals.map((c, idx) => (
+    <tr>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].name" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].free_music_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.free_music_id > 0 ? <FreeMusicLink id={c.free_music_id} pageData={pageData} type={FreeMusicLinkType.Image} /> : ""}</td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].score_average" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].diva_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.diva_id > 0 ? <DivaLink divaId={c.diva_id} pageData={pageData} type={DivaLinkType.Image} /> : ""}</td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].diva_level" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].costume_model_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.costume_model_id > 0 ? <CostumeLink  id={getCostumeInfo({divaId:c.diva_id, divaCosId:c.costume_model_id}, pageData).id} pageData={pageData} /> : ""}</td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].scene_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.scene_id > 0 ? <SceneLink id={c.scene_id} pageData={pageData} type={ItemLinkType.Image} /> : ""}</td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].scene_level" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].mlt" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].total" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].combo" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].score" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td>{c.notes_result.map((_, idx2) => (<Fragment><DatabaseValue database_name="event_battles" path="[].default_rivals[].notes_result[]" indexes={[eventIdx, idx, idx2]} pageData={pageData} />{idx2 == (c.notes_result.length - 1) ? "" : " - "}</Fragment>))}</td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].luck" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].leaf" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].excellent_ratio" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].difficulty" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].score1" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].default_rivals[].score2" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    </tr>
+))}
+</table>
+
+<TocAnchor data={findToc(toc, "bonus")} />
+
+{(eventData.bonuses && eventData.bonuses.length > 0) ? (
+<h3>By scenes</h3>
+
+<table>
+  <tr><th>Scene</th><th>Bonus before upgrade</th><th>Bonus after upgrade</th></tr>
+{eventData.bonuses.map((c, idx) => (<tr><td>
+  <DatabaseValue database_name="event_battles" path="[].bonuses[].scene_id" indexes={[eventIdx, idx]} pageData={pageData} />
+  <SceneLink id={c.scene_id} pageData={pageData} type={ItemLinkType.Image} /></td>
+  <td><DatabaseValue database_name="event_battles" path="[].bonuses[].bonus_before" indexes={[eventIdx, idx]} pageData={pageData} />%</td>
+  <td><DatabaseValue database_name="event_battles" path="[].bonuses[].bonus_after" indexes={[eventIdx, idx]} pageData={pageData} />%</td></tr>))}
+</table>
+) : ""}
+
+
+{(eventData.episode_bonus_by_scene_rarity && eventData.episode_bonus_by_scene_rarity.length > 0) ? (
+<h3>By rarity</h3>
+
+<table>
+  <tr><th>Rarity</th><th>Bonus before upgrade</th><th>Bonus after upgrade</th></tr>
+{eventData.episode_bonus_by_scene_rarity.map((_, idx) => (<tr>
+  <td><DatabaseValue database_name="event_battles" path="[].episode_bonus_by_scene_rarity[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+  <td><DatabaseValue database_name="event_battles" path="[].episode_bonus_by_scene_rarity[].bonus_before" indexes={[eventIdx, idx]} pageData={pageData} />%</td>
+  <td><DatabaseValue database_name="event_battles" path="[].episode_bonus_by_scene_rarity[].bonus_after" indexes={[eventIdx, idx]} pageData={pageData} />%</td></tr>))}
+</table>
+) : ""}
+
+{(eventData.episode_bonus_info && eventData.episode_bonus_info.length > 0) ? (
+<h3>By episode</h3>
+
+<table>
+  <tr><th>Episode</th><th>Base bonus</th><th>Gachas</th></tr>
+{eventData.episode_bonus_info.map((c, idx) => (<tr><td class="inline_item_image2">
+  <DatabaseValue database_name="event_battles" path="[].episode_bonus_info[].episode_id" indexes={[eventIdx, idx]} pageData={pageData} />
+  <EpisodeLink id={c.episode_id} pageData={pageData} type={ItemLinkType.Image} /></td>
+  <td><DatabaseValue database_name="event_battles" path="[].episode_bonus_info[].base_bonus" indexes={[eventIdx, idx]} pageData={pageData} />%</td>
+  <td>{c.gacha_ids.map((_, idx2) => (<Fragment><DatabaseValue database_name="event_battles" path="[].episode_bonus_info[].gacha_ids[]" indexes={[eventIdx, idx, idx2]} pageData={pageData} />{idx2 == (c.gacha_ids.length - 1) ? "" : " - "}</Fragment>))}</td></tr>))}
+</table>
+) : ""}
+
+<TocAnchor data={findToc(toc, "class")} />
+
+<table>
+    <tr>
+        <th>Id</th><th>Enabled</th><th>Emblem</th><th>Score</th><th>Ex bonus</th><th>B Min</th><th>B Max</th><th>A Min</th><th>A Max</th><th>S Min</th><th>S Max</th><th>Ex Min</th><th>Ex Max</th><th>Points</th>
+    </tr>
+{eventData.class_datas.map((c, idx) => (
+    <tr>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].emblem_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.emblem_id > 0 ? <EmblemLink id={c.emblem_id} pageData={pageData} type={EmblemLinkType.Image} /> : ""}</td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].score" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].ex_bonus" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].b_min" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].b_max" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].a_min" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].a_max" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].s_min" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].s_max" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].ex_min" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_battles" path="[].class_datas[].ex_max" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td>{c.points.map((_, idx2) => (<Fragment><DatabaseValue database_name="event_battles" path="[].class_datas[].points[]" indexes={[eventIdx, idx, idx2]} pageData={pageData} />{idx2 == (c.points.length - 1) ? "" : " - "}</Fragment>))}</td>
+    </tr>
+))}
+</table>
+
+<TocAnchor data={findToc(toc, "MBHDIJJEOFL")} />
+
+<ul>
+{eventData.MBHDIJJEOFL.map((_, idx) => <li>Id : <DatabaseValue database_name="event_battles" path="[].MBHDIJJEOFL[].id" indexes={[eventIdx, idx]} pageData={pageData} />, Type:<DatabaseValue database_name="event_battles" path="[].MBHDIJJEOFL[].type" indexes={[eventIdx, idx]} pageData={pageData} />, Value:<DatabaseValue database_name="event_battles" path="[].MBHDIJJEOFL[].value" indexes={[eventIdx, idx]} pageData={pageData} />, Spurt:<DatabaseValue database_name="event_battles" path="[].MBHDIJJEOFL[].spurt" indexes={[eventIdx, idx]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "banner_infos")} />
+
+<table>
+  <tr><th>Open</th><th>Close</th><th>Desc</th></tr>
+{eventData.banner_info.map((c, idx) => (<tr>
+  <td>{c.open_at != 0 ? <DatabaseValue database_name="event_battles" path="[].banner_info[].open_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" />:""}</td>
+  <td><DatabaseValue database_name="event_battles" path="[].banner_info[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
+  <td><DatabaseValue database_name="event_battles" path="[].banner_info[].desc" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "ADPFKHEMNBL")} />
+
+<ul>
+{eventData.ADPFKHEMNBL.map((_, idx) => <li>Id : <DatabaseValue database_name="event_battles" path="[].ADPFKHEMNBL[].id" indexes={[eventIdx, idx]} pageData={pageData} />, v1:<DatabaseValue database_name="event_battles" path="[].ADPFKHEMNBL[].v1" indexes={[eventIdx, idx]} pageData={pageData} />, v2:<DatabaseValue database_name="event_battles" path="[].ADPFKHEMNBL[].v2" indexes={[eventIdx, idx]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "users_ranking")} />
+
+{data ? <LineCharts data={data} client:load /> : "" }
+
+<TocAnchor data={findToc(toc, "images")} />
+<Tabs>
+{eventData.media_banner ? <TabItem label={"Media banner"}><img src={"/data/images/event/media_banner/"+eventData.media_banner+".jpg"} /></TabItem> : ""}
+{eventData.media_title ? <TabItem label={"Media title"}><img src={"/data/images/media_titles/events/"+eventData.media_title+".jpg"} /></TabItem> : ""}
+{eventData.banner ? <TabItem label={"Banner"}><img src={"/data/images/event/banner/"+eventData.banner+".png"} /></TabItem> : ""}
+{eventData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
+{eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
+{eventData.music_image ? <TabItem label="Music CD"><img src={"/data/images/event/jackets/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
+{eventData.background && eventData.background > 0 ? <TabItem label="Background"><img src={"/data/images/backgrounds/events/"+eventData.background+".jpg"} /></TabItem> : ""}
+</Tabs>
+
+{eventData.refs ? (
+<TocAnchor data={findToc(toc, "refs")} />
+<Tabs>
+{eventData.refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>) : ""
+}
+
+{eventData.sources_url ? (
+<TocAnchor data={findToc(toc, "sources")} />
+<ul>
+  {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
+</ul>
+) : ""}
+
+</StarlightPage>

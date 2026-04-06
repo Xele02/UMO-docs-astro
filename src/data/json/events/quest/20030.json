@@ -1,0 +1,2303 @@
+{
+  "settings": {
+    "id": 20030,
+    "name": "超時空シンデレラ ランカちゃん",
+    "ranking_name": "",
+    "name_for_api": "quest_ranking_2003",
+    "desc": "アイテム大量出現中",
+    "ranking_start": 1455202800,
+    "ranking_end": 1455544799,
+    "EHHFFKAFOMC": 1455516000,
+    "ranking_end2": 1455544799,
+    "reward_start": 1455631200,
+    "reward_end": 1455893999,
+    "reward_end2": 1456239599,
+    "ranking_reward_scene": 40121,
+    "DPJCFLKFEPN": 40121,
+    "item_type": 2,
+    "songs": 1,
+    "EKJFNHHKBPL": 2011,
+    "month_odd": 0,
+    "day_group": 1,
+    "save_idx": 2,
+    "ranking_support": 0,
+    "extream_open": 0,
+    "lb": "150002,1",
+    "key_prefix": "event_quest_total_m0_d1_",
+    "ranking_threshold": [
+      1,
+      1000,
+      10000,
+      50000,
+      100000
+    ],
+    "EPHAKDAPAHE": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "play_cost": [
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "BKBEPOFJOJG": [
+      100,
+      1000,
+      10000,
+      50000,
+      100000
+    ],
+    "start_adventure_id": 0,
+    "end_adventure_id": 0,
+    "help_ids": [
+      2001,
+      2011
+    ],
+    "drops": [
+      1,
+      2,
+      3
+    ],
+    "HEABAENHIDE": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  },
+  "total_rewards": [
+    {
+      "id": 1,
+      "point": 10,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 5000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "point": 100,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70001,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "point": 200,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70004,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "point": 300,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70007,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "point": 400,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70010,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "point": 500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70013,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "point": 700,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "point": 900,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "point": 1100,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70005,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "point": 1300,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70008,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "point": 1500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70011,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "point": 1700,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70014,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "point": 2000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 30000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "point": 2300,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 30,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "point": 2600,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70006,
+          "count": 30,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "point": 2900,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70009,
+          "count": 30,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "point": 3200,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70012,
+          "count": 30,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "point": 3500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70015,
+          "count": 30,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "point": 4000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 50000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "point": 4500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70001,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "point": 5000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70004,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "point": 5500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70007,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "point": 6000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70010,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "point": 6500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70013,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "point": 7000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 50000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "point": 7500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "point": 8000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70005,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "point": 8500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70008,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "point": 9000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70011,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "point": 9500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70014,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "point": 10000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 30000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "point": 10500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "point": 11000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70006,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "point": 11500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70009,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "point": 12000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70012,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "point": 12500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70015,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "point": 13000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 50000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "point": 13500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70001,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "point": 14000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70004,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "point": 14500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70007,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "point": 15000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70010,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "point": 15500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70013,
+          "count": 200,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "point": 16000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 50000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "point": 16500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "point": 17000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70005,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "point": 17500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70008,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "point": 18000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70011,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "point": 18500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70014,
+          "count": 100,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "point": 19000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 30000,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "point": 19500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "point": 20000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70006,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "point": 20500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70009,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "point": 21000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70012,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "point": 21500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70015,
+          "count": 50,
+          "reward_id": 0
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "desc": "クエスト説明  001",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 1,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  002",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 2,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 1,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 2,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  003",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 3,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 2,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 3,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  004",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 4,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 3,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 4,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  005",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 5,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 5,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  006",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 6,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 5,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 6,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  007",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 7,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 6,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 7,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  008",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 8,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 7,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 8,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  009",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 9,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 8,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 9,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  010",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 10,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 9,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 10,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  011",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 11,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 10,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 11,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  012",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 12,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 11,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 12,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "クエスト説明  013",
+      "enabled": 0,
+      "LMPPENOILPF": 0,
+      "id": 13,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 12,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 13,
+      "opened_at": 0,
+      "close_at": 0
+    }
+  ],
+  "cards": [
+    {
+      "category": 1,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYを\nクリアすることで達成",
+      "desc": "楽曲をクリア",
+      "enabled": 2,
+      "id": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 1,
+      "target_difficulty_type": 1,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 2,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\n100コンボ以上でクリア\nすることで達成",
+      "desc": "100コンボ\n以上でクリア",
+      "enabled": 2,
+      "id": 2,
+      "target_music_type": 1,
+      "target_music_condition_id": 2,
+      "target_difficulty_type": 1,
+      "target_clear_type": 2,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 3,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\nAランク以上を獲得する\nことで達成",
+      "desc": "Aランク以上\nでクリア",
+      "enabled": 2,
+      "id": 3,
+      "target_music_type": 1,
+      "target_music_condition_id": 3,
+      "target_difficulty_type": 1,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 4,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\nスコアを5000以上取得し\nクリアすることで達成",
+      "desc": "スコア\n5000\n以上でクリア",
+      "enabled": 2,
+      "id": 4,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 1,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 5000,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\n生体F波を120％の状態で\nクリアすることで達成",
+      "desc": "生体F波を\n120％以上\nでクリア",
+      "enabled": 2,
+      "id": 5,
+      "target_music_type": 1,
+      "target_music_condition_id": 5,
+      "target_difficulty_type": 1,
+      "target_clear_type": 5,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 120,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\n歌姫モードに入って\nクリアすることで達成",
+      "desc": "歌姫モード\nに入って\nクリア",
+      "enabled": 2,
+      "id": 6,
+      "target_music_type": 1,
+      "target_music_condition_id": 6,
+      "target_difficulty_type": 1,
+      "target_clear_type": 7,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 7,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\n超歌姫モードに入って\nクリアすることで達成",
+      "desc": "超歌姫モード\nに入ってクリア",
+      "enabled": 2,
+      "id": 7,
+      "target_music_type": 1,
+      "target_music_condition_id": 7,
+      "target_difficulty_type": 1,
+      "target_clear_type": 8,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 8,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "",
+      "desc": "クエスト説明  008",
+      "enabled": 0,
+      "id": 8,
+      "target_music_type": 1,
+      "target_music_condition_id": 8,
+      "target_difficulty_type": 1,
+      "target_clear_type": 9,
+      "target_clear_condition_id": 3,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 9,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "",
+      "desc": "クエスト説明  009",
+      "enabled": 0,
+      "id": 9,
+      "target_music_type": 1,
+      "target_music_condition_id": 9,
+      "target_difficulty_type": 1,
+      "target_clear_type": 10,
+      "target_clear_condition_id": 2,
+      "target_clear_condition_value": 30,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 10,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\nライフが50％以上ある状態で\nクリアすることで達成",
+      "desc": "ライフを\n50％以上\nでクリア",
+      "enabled": 2,
+      "id": 10,
+      "target_music_type": 1,
+      "target_music_condition_id": 10,
+      "target_difficulty_type": 1,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 50,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 11,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\nフルコンボを達成\nすることでクリア",
+      "desc": "フルコンボ\nでクリア",
+      "enabled": 2,
+      "id": 11,
+      "target_music_type": 1,
+      "target_music_condition_id": 11,
+      "target_difficulty_type": 1,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 12,
+      "weight": 100,
+      "points": 10,
+      "IAGDDKLKGJN": 10,
+      "desc2": "課題楽曲のEASYで\nスコアを合計10000以上\n取得することで達成",
+      "desc": "スコア合計\n10000\nを達成",
+      "enabled": 2,
+      "id": 12,
+      "target_music_type": 1,
+      "target_music_condition_id": 12,
+      "target_difficulty_type": 1,
+      "target_clear_type": 13,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 10000,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 1,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALを\nクリアすることで達成",
+      "desc": "楽曲をクリア",
+      "enabled": 2,
+      "id": 13,
+      "target_music_type": 1,
+      "target_music_condition_id": 1,
+      "target_difficulty_type": 2,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 2,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\n100コンボ以上でクリア\nすることで達成",
+      "desc": "100コンボ\n以上でクリア",
+      "enabled": 2,
+      "id": 14,
+      "target_music_type": 1,
+      "target_music_condition_id": 2,
+      "target_difficulty_type": 2,
+      "target_clear_type": 2,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 3,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\nAランク以上を獲得する\nことで達成",
+      "desc": "Aランク以上\nでクリア",
+      "enabled": 2,
+      "id": 15,
+      "target_music_type": 1,
+      "target_music_condition_id": 3,
+      "target_difficulty_type": 2,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 4,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\nスコアを5000以上取得し\nクリアすることで達成",
+      "desc": "スコア\n5000\n以上でクリア",
+      "enabled": 2,
+      "id": 16,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 2,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 5000,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\n生体F波を120％の状態で\nクリアすることで達成",
+      "desc": "生体F波を\n120％以上\nでクリア",
+      "enabled": 2,
+      "id": 17,
+      "target_music_type": 1,
+      "target_music_condition_id": 5,
+      "target_difficulty_type": 2,
+      "target_clear_type": 5,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 120,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\n歌姫モードに入って\nクリアすることで達成",
+      "desc": "歌姫モード\nに入って\nクリア",
+      "enabled": 2,
+      "id": 18,
+      "target_music_type": 1,
+      "target_music_condition_id": 6,
+      "target_difficulty_type": 2,
+      "target_clear_type": 7,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 7,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\n超歌姫モードに入って\nクリアすることで達成",
+      "desc": "超歌姫モード\nに入ってクリア",
+      "enabled": 2,
+      "id": 19,
+      "target_music_type": 1,
+      "target_music_condition_id": 7,
+      "target_difficulty_type": 2,
+      "target_clear_type": 8,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 8,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "",
+      "desc": "クエスト説明  008",
+      "enabled": 0,
+      "id": 20,
+      "target_music_type": 1,
+      "target_music_condition_id": 8,
+      "target_difficulty_type": 2,
+      "target_clear_type": 9,
+      "target_clear_condition_id": 3,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 9,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "",
+      "desc": "クエスト説明  009",
+      "enabled": 0,
+      "id": 21,
+      "target_music_type": 1,
+      "target_music_condition_id": 9,
+      "target_difficulty_type": 2,
+      "target_clear_type": 10,
+      "target_clear_condition_id": 2,
+      "target_clear_condition_value": 30,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 10,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\nライフが50％以上ある状態で\nクリアすることで達成",
+      "desc": "ライフを\n50％以上\nでクリア",
+      "enabled": 2,
+      "id": 22,
+      "target_music_type": 1,
+      "target_music_condition_id": 10,
+      "target_difficulty_type": 2,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 50,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 11,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\nフルコンボを達成\nすることでクリア",
+      "desc": "フルコンボ\nでクリア",
+      "enabled": 2,
+      "id": 23,
+      "target_music_type": 1,
+      "target_music_condition_id": 11,
+      "target_difficulty_type": 2,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 12,
+      "weight": 100,
+      "points": 20,
+      "IAGDDKLKGJN": 20,
+      "desc2": "課題楽曲のNORMALで\nスコアを合計10000以上\n取得することで達成",
+      "desc": "スコア合計\n10000\nを達成",
+      "enabled": 2,
+      "id": 24,
+      "target_music_type": 1,
+      "target_music_condition_id": 12,
+      "target_difficulty_type": 2,
+      "target_clear_type": 13,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 10000,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 1,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDを\nクリアすることで達成",
+      "desc": "楽曲をクリア",
+      "enabled": 2,
+      "id": 25,
+      "target_music_type": 1,
+      "target_music_condition_id": 1,
+      "target_difficulty_type": 3,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 2,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\n100コンボ以上でクリア\nすることで達成",
+      "desc": "100コンボ\n以上でクリア",
+      "enabled": 2,
+      "id": 26,
+      "target_music_type": 1,
+      "target_music_condition_id": 2,
+      "target_difficulty_type": 3,
+      "target_clear_type": 2,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 3,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\nAランク以上を獲得する\nことで達成",
+      "desc": "Aランク以上\nでクリア",
+      "enabled": 2,
+      "id": 27,
+      "target_music_type": 1,
+      "target_music_condition_id": 3,
+      "target_difficulty_type": 3,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 4,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\nスコアを5000以上取得し\nクリアすることで達成",
+      "desc": "スコア\n5000\n以上でクリア",
+      "enabled": 2,
+      "id": 28,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 3,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 5000,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\n生体F波を120％の状態で\nクリアすることで達成",
+      "desc": "生体F波を\n120％以上\nでクリア",
+      "enabled": 2,
+      "id": 29,
+      "target_music_type": 1,
+      "target_music_condition_id": 5,
+      "target_difficulty_type": 3,
+      "target_clear_type": 5,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 120,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\n歌姫モードに入って\nクリアすることで達成",
+      "desc": "歌姫モード\nに入って\nクリア",
+      "enabled": 2,
+      "id": 30,
+      "target_music_type": 1,
+      "target_music_condition_id": 6,
+      "target_difficulty_type": 3,
+      "target_clear_type": 7,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 7,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\n超歌姫モードに入って\nクリアすることで達成",
+      "desc": "超歌姫モード\nに入ってクリア",
+      "enabled": 2,
+      "id": 31,
+      "target_music_type": 1,
+      "target_music_condition_id": 7,
+      "target_difficulty_type": 3,
+      "target_clear_type": 8,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 8,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "",
+      "desc": "クエスト説明  008",
+      "enabled": 0,
+      "id": 32,
+      "target_music_type": 1,
+      "target_music_condition_id": 8,
+      "target_difficulty_type": 3,
+      "target_clear_type": 9,
+      "target_clear_condition_id": 3,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 9,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "",
+      "desc": "クエスト説明  009",
+      "enabled": 0,
+      "id": 33,
+      "target_music_type": 1,
+      "target_music_condition_id": 9,
+      "target_difficulty_type": 3,
+      "target_clear_type": 10,
+      "target_clear_condition_id": 2,
+      "target_clear_condition_value": 30,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 10,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\nライフが50％以上ある状態で\nクリアすることで達成",
+      "desc": "ライフを\n50％以上\nでクリア",
+      "enabled": 2,
+      "id": 34,
+      "target_music_type": 1,
+      "target_music_condition_id": 10,
+      "target_difficulty_type": 3,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 50,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 11,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\nフルコンボを達成\nすることでクリア",
+      "desc": "フルコンボ\nでクリア",
+      "enabled": 2,
+      "id": 35,
+      "target_music_type": 1,
+      "target_music_condition_id": 11,
+      "target_difficulty_type": 3,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 12,
+      "weight": 100,
+      "points": 30,
+      "IAGDDKLKGJN": 30,
+      "desc2": "課題楽曲のHARDで\nスコアを合計10000以上\n取得することで達成",
+      "desc": "スコア合計\n10000\nを達成",
+      "enabled": 2,
+      "id": 36,
+      "target_music_type": 1,
+      "target_music_condition_id": 12,
+      "target_difficulty_type": 3,
+      "target_clear_type": 13,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 10000,
+      "target_clear_count": 1,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 1,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDを\nクリアすることで達成",
+      "desc": "楽曲をクリア",
+      "enabled": 2,
+      "id": 37,
+      "target_music_type": 1,
+      "target_music_condition_id": 1,
+      "target_difficulty_type": 4,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 2,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\n100コンボ以上でクリア\nすることで達成",
+      "desc": "100コンボ\n以上でクリア",
+      "enabled": 2,
+      "id": 38,
+      "target_music_type": 1,
+      "target_music_condition_id": 2,
+      "target_difficulty_type": 4,
+      "target_clear_type": 2,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 3,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\nAランク以上を獲得する\nことで達成",
+      "desc": "Aランク以上\nでクリア",
+      "enabled": 2,
+      "id": 39,
+      "target_music_type": 1,
+      "target_music_condition_id": 3,
+      "target_difficulty_type": 4,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 4,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\nスコアを5000以上取得し\nクリアすることで達成",
+      "desc": "スコア\n5000\n以上でクリア",
+      "enabled": 2,
+      "id": 40,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 4,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 5000,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\n生体F波を120％の状態で\nクリアすることで達成",
+      "desc": "生体F波を\n120％以上\nでクリア",
+      "enabled": 2,
+      "id": 41,
+      "target_music_type": 1,
+      "target_music_condition_id": 5,
+      "target_difficulty_type": 4,
+      "target_clear_type": 5,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 120,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\n歌姫モードに入って\nクリアすることで達成",
+      "desc": "歌姫モード\nに入って\nクリア",
+      "enabled": 2,
+      "id": 42,
+      "target_music_type": 1,
+      "target_music_condition_id": 6,
+      "target_difficulty_type": 4,
+      "target_clear_type": 7,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 7,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\n超歌姫モードに入って\nクリアすることで達成",
+      "desc": "超歌姫モード\nに入ってクリア",
+      "enabled": 2,
+      "id": 43,
+      "target_music_type": 1,
+      "target_music_condition_id": 7,
+      "target_difficulty_type": 4,
+      "target_clear_type": 8,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 8,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "",
+      "desc": "クエスト説明  008",
+      "enabled": 0,
+      "id": 44,
+      "target_music_type": 1,
+      "target_music_condition_id": 8,
+      "target_difficulty_type": 4,
+      "target_clear_type": 9,
+      "target_clear_condition_id": 3,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 9,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "",
+      "desc": "クエスト説明  009",
+      "enabled": 0,
+      "id": 45,
+      "target_music_type": 1,
+      "target_music_condition_id": 9,
+      "target_difficulty_type": 4,
+      "target_clear_type": 10,
+      "target_clear_condition_id": 2,
+      "target_clear_condition_value": 30,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 10,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\nライフが50％以上ある状態で\nクリアすることで達成",
+      "desc": "ライフを\n50％以上\nでクリア",
+      "enabled": 2,
+      "id": 46,
+      "target_music_type": 1,
+      "target_music_condition_id": 10,
+      "target_difficulty_type": 4,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 50,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 11,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\nフルコンボを達成\nすることでクリア",
+      "desc": "フルコンボ\nでクリア",
+      "enabled": 2,
+      "id": 47,
+      "target_music_type": 1,
+      "target_music_condition_id": 11,
+      "target_difficulty_type": 4,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 12,
+      "weight": 100,
+      "points": 50,
+      "IAGDDKLKGJN": 50,
+      "desc2": "課題楽曲のVERYHARDで\nスコアを合計10000以上\n取得することで達成",
+      "desc": "スコア合計\n10000\nを達成",
+      "enabled": 2,
+      "id": 48,
+      "target_music_type": 1,
+      "target_music_condition_id": 12,
+      "target_difficulty_type": 4,
+      "target_clear_type": 13,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 10000,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 1,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEを\nクリアすることで達成",
+      "desc": "楽曲をクリア",
+      "enabled": 2,
+      "id": 49,
+      "target_music_type": 1,
+      "target_music_condition_id": 1,
+      "target_difficulty_type": 5,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 2,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\n100コンボ以上でクリア\nすることで達成",
+      "desc": "100コンボ\n以上でクリア",
+      "enabled": 2,
+      "id": 50,
+      "target_music_type": 1,
+      "target_music_condition_id": 2,
+      "target_difficulty_type": 5,
+      "target_clear_type": 2,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 3,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\nAランク以上を獲得する\nことで達成",
+      "desc": "Aランク以上\nでクリア",
+      "enabled": 2,
+      "id": 51,
+      "target_music_type": 1,
+      "target_music_condition_id": 3,
+      "target_difficulty_type": 5,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 4,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\nスコアを5000以上取得し\nクリアすることで達成",
+      "desc": "スコア\n5000\n以上でクリア",
+      "enabled": 2,
+      "id": 52,
+      "target_music_type": 1,
+      "target_music_condition_id": 4,
+      "target_difficulty_type": 5,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 5000,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\n生体F波を120％の状態で\nクリアすることで達成",
+      "desc": "生体F波を\n120％以上\nでクリア",
+      "enabled": 2,
+      "id": 53,
+      "target_music_type": 1,
+      "target_music_condition_id": 5,
+      "target_difficulty_type": 5,
+      "target_clear_type": 5,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 120,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 5,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\n歌姫モードに入って\nクリアすることで達成",
+      "desc": "歌姫モード\nに入って\nクリア",
+      "enabled": 2,
+      "id": 54,
+      "target_music_type": 1,
+      "target_music_condition_id": 6,
+      "target_difficulty_type": 5,
+      "target_clear_type": 7,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 7,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\n超歌姫モードに入って\nクリアすることで達成",
+      "desc": "超歌姫モード\nに入ってクリア",
+      "enabled": 2,
+      "id": 55,
+      "target_music_type": 1,
+      "target_music_condition_id": 7,
+      "target_difficulty_type": 5,
+      "target_clear_type": 8,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 8,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "",
+      "desc": "クエスト説明  008",
+      "enabled": 0,
+      "id": 56,
+      "target_music_type": 1,
+      "target_music_condition_id": 8,
+      "target_difficulty_type": 5,
+      "target_clear_type": 9,
+      "target_clear_condition_id": 3,
+      "target_clear_condition_value": 100,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 9,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "",
+      "desc": "クエスト説明  009",
+      "enabled": 0,
+      "id": 57,
+      "target_music_type": 1,
+      "target_music_condition_id": 9,
+      "target_difficulty_type": 5,
+      "target_clear_type": 10,
+      "target_clear_condition_id": 2,
+      "target_clear_condition_value": 30,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 10,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\nライフが50％以上ある状態で\nクリアすることで達成",
+      "desc": "ライフを\n50％以上\nでクリア",
+      "enabled": 2,
+      "id": 58,
+      "target_music_type": 1,
+      "target_music_condition_id": 10,
+      "target_difficulty_type": 5,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 50,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 11,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\nフルコンボを達成\nすることでクリア",
+      "desc": "フルコンボ\nでクリア",
+      "enabled": 2,
+      "id": 59,
+      "target_music_type": 1,
+      "target_music_condition_id": 11,
+      "target_difficulty_type": 5,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    },
+    {
+      "category": 12,
+      "weight": 100,
+      "points": 100,
+      "IAGDDKLKGJN": 100,
+      "desc2": "課題楽曲のEXTREMEで\nスコアを合計10000以上\n取得することで達成",
+      "desc": "スコア合計\n10000\nを達成",
+      "enabled": 2,
+      "id": 60,
+      "target_music_type": 1,
+      "target_music_condition_id": 12,
+      "target_difficulty_type": 5,
+      "target_clear_type": 13,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 10000,
+      "target_clear_count": 2,
+      "item_id": 30001,
+      "item_count": 1000
+    }
+  ],
+  "bonuses": [
+    {
+      "id": 1,
+      "scene_id": 985,
+      "bonus_before": 15,
+      "bonus_after": 20
+    },
+    {
+      "id": 2,
+      "scene_id": 986,
+      "bonus_before": 10,
+      "bonus_after": 15
+    }
+  ],
+  "episode_bonus_by_scene_rarity": [
+    {
+      "id": 1,
+      "bonus_before": 5,
+      "bonus_after": 5
+    },
+    {
+      "id": 2,
+      "bonus_before": 5,
+      "bonus_after": 5
+    },
+    {
+      "id": 3,
+      "bonus_before": 5,
+      "bonus_after": 5
+    },
+    {
+      "id": 4,
+      "bonus_before": 5,
+      "bonus_after": 5
+    },
+    {
+      "id": 5,
+      "bonus_before": 7,
+      "bonus_after": 10
+    },
+    {
+      "id": 6,
+      "bonus_before": 15,
+      "bonus_after": 20
+    }
+  ],
+  "episode_bonus_info": [
+    {
+      "episode_id": 82,
+      "base_bonus": 100,
+      "gacha_ids": []
+    },
+    {
+      "episode_id": 71,
+      "base_bonus": 100,
+      "gacha_ids": []
+    },
+    {
+      "episode_id": 81,
+      "base_bonus": 100,
+      "gacha_ids": []
+    },
+    {
+      "episode_id": 83,
+      "base_bonus": 100,
+      "gacha_ids": []
+    }
+  ],
+  "ADPFKHEMNBL": [
+    {
+      "id": 1,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 2,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 3,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 4,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 5,
+      "v1": 30,
+      "v2": 50
+    }
+  ],
+  "MBHDIJJEOFL": [
+    {
+      "id": 1,
+      "type": 1,
+      "value": 2,
+      "spurt": 1
+    }
+  ],
+  "int_params": {
+    "ranking_point_max": 1000000,
+    "reset_disable": 0,
+    "fail_point_disable": 0,
+    "lucky_disable": 1
+  },
+  "string_params": {}
+}

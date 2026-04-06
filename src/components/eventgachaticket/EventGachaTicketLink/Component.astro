@@ -1,0 +1,11 @@
+---
+import EventGachaTicketLink, { EventGachaTicketTooltipRegister } from "./Component";
+import type { EventGachaTicketLinkCompProps } from "./helpers_client";
+
+export interface Props extends EventGachaTicketLinkCompProps {
+    
+}
+
+---
+<EventGachaTicketTooltipRegister client:load />
+<EventGachaTicketLink {...Astro.props} />

@@ -1,0 +1,75 @@
+---
+import { ExportJson } from "./_printjson";
+
+import json_in from './box_gacha_in.json'
+
+const json_out = {
+    settings:
+    {
+        id:json_in.HMBHNLCFDIH.OBGBAOLONDD,
+        id2:json_in.HMBHNLCFDIH.HFNIHKOAMGC,
+        name:json_in.HMBHNLCFDIH.OPFGFINHFCE,
+        name_for_api:"",//json_in.HMBHNLCFDIH.OCGFKMHNEOF,
+        desc:json_in.HMBHNLCFDIH.FEMMDNIELFC,
+        ranking_start:json_in.HMBHNLCFDIH.BONDDBOFBND,
+        ranking_end:json_in.HMBHNLCFDIH.HPNOGLIFJOP,
+        FCNKIKOOFKE:json_in.HMBHNLCFDIH.FCNKIKOOFKE,
+        ranking_end2:json_in.HMBHNLCFDIH.LNFKGHNHJKE,
+        reward_start:json_in.HMBHNLCFDIH.JGMDAOACOJF,
+        reward_end:json_in.HMBHNLCFDIH.IDDBFFBPNGI,
+        reward_end2:json_in.HMBHNLCFDIH.KNLGKBBIBOH,
+        item_type:json_in.HMBHNLCFDIH.MJBKGOJBPAD,
+        month_odd:json_in.HMBHNLCFDIH.JMJDLDEIFKE,
+        day_group:json_in.HMBHNLCFDIH.AHKNMANFILO,
+        save_idx:json_in.HMBHNLCFDIH.MOEKELIIDEO,
+        ranking_support:json_in.HMBHNLCFDIH.HKKNEAGCIEB,
+        lb:json_in.HMBHNLCFDIH.OMCAOJJGOGG,
+        use_start_end:json_in.HMBHNLCFDIH.GMFNMNOIJHI,
+        start:json_in.HMBHNLCFDIH.OHGDNJLFDFF,
+        end:json_in.HMBHNLCFDIH.PHKLJGNMFBL,
+        key_prefix:json_in.HMBHNLCFDIH.OCDMGOGMHGE,
+        start_adventure_id:json_in.HMBHNLCFDIH.HIOOGLEJBKM,
+        end_adventure_id:json_in.HMBHNLCFDIH.FJCADCDNPMP,
+        help_ids:json_in.HMBHNLCFDIH.EJBGHLOOLBC,
+    },
+    boxes:json_in.GCMONMILNMH.map(c => ({
+        id:c.PPFNGGCBJKC,
+        mver:c.IJEKNCDIIAE,
+        enabled:c.PLALNIIBLOF,
+        link:c.HLOBFDBFINJ,
+        next:c.IHGDLBBPKFI,
+        name:c.OPFGFINHFCE,
+        item_id:c.GLCLFMGPMAN,
+        cost:c.NDNHKMJPBCM,
+        open_at:c.PDBPFJJCADD,
+        close_at:c.FDBNFFNFOND,
+    })),
+    prize:json_in.BNHMOENHDFB.map(c => ({
+        id:c.PPFNGGCBJKC,
+        enabled:c.PLALNIIBLOF,
+        box_id:c.IMMDGJAOPCD,
+        is_sp:c.AEDMJLGNDHN,
+        item_id:c.GLCLFMGPMAN,
+        value:c.JBGEEPFKIGG,
+        num:c.ADPPAIPFHML,
+    })),
+    mission_text:json_in.EBJIGPIKKNB.map(c => ({
+        id:c.PPFNGGCBJKC,
+        enabled:c.PLALNIIBLOF,
+        order:c.FPOMEEJFBIG,
+        time:c.GPJKJCBPBIP,
+        condition:c.OAFPGJLCNFM,
+        type:c.GBJFNGCDKPM,
+        group_id:c.NKNAECHNACI,
+    })),
+    int_params:Object.fromEntries(json_in.BHGDNGHDDAC.map(c => (// BHGDNGHDDAC 
+        [c.LJNAKDMILMC, c.JBGEEPFKIGG]
+    ))),
+    string_params:{}/*Object.fromEntries(json_in.MHGMDJNOLMI.map(c => (// MHGMDJNOLMI 
+        [c.LJNAKDMILMC, c.JBGEEPFKIGG]
+    )))*/
+}
+
+---
+<meta charset="utf-8"/>
+<ExportJson json_data={json_out} client:only="react" />

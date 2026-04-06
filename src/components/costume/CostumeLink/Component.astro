@@ -1,0 +1,11 @@
+---
+import { CostumeLink, CostumeTooltipRegister } from "./Component";
+import type { CostumeLinkCompProps } from "./helpers_client";
+
+export interface Props extends CostumeLinkCompProps {
+    
+}
+
+---
+<CostumeTooltipRegister client:load />
+<CostumeLink {...Astro.props} />

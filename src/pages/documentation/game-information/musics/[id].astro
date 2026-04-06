@@ -1,0 +1,142 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import { getMusicImageUrl, MusicImageType, pageDataMusicImageSpec } from '@components/music/MusicImage/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { getCollection } from 'astro:content';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import DatabaseValue from '@components/database/DatabaseValue/Component';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import MusicImage from '@components/music/MusicImage/Component';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import { getMusicName, pageDataGetMusicNameSpec } from '@components/music/helpers_client';
+import FreeMusicLink from '@components/music/FreeMusicLink/Component.astro';
+import { FreeMusicLinkType, FreeMusicTooltipType, pageDataFreeMusicLinkSpec } from '@components/music/FreeMusicLink/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+export async function getStaticPaths() {
+  const musics = await getCollection('music_db');
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["music"].build())
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["music"])
+    .addBuilder(pageDataGetMusicNameSpec)
+    .addBuilder(pageDataMusicImageSpec)
+    .addBuilder(pageDataFreeMusicLinkSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return musics.map(s =>
+    ({
+      params:{id:getSlugParam("music", s.data.DLAEJOBELBH, pageData)},
+      props:{id:s.data.DLAEJOBELBH, pageData:pageData2}
+    })
+  )
+}
+
+const { id:musicId, pageData } = Astro.props;
+const musicIdx = musicId - 1;
+//const id4 = musicId.toString().padStart(4, '0');
+
+const text_id = pageData.database.music.EPMMNEFADAP[musicIdx].KNMGEEFGDNI;
+const text_id4 = text_id.toString().padStart(4, '0');
+
+const musicName = getMusicName(musicId, pageData);
+const freeMusicList = pageData.database.music.GEAANLPDJBP.filter(f => f != undefined).filter(f => f.DLAEJOBELBH == musicId).map(f => f.GHBPLHBNMBK);
+
+const textsData = [
+    {
+      name:"Name",
+      id:"musicName_"+text_id4+"_musicname",
+      bank:"music_text"
+    },
+    {
+      name:"Offcial Name",
+      id:"musicName_"+text_id4+"_officialName",
+      bank:"music_text"
+    },
+    {
+      name:"Vocal Name",
+      id:"musicName_"+text_id4+"_vocalName",
+      bank:"music_text"
+    },
+    {
+      name:"Vocal Name LF",
+      id:"musicName_"+text_id4+"_vocalNameLF",
+      bank:"music_text"
+    },
+    {
+      name:"Description",
+      id:"musicName_"+text_id4+"_description",
+      bank:"music_text"
+    },
+    {
+      name:"Story Desc",
+      id:"musicName_"+text_id4+"_storyDesc",
+      bank:"music_text"
+    },
+    {
+      name:"Story Title",
+      id:"musicName_"+text_id4+"_storyTitle",
+      bank:"music_text"
+    },
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+const ogImage = Astro.site + getMusicImageUrl({id:musicId, pageData:pageData, type:MusicImageType.Select});
+
+---
+<StarlightPage frontmatter={{title:musicName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-140px', right:'-50px', width:'40%'}}><MusicImage type={MusicImageType.Select} id={musicId} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].DLAEJOBELBH`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Jacket Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].JNCPEGJGHOG`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Cd Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].NNHOBFBCIIJ`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Texts Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].KNMGEEFGDNI`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Div(?) : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].NODKIFGGMGP`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Jacket Attribute : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].FKDCCLPGKDK`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Serie Attribute : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].AIHCEGFANAM`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Serie Logo Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].EMIKBGHIOMN`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Wav Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].KKPAHLMJKIH`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Variation Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].BKJGCEOEPFB`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Dsc(?) : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].GHICLBNHNGJ`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Strt(?) : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].AABILPMIOFN`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Valkyrie Battle Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].DMKCGNMOCCH`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Valkyrie Intro Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].EECJONKNHNK`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Valkyrie Intro Sky : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].MNEFKDDCEHE`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Diva Solo : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].NJAOOMHCIHL`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Diva Multi : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].PECMGDOMLAF`} indexes={[musicIdx]} pageData={pageData} /></li>
+    <li>Exp(?) : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].ACPKFNNONMH`} indexes={[musicIdx]} pageData={pageData} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h2>Images</h2>
+
+<Tabs syncKey="musicIcon">
+    <TabItem label="Select">
+      <MusicImage type={MusicImageType.Select} id={musicId} pageData={pageData} />
+    </TabItem>
+    <!-- <TabItem label="Detail">
+      <MusicImage type={MusicImageType.Detail} id={musicId} pageData={pageData} />
+    </TabItem> -->
+</Tabs>
+
+<h2>Free musics</h2>
+
+<ul>
+{freeMusicList.map(f => <li><FreeMusicLink id={f} pageData={pageData} tooltipType={FreeMusicTooltipType.None} type={FreeMusicLinkType.TextDateId} /></li>)}
+</ul>
+
+</StarlightPage>

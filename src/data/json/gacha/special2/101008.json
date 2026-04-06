@@ -1,0 +1,34 @@
+[
+    {
+        "id":429267,
+        "productType":2,
+        "buy_limit":0,
+        "closed_at":1656558000,
+        "item_set_name_for_api":["normal_lot_10_1008_0_rare4only" ],
+        "label":10100801,
+        "name":"UMO_product_429267_name",
+        "original_name":"UMO_product_429267_name_jp",
+        "opened_at":1648695600,
+        "price_by_currency": { "1001": 1 },
+        "description":
+        {
+            "banner_id":101001,
+            "bg_id":"gc=101008",
+            "cost_item_id":240002,
+            "day_count":0,
+            "desc":"UMO_product_429267_desc_desc",
+            "disable_carousel":1,
+            "free_badge_mess":"",
+            "free_texture_id":0,
+            "group_id":101008,
+            "label":"popup_gacha_pass_rate_warning",
+            "name":"UMO_product_429267_desc_name",
+            "original_name":"UMO_product_429267_desc_name_jp",
+            "open_time":1648695600,
+            "sale_button_visible":0,
+            "templ":"gacha_item_detail",
+            "ver":2,
+            "view_order":38327875832643584
+        }
+    }
+]

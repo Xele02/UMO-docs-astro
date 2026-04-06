@@ -1,0 +1,15 @@
+---
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import VcItemsFilterList, { pageDataVcItemsFilterListSpec } from "@components/vcitem/VcItemsFilterList/Component.astro";
+
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataVcItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.vc_item.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<VcItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

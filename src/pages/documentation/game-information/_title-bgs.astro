@@ -1,0 +1,24 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server"
+import { getUrl } from "@components/route_helpers_client";
+import clsx from 'clsx';
+import styles from '@styles/styles.module.css';
+import TitleBgImage from '@components/title-bg/TitleBgImage/Component'
+import { TitleBgImageType } from "@components/title-bg/TitleBgImage/helpers_client";
+
+const pageData = await new PageDataBuilder().addDatabaseData(["ar_event"])
+    .then(b => b.build());
+
+const list = [...new Set(pageData.database.ar_event.m_chengeBg.map(bg => bg.bgId) || [])];
+
+---
+
+<section class="row not-content">
+{list.map(bg => (
+    <article class="col col--3 margin-bottom--lg"><a
+        href={getUrl("title-bg", bg || 0, pageData)}
+        class={clsx('card ', styles.cardContainer)}>
+        <TitleBgImage type={TitleBgImageType.Small} id={bg || 0} />
+        </a></article>
+))}
+</section>

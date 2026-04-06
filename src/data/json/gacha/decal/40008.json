@@ -1,0 +1,78 @@
+[
+    {
+        "id":400080,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_4_0008_0_assured" ],
+        "name":"ガチャ情報",
+        "original_name":"ガチャ情報",
+        "closed_at":0,
+        "label":4000801,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":40008,
+            "name":"ガチャ情報",
+            "feature":[145],
+            "original_name":"ガチャ情報",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "reconst_entries":["price_by_currency", "opened_at", "closed_at", "description.open_time"],
+        "guessed_entries":["id", "name", "original_name", "description.name", "description.original_name", "description.group_id", "description.sale_button_visible"],
+        "status":2,
+        "home_banner_image":40008,
+        "home_pickup_image":40008,
+        "pickup_image":40008,
+        "product_image":40008,
+        "title_image":40008,
+        "media_title":40008,
+        "media_banner":40008,
+        "refs":["2017-09-20T07-22-55_910403886749323264_1.jpg",
+            "2017-09-20T09-10-33_910430973916979200_1.jpg"
+        ]
+    },
+    {
+        "id":400081,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ 
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_0_assured",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only",
+            "normal_lot_4_0008_1_rare4only"
+        ],
+        "name":"ガチャ情報",
+        "original_name":"ガチャ情報",
+        "closed_at":0,
+        "label":4000802,
+        "price_by_currency":{ "1001": 500 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":40008,
+            "name":"ガチャ情報",
+            "feature":[145],
+            "original_name":"ガチャ情報",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "reconst_entries":["price_by_currency", "opened_at", "closed_at", "description.open_time"],
+        "guessed_entries":["id", "name", "original_name", "description.name", "description.original_name", "description.group_id", "description.sale_button_visible"],
+        "refs":[],
+        "status":2
+    }
+]

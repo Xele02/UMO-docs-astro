@@ -1,0 +1,215 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { AdventureLink, pageDataAdventureLinkSpec } from "@components/adventure/AdventureLink";
+import DivasList, { pageDataDivaFilterListSpec } from '@components/diva/DivasFilterList/Component.astro'
+import CostumesList, { pageDataCostumeFilterListSpec } from '@components/costume/CostumeFilterList/Component.astro'
+import { ErrorDisplay } from "@components/PageContext";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getSlugParam, getUrl, slugSpecBuilder } from "@components/route_helpers_client";
+import { pageDataSnsRoomLinkSpec, SnsRoomLink } from "@components/sns/SnsRoomLink";
+import { pageDataSnsTalkLinkSpec, SnsTalkLink } from "@components/sns/SnsTalkLink";
+import { UniqueTooltip } from "@components/tooltip/Tooltip";
+import ValkyrieList, { pageDataValkyrieFilterListSpec } from '@components/valkyrie/ValkyrieFilterList/Component.astro'
+import ScenesList, { pageDataSceneFilterListSpec } from '@components/scene/SceneFilterList/Component.astro'
+import { _ILODJKFJJDODbSchemaPartial } from '@data/json/database/costume/costume.schema'
+import FreeMusicsList, { pageDataFreeMusicsFilterListSpec } from "@components/music/FreeMusicsFilterList/Component.astro";
+import FbValue from "@components/database/FbValue/Component.astro";
+import SpItemsList, { pageDataSpItemsFilterListSpec } from "@components/spitem/SpItemsFilterList/Component.astro";
+import EnergyItemsList, { pageDataEnergyItemsFilterListSpec } from "@components/energyitem/EnergyItemsFilterList/Component.astro";
+import GrowItemsList, { pageDataGrowItemsFilterListSpec } from "@components/growitem/GrowItemsFilterList/Component.astro";
+import GachaTicketsList, { pageDataGachaTicketsFilterListSpec } from "@components/gachaticket/GachaTicketsFilterList/Component.astro";
+import EventGachaTicketsList, { pageDataEventGachaTicketsFilterListSpec } from "@components/eventgachaticket/EventGachaTicketsFilterList/Component.astro";
+import EpisodesList, { pageDataEpisodesFilterListSpec } from "@components/episode/EpisodesFilterList/Component.astro";
+import MedalsList, { pageDataMedalsFilterListSpec } from "@components/medal/MedalsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addFbData(["version"])
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addFb(["version", "diva", "costume", "valkyrie", "adventure", "sns", "scene", "episode", "music", "energy_item", "grow_item", "tips"])
+    .addDatabase(["sp_item", "medal", "gacha_ticket", "event_gacha_ticket"])
+    .addLanguage({tipsDb_text:["jp"]})
+    .addBuilder(pageDataDivaFilterListSpec)
+    .addBuilder(pageDataCostumeFilterListSpec)
+    .addBuilder(pageDataValkyrieFilterListSpec)
+    .addBuilder(pageDataSceneFilterListSpec)
+    .addBuilder(pageDataEpisodesFilterListSpec)
+    .addBuilder(pageDataFreeMusicsFilterListSpec)
+    .addBuilder(pageDataSpItemsFilterListSpec)
+    .addBuilder(pageDataEnergyItemsFilterListSpec)
+    .addBuilder(pageDataGrowItemsFilterListSpec)
+    .addBuilder(pageDataMedalsFilterListSpec)
+    .addBuilder(pageDataGachaTicketsFilterListSpec)
+    .addBuilder(pageDataEventGachaTicketsFilterListSpec)
+    .addBuilder(slugSpecBuilder["tips"])
+    .addBuilder(pageDataAdventureLinkSpec)
+    .addBuilder(pageDataSnsRoomLinkSpec)
+    .addBuilder(pageDataSnsTalkLinkSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+
+  return pageData.fb.version.MFLNKKKEGJH.map(s =>
+    ({
+      params:{id:getSlugParam("version", s.OFMGALJGDAO, pageData)},
+      props:{id:s.OFMGALJGDAO, pageData:pageData2}
+    })
+  )
+}
+
+const { id, pageData } = Astro.props;
+
+const versionData = pageData.fb.version.MFLNKKKEGJH.find(c => c.OFMGALJGDAO == id);
+if(!versionData)
+  throw new Error("Version not found")
+const divaList = pageData.fb.diva.NCMGOKNHGNL.filter(d => d.OFMGALJGDAO == id);
+const costumeList = pageData.fb.costume.AMNNIENGDHI.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const valkyrieList = pageData.fb.valkyrie.HLBFAIIOKBI.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const adventureList = pageData.fb.adventure.EJNIGLEDAFJ.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const snsRoomList = pageData.fb.sns.ADNNNAFIBLD.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const snsTalkList = pageData.fb.sns.NEPBOHLLOGM.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const sceneList = pageData.fb.scene.JEHCMIMHAKD.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const epList = pageData.fb.episode.BHHFEPOGOIG.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const freeMusicList = pageData.fb.music.PMNLBNBKCDM.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const spItems = pageData.database.sp_item.CDENCMNHNGA.filter(d => d.PLALNIIBLOF == 2 && d.IJEKNCDIIAE == id);
+const energyItems = pageData.fb.energy_item.JIHMDOCLAPK.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const growItems = pageData.fb.grow_item.KHFMFOFIFGG.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+const medals = pageData.database.medal.CDENCMNHNGA.filter(d => d.PLALNIIBLOF == 2 && d.IJEKNCDIIAE == id);
+const gachaTickets = pageData.database.gacha_ticket.CDENCMNHNGA.filter(d => d.PLALNIIBLOF == 2 && d.IJEKNCDIIAE == id);
+const eventGachaTickets = pageData.database.event_gacha_ticket.CDENCMNHNGA.filter(d => d.PLALNIIBLOF == 2 && d.IJEKNCDIIAE == id);
+const tips = pageData.fb.tips.GLOAIMAJLCM.filter(d => d.CFLMCGOJJJD == 2 && d.OFMGALJGDAO == id);
+//const musicList = pageData.fb.music.CGHMONDBJAI.filter(d => d.CFDDADEOMJE != 0 && d.OF)
+const versionIdx = pageData.fb.version.MFLNKKKEGJH.findIndex(c => c.OFMGALJGDAO == id);
+
+---
+<StarlightPage frontmatter={{title:versionData.IIDCFMHCPLJ}}>
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<ul>
+  <li>Version : <FbValue database_name="version" path={`MFLNKKKEGJH[].OFMGALJGDAO`} indexes={[versionIdx]} pageData={pageData} /></li>
+  <li>Date : <FbValue database_name="version" path={`MFLNKKKEGJH[].IBDFJIDNDJH`} indexes={[versionIdx]} pageData={pageData} display_type="date" /></li>
+</ul>
+
+{divaList && divaList.length != 0 && (<Fragment>
+Divas:
+<ul>
+{/*divaList.map((d) => (<li><DivaLink divaId={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
+<DivasList pageData={pageData} ids={divaList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{costumeList && costumeList.length != 0  && (<Fragment>
+Costumes:
+<ul>
+{/*costumeList.map((d) => (<li><CostumeLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
+<CostumesList pageData={pageData} ids={costumeList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{valkyrieList && valkyrieList.length != 0  && (<Fragment>
+Valkyries:
+<ul>
+{/*valkyrieList.map((d) => (<li><ValkyrieLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
+<ValkyrieList pageData={pageData} ids={valkyrieList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{sceneList && sceneList.length != 0 && (<Fragment>
+Scenes:
+<ul>
+{/*sceneList.map((d) => (<li><SceneLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
+<ScenesList pageData={pageData} ids={sceneList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{epList && epList.length != 0 && (<Fragment>
+Episodes:
+<ul>
+{/*sceneList.map((d) => (<li><SceneLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
+<EpisodesList pageData={pageData} ids={epList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{freeMusicList && freeMusicList.length != 0 && (<Fragment>
+Free Musics:
+<ul>
+<FreeMusicsList pageData={pageData} ids={freeMusicList.filter(d => d != undefined).map(d => d.NAJHJIHCOON)} />
+</ul>
+</Fragment>)}
+
+{spItems && spItems.length != 0 && (<Fragment>
+Sp Items:
+<ul>
+<SpItemsList pageData={pageData} ids={spItems.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
+</ul>
+</Fragment>)}
+
+{energyItems && energyItems.length != 0 && (<Fragment>
+Energy Items:
+<ul>
+<EnergyItemsList pageData={pageData} ids={energyItems.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{growItems && growItems.length != 0 && (<Fragment>
+Grow Items:
+<ul>
+<GrowItemsList pageData={pageData} ids={growItems.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
+</ul>
+</Fragment>)}
+
+{medals && medals.length != 0 && (<Fragment>
+Medals:
+<ul>
+<MedalsList pageData={pageData} ids={medals.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
+</ul>
+</Fragment>)}
+
+{gachaTickets && gachaTickets.length != 0 && (<Fragment>
+Gacha Tickets:
+<ul>
+<GachaTicketsList pageData={pageData} ids={gachaTickets.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
+</ul>
+</Fragment>)}
+
+{eventGachaTickets && eventGachaTickets.length != 0 && (<Fragment>
+Event Gacha Tickets:
+<ul>
+<EventGachaTicketsList pageData={pageData} ids={eventGachaTickets.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
+</ul>
+</Fragment>)}
+
+{tips && tips.length != 0  && (<Fragment>
+Tips:
+<ul>
+{tips.map((d) => (<li><a href={getUrl("tips", d.BBPHAPFBFHK, pageData)}>{d.BBPHAPFBFHK} - {pageData.language.tipsDb_text.jp["tips_"+(d.BBPHAPFBFHK-1).toString().padStart(4, '0')+"_title"]}</a></li>))}
+</ul>
+</Fragment>)}
+
+{adventureList && adventureList.length != 0  && (<Fragment>
+Adventures:
+<ul>
+{adventureList.map((d) => (<li><AdventureLink id={d.JCIIGMCDKAH} pageData={pageData} /></li>))}
+</ul>
+</Fragment>)}
+
+{snsRoomList && snsRoomList.length != 0 && (<Fragment>
+SNS Rooms:
+<ul>
+{snsRoomList.map((d) => (<li><SnsRoomLink roomId={d.OCCGFNHHECN} pageData={pageData} /></li>))}
+</ul>
+</Fragment>)}
+
+{snsTalkList && snsTalkList.length != 0  && (<Fragment>
+SNS Talks:
+<ul>
+{snsTalkList.map((d) => (<li><SnsTalkLink talkId={d.BBPHAPFBFHK} pageData={pageData} /></li>))}
+</ul>
+</Fragment>)}
+
+</StarlightPage>

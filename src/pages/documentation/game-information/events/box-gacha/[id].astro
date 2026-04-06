@@ -1,0 +1,183 @@
+---
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import TocAnchor from '@components/TocAnchor.astro'
+import { findToc, type TocItem } from '@components/TocAnchor_helpers_client';
+import EventSettings from '@components/event/EventSettings.astro';
+import { pageDataEventSettingsSpec, type InfoTableType } from '@components/event/helpers_client';
+import GameVersionLink from '@components/version/GameVersion/Component.astro';
+import ItemLink from '@components/item/ItemLink/Component.astro';
+import { ItemLinkType } from '@components/item/ItemLink/helpers_client2';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["event-box-gacha"].build())
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+      .addDatabase(["event_box_gachas"])
+      .addBuilder(pageDataEventSettingsSpec)
+      .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.event_box_gachas.map(s =>
+    ({
+      params:{id:getSlugParam("event-box-gacha", s.settings.id, pageData)},
+      props:{id:s.settings.id, pageData:pageData2}
+    })
+  )
+}
+
+
+const {id:eventId, pageData} = Astro.props;
+
+const toc = [
+  {slug:"basic_infos", depth:2, text:"Basic Infos", children:[
+    {slug:"settings", depth:3, text:"Settings", children:[]},
+    {slug:"int_params", depth:3, text:"Int params", children:[]},
+    {slug:"string_params", depth:3, text:"String params", children:[]}
+  ]},
+  {slug:"boxes", depth:2, text:"Boxes", children:[]},
+  {slug:"prizes", depth:2, text:"Prizes", children:[]},
+  {slug:"missions", depth:2, text:"Missions", children:[]},
+  {slug:"images", depth:2, text:"Images", children:[
+    {slug:"refs", depth:3, text:"Refs", children:[]},
+  ]},
+  {slug:"sources", depth:2, text:"Sources", children:[]},
+] as const satisfies TocItem[];
+
+Astro.locals.toc_items = toc;
+
+const eventIdx = pageData.database.event_box_gachas.findIndex(c => c.settings.id == eventId) || 0;
+const eventData = pageData.database.event_box_gachas.find(c => c.settings.id == eventId);
+if(!eventData)
+  throw new Error("Event undefined");
+const eventName = eventData.settings.name;
+
+const infosTableSettings = [
+  {name:"Id", path:"[].settings.id"},
+  {name:"Id 2 (Not read)", path:"[].settings.id2"},
+  {name:"Name", path:"[].settings.name"},
+  {name:"Desc (Not read)", path:"[].settings.desc"},
+  {name:"Ranking Api Name", path:"[].settings.name_for_api"},
+  {name:"Ranking Start", path:"[].settings.ranking_start", display_type:"datefull"},
+  {name:"Ranking End", path:"[].settings.ranking_end", display_type:"datefull"},
+  {name:"???", path:"[].settings.FCNKIKOOFKE", display_type:"datefull"},
+  {name:"Ranking End 2", path:"[].settings.ranking_end2", display_type:"datefull"},
+  {name:"Reward Start", path:"[].settings.reward_start", display_type:"datefull"},
+  {name:"Reward End", path:"[].settings.reward_end", display_type:"datefull"},
+  {name:"Reward End 2", path:"[].settings.reward_end2", display_type:"datefull"},
+  {name:"Item type", path:"[].settings.item_type"},
+  {name:"Month odd", path:"[].settings.month_odd"},
+  {name:"Day group", path:"[].settings.day_group"},
+  {name:"Save Idx", path:"[].settings.save_idx"},
+  {name:"Ranking support", path:"[].settings.ranking_support"},
+  {name:"Lb", path:"[].settings.lb", display_type:"lb"},
+  {name:"Use start/end dates", path:"[].settings.use_start_end"},
+  {name:"Start", path:"[].settings.start", display_type:"datefull"},
+  {name:"End", path:"[].settings.end", display_type:"datefull"},
+  {name:"Key prefix", path:"[].settings.key_prefix"},
+  {name:"Start adventure", path:"[].settings.start_adventure_id", display_type:"adventure"},
+  {name:"End adventure", path:"[].settings.end_adventure_id", display_type:"adventure"},
+  {name:"Help ids", path:"[].settings.help_ids", is_list:true},
+] as const satisfies InfoTableType<"event_box_gachas">[];
+
+---
+<StarlightPage frontmatter={{title:eventName}}>
+<UniqueTooltip client:only="react" pageData={{}} />
+
+{eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
+{eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+
+<TocAnchor data={findToc(toc, "basic_infos")} />
+
+<TocAnchor data={findToc(toc, "settings")} />
+
+<EventSettings database="event_box_gachas" data={infosTableSettings} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "int_params")} />
+
+<ul>
+{eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_box_gachas" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "string_params")} />
+
+<TocAnchor data={findToc(toc, "boxes")} />
+
+<table>
+<tr><th>Id</th><th>MVer</th><th>Enabled</th><th>Link</th><th>Next</th><th>Name</th><th>Item Id</th><th>Cost</th><th>Start</th><th>End</th></tr>
+{eventData.boxes.map((c, idx) => (<tr>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].mver" indexes={[eventIdx, idx]} pageData={pageData} />{c.mver > 0 ? <GameVersionLink pageData={pageData} version={c.mver} /> : ""}</td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].link" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].next" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].name" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><div class="inline_item_image"><DatabaseValue database_name="event_box_gachas" path="[].boxes[].item_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.item_id > 0 ? <ItemLink pageData={pageData} id={c.item_id} type={ItemLinkType.Image} /> : ""}</div></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].cost" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].open_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].boxes[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "prizes")} />
+
+<table>
+<tr><th>Id</th><th>Enabled</th><th>box_id</th><th>Special</th><th>Item Id</th><th>Value</th><th>Num</th></tr>
+{eventData.prize.map((c, idx) => (<tr>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].prize[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].prize[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].prize[].box_id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].prize[].is_sp" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><div class="inline_item_image"><DatabaseValue database_name="event_box_gachas" path="[].prize[].item_id" indexes={[eventIdx, idx]} pageData={pageData} />{c.item_id > 0 ? <ItemLink pageData={pageData} id={c.item_id} type={ItemLinkType.Image} /> : ""}</div></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].prize[].value" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].prize[].num" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "missions")} />
+
+<table>
+<tr><th>Id</th><th>Enabled</th><th>Order</th><th>Time</th><th>Condition</th><th>Type</th><th>Group Id</th></tr>
+{eventData.mission_text.map((c, idx) => (<tr>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].order" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].time" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].condition" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].type" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_box_gachas" path="[].mission_text[].group_id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "images")} />
+<Tabs>
+{eventData.media_banner ? <TabItem label={"Media banner"}><img src={"/data/images/event/media_banner/"+eventData.media_banner+".jpg"} /></TabItem> : ""}
+{eventData.media_title ? <TabItem label={"Media title"}><img src={"/data/images/media_titles/events/"+eventData.media_title+".jpg"} /></TabItem> : ""}
+{eventData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
+{eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
+</Tabs>
+
+{eventData.refs ? (
+<TocAnchor data={findToc(toc, "refs")} />
+<Tabs>
+{eventData.refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>) : ""
+}
+
+{eventData.sources_url ? (
+<TocAnchor data={findToc(toc, "sources")} />
+<ul>
+  {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
+</ul>
+) : ""}
+
+</StarlightPage>

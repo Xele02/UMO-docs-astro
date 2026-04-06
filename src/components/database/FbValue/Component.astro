@@ -1,0 +1,16 @@
+---
+import DateDisplay from '@components/date/DateDisplay';
+import { getFbValueData, type FbValueCompProps } from './helpers_client';
+import type { FbEntries } from '@data/json/database/schema';
+
+export interface Props<T extends FbEntries> extends FbValueCompProps<T> {}
+
+const data = getFbValueData(Astro.props);
+---
+<code class="tooltipTarget"
+        data-pr-position="top"
+        data-pr-at="center top-6"
+        data-pr-my="center bottom"
+        data-tooltip-type="TooltipSimpleText"
+        data-tooltip-value={"fb://"+Astro.props.database_name+"/"+Astro.props.path}
+        style={{ cursor: 'pointer' }}>{data.value instanceof Date ? <DateDisplay date={data.value} client:load /> : data.value}</code>

@@ -1,0 +1,7 @@
+---
+import type { Test3_A, Test3_B, Test3_Name1, Test3_Name2 } from './_test3'
+
+export type Props = Test3_B<Test3_A<Test3_Name1, Test3_Name2>[]>
+//const props = Astro.props satisfies Props
+
+---

@@ -1,0 +1,42 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam } from '@components/route_helpers_client';
+import TitleBgImage from '@components/title-bg/TitleBgImage/Component';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addDatabaseData(["ar_event"])
+    .then(b => b.build());
+  return [...new Set(pageData.database.ar_event.m_chengeBg.map(bg => bg.bgId))].map(s =>
+    ({
+      params:{id:getSlugParam("title-bg", s, pageData)},
+      props:{id:s}
+    })
+  )
+}
+
+const {id} = Astro.props;
+const pageData = await new PageDataBuilder().addDatabaseData(["ar_event"])
+    .then(b => b.build());
+
+---
+<StarlightPage frontmatter={{title:id.toString()}}>
+<UniqueTooltip client:only="react" />
+
+Enabled date : 
+<ul>
+{
+    pageData.database.ar_event.m_chengeBg.filter((d) => d.bgId == id).map((d) => {
+      const idx = pageData.database.ar_event.m_chengeBg.indexOf(d);
+        return (
+            <li><DatabaseValue pageData={pageData} database_name="ar_event" path={"m_chengeBg[].startTime"} indexes={[idx]} display_type="date" /> - <DatabaseValue pageData={pageData} database_name="ar_event" path={"m_chengeBg[].endTime"} indexes={[idx]} display_type="date" /></li>
+        );
+    })
+}
+</ul>
+<TitleBgImage id={id} /></>
+
+</StarlightPage>

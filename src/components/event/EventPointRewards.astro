@@ -1,0 +1,31 @@
+---
+import type { EventDatabases, EventPointRewardsProps } from './helpers_client'
+import DatabaseValue from '@components/database/DatabaseValue/Component';
+import ItemLink from '@components/item/ItemLink/Component';
+import { ItemLinkType } from '@components/item/ItemLink/helpers_client2';
+
+export interface Props<T extends EventDatabases = "event_battles"> extends EventPointRewardsProps<T> {}
+
+const { database, data, pageData, eventIdx } = Astro.props;
+
+---
+
+<table>
+<tr><th>Points</th><th>Items</th><th>Count</th><th>Reward Id</th><th>Pickup</th></tr>
+{data.map((c, idx) => {
+  return (<tr style={c.pickup ? {backgroundColor:"#eeeeee"}:{}}><td><DatabaseValue database_name={database} path="[].total_rewards[].point" indexes={[eventIdx, idx]} pageData={pageData} /></td><td>
+    {c.rewards.map((it, idx2) => {
+      return (<div class="inline_item_image"><DatabaseValue database_name={database} path="[].total_rewards[].rewards[].item_id" indexes={[eventIdx, idx, idx2]} pageData={pageData} /><div class="not-content"><ItemLink id={it.item_id} pageData={pageData} type={ItemLinkType.Image} /> {it.limit?" limit:"+it.limit:""}</div></div>)
+    })}
+    </td><td>
+    {c.rewards.map((it, idx2) => {
+      return <Fragment>x<DatabaseValue database_name={database} path="[].total_rewards[].rewards[].count" indexes={[eventIdx, idx, idx2]} pageData={pageData} /></Fragment>
+    })}
+    </td><td>
+    {c.rewards.map((it, idx2) => {
+      return it.reward_id != 0 ? <DatabaseValue database_name={database} path="[].total_rewards[].rewards[].reward_id" indexes={[eventIdx, idx, idx2]} pageData={pageData} /> : ""
+    })}
+    </td><td>{c.pickup ? "Yes":""}</td></tr>)
+})}
+</table>
+

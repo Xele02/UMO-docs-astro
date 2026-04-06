@@ -1,0 +1,42 @@
+---
+import { type KKLDOOJBJMNDbSchemaPartial } from '@data/json/database/scene/scene.schema';
+import { pageDataSceneListSpec, ScenesList } from './Component'
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import type { PageDataDatabase } from '@components/database/helpers_client';
+import type { DeepType } from '@components/helpers_client';
+
+export interface Props
+{
+    pageData:PageDataSceneFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+export const pageDataSceneFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("scene", "CDENCMNHNGA[].PPEGAKEIEGM")
+    .addDatabaseDeepPick("scene", "CDENCMNHNGA[].BCCHOBPJJKE")
+    .addBuilder(pageDataSceneListSpec)
+    .addFlag("SceneFilterList"))
+type PageDataSceneFilterList = PageDataSpecBuilderInfer<typeof pageDataSceneFilterListSpec>
+
+const isValid = (scene:KKLDOOJBJMNDbSchemaPartial) =>
+{
+    return scene && scene.PPEGAKEIEGM == 2 && (!Astro.props.ids || Astro.props.ids.includes(scene?.BCCHOBPJJKE || 0));
+}
+
+const sceneList = Astro.props.pageData.database.scene.CDENCMNHNGA.filter(c => c && isValid(c)).map(d => d.BCCHOBPJJKE);
+const hydrate = Astro.props.hydrate || false;
+
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataSceneListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataSceneListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataSceneListSpec)
+        .addArrayFilter("database.scene.CDENCMNHNGA",  (data:DeepType<PageDataDatabase<["scene"]>, "database.scene.CDENCMNHNGA[]">, _:number) => sceneList.includes(data.BCCHOBPJJKE))
+    filteredPageData = pageDataSceneListSpec2.filter(filteredPageData);
+}
+
+---
+{hydrate && <ScenesList ids={sceneList} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <ScenesList ids={sceneList} pageData={filteredPageData} hydrate={hydrate} />}

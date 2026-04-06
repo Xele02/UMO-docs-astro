@@ -1,0 +1,33 @@
+---
+import { getAdvData, getAdvList, getBgsList, type AdvSchema } from '@components/adventure/helpers_server'
+
+const bgList = await getBgsList();
+const advInfo = await getAdvList();
+const bgByAdv:{[k:string]:string[]} = Object.fromEntries(bgList.map(c => ([c,[]])));
+for(var adv of advInfo)
+{
+    const adv_data:AdvSchema = await getAdvData(adv);
+    adv_data.PIIOHCJFHBD.forEach((d) => 
+    {
+        d.IIBAJDOLFBM.filter((e) => e.BNFLNMGOJCM==2).forEach((e) => 
+        {
+            e.BPODDGNIDBG.forEach((f) => 
+            {
+                f = f.replace("\r","")
+                if(f in bgByAdv)
+                    bgByAdv[f].push(adv)
+            })
+        })
+    })
+}
+
+---
+<section class="row">
+{bgList.map((id:number) => {
+    return (<article class="col col--5 margin-bottom--lg" >
+    <h2>{id}</h2>
+    <img src={"/data/images/adv/bg/"+id.toString().padStart(4, '0')+".jpg"} style={ {aspectRatio:"16/9"} } />
+    {bgByAdv[id.toString()].sort((a, b) => parseInt(a)-parseInt(b)).map((c, idx) => <Fragment key={idx}>{!!idx && " - "}{c}</Fragment>)}
+    </article>);
+})}
+</section>

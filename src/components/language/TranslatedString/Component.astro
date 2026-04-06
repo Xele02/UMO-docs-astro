@@ -1,0 +1,8 @@
+---
+import { getTranslatedStringData, type TranslatedStringDataInput } from "./helpers_client";
+
+export type Props = TranslatedStringDataInput
+
+const data = getTranslatedStringData(Astro.props);
+---
+{data.text}

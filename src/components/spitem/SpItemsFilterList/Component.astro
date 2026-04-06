@@ -1,0 +1,59 @@
+---
+import { pageDataSpItemsListSpec, SpItemsList } from './Component.tsx'
+import { _JBBIPIAABOJDbSchemaPartial } from '@data/json/database/sp_item/sp_item.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("sp_item", "CDENCMNHNGA[].PPFNGGCBJKC")
+    .addDatabaseDeepPick("sp_item", "CDENCMNHNGA[].PLALNIIBLOF"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataSpItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataSpItemsListSpec)
+    .addFlag("SpItemsFilterList"))
+type PageDataSpItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataSpItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataSpItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.sp_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PLALNIIBLOF == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["sp_item"])
+    .then(b => b.addSlugData("spitem"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                sp_item:{
+                    CDENCMNHNGA:data.database?.sp_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _JBBIPIAABOJDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.sp_item.CDENCMNHNGA.filter(c => c && isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <SpItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <SpItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

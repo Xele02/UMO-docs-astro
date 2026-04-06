@@ -1,0 +1,56 @@
+---
+import { ComposList, pageDataCompoListSpec } from './Component.tsx'
+import { _MLMDKHBFOJMDbSchemaPartial } from '@data/json/database/compo/compo.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("compo", "CDENCMNHNGA[].PPFNGGCBJKC"))
+
+export const pageDataComposFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataCompoListSpec)
+    .addFlag("ComposFilterList"))
+type PageDataComposFilterList = PageDataSpecBuilderInfer<typeof pageDataComposFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataComposFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+type DataValid = DeepType<PageDataSpecBuilderInfer<typeof _pageDataValidSpec>, "database.compo.CDENCMNHNGA[]">
+const isValid = (info:DataValid) =>
+{
+    return info && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilderT(Astro.props.pageData).addDatabaseData(["compo"])
+    .then(b => b.addSlugData("compo"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                compo:{
+                    CDENCMNHNGA:data.database?.compo?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _MLMDKHBFOJMDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.compo.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <ComposList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <ComposList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

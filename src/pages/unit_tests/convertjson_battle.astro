@@ -1,0 +1,213 @@
+---
+import { ExportJson } from "./_printjson";
+
+import json_in from './battle_in.json'
+
+const json_out = {
+    settings: // HMBHNLCFDIH
+    {
+        id:json_in.HMBHNLCFDIH.OBGBAOLONDD, //OBGBAOLONDD_UniqueId
+        name:json_in.HMBHNLCFDIH.OPFGFINHFCE, //OPFGFINHFCE_name
+        ranking_name:json_in.HMBHNLCFDIH.HEDAGCNPHGD, //HEDAGCNPHGD_RankingName
+        ranking_name2:json_in.HMBHNLCFDIH.IDGAEEJLGIK, //IDGAEEJLGIK_Ranking2Name
+        name_for_api:json_in.HMBHNLCFDIH.OCGFKMHNEOF, //OCGFKMHNEOF_name_for_api
+        name_for_api2:json_in.HMBHNLCFDIH.OGMGLOFKKPA, //OGMGLOFKKPA_name_for_api_2
+        desc:json_in.HMBHNLCFDIH.FEMMDNIELFC, //FEMMDNIELFC_Desc
+        ranking_start:json_in.HMBHNLCFDIH.BONDDBOFBND, //BONDDBOFBND_RankingStart
+        ranking_end:json_in.HMBHNLCFDIH.HPNOGLIFJOP, //HPNOGLIFJOP_RankingEnd
+        EHHFFKAFOMC:json_in.HMBHNLCFDIH.EHHFFKAFOMC,
+        ranking_end2:json_in.HMBHNLCFDIH.LNFKGHNHJKE, //LNFKGHNHJKE_RankingEnd2
+        reward_start:json_in.HMBHNLCFDIH.JGMDAOACOJF, //JGMDAOACOJF_RewardStart
+        reward_end:json_in.HMBHNLCFDIH.IDDBFFBPNGI, //IDDBFFBPNGI_RewardEnd
+        rewrd_end2:json_in.HMBHNLCFDIH.KNLGKBBIBOH, //KNLGKBBIBOH_RewardEnd2
+        inventory_end_date:json_in.HMBHNLCFDIH.JBFDHOIKAIK,//JBFDHOIKAIK_InventoryEndDate
+        ranking_reward_scene:json_in.HMBHNLCFDIH.KHIKEGLBGAF, // KHIKEGLBGAF_RankingRewardScene
+        ranking_reward_scene2:json_in.HMBHNLCFDIH.DPJCFLKFEPN, // DPJCFLKFEPN_RankingRewardScene2
+        item_type:json_in.HMBHNLCFDIH.MJBKGOJBPAD, // MJBKGOJBPAD
+        month_odd:json_in.HMBHNLCFDIH.JMJDLDEIFKE, // JMJDLDEIFKE
+        day_group:json_in.HMBHNLCFDIH.AHKNMANFILO, // AHKNMANFILO
+        save_idx:json_in.HMBHNLCFDIH.MOEKELIIDEO, // MOEKELIIDEO
+        lb:json_in.HMBHNLCFDIH.OMCAOJJGOGG, // OMCAOJJGOGG
+        ranking_support:json_in.HMBHNLCFDIH.HKKNEAGCIEB, // HKKNEAGCIEB
+        extream_open:json_in.HMBHNLCFDIH.AHKPNPNOAMO, // AHKPNPNOAMO
+        EKJFNHHKBPL:json_in.HMBHNLCFDIH.EKJFNHHKBPL,
+        songs:json_in.HMBHNLCFDIH.JKFPADIAKCK, //JKFPADIAKCK_Songs
+        key_prefix:json_in.HMBHNLCFDIH.OCDMGOGMHGE, // OCDMGOGMHGE
+        NJKIMJAFCPC:json_in.HMBHNLCFDIH.PJBILOFOCIC, //PJBILOFOCIC
+        ranking_threshold:json_in.HMBHNLCFDIH.JHPCPNJJHLI, // JHPCPNJJHLI
+        play_cost:json_in.HMBHNLCFDIH.HIAMHLLHAON.slice(0, json_in.HMBHNLCFDIH.HIAMHLLHAON.length / 2), // HIAMHLLHAON_PlayCost / 2
+        play_cost_line6:json_in.HMBHNLCFDIH.HIAMHLLHAON.slice(json_in.HMBHNLCFDIH.HIAMHLLHAON.length / 2), // HIAMHLLHAON_PlayCost / 2 next
+        //play_cost:json_in.HMBHNLCFDIH.HIAMHLLHAON,
+        //play_cost_line6:[],
+        start_adventure_id:json_in.HMBHNLCFDIH.HIOOGLEJBKM, // HIOOGLEJBKM
+        end_adventure_id:json_in.HMBHNLCFDIH.FJCADCDNPMP, // FJCADCDNPMP
+        help_ids:json_in.HMBHNLCFDIH.EJBGHLOOLBC, // EJBGHLOOLBC
+        drops:json_in.HMBHNLCFDIH.EEOGPJJCKHH, // EEOGPJJCKHH
+        LJENLHCBLEL:json_in.HMBHNLCFDIH.LJENLHCBLEL,
+        PLGNGKNPNCN:json_in.HMBHNLCFDIH.PLGNGKNPNCN,
+    },
+    total_rewards:json_in.MCHFABAKPMH.map((c, _) => ({ // MCHFABAKPMH
+        id:c.PPFNGGCBJKC,
+        point:c.FOILNHKHHDF,
+        pickup:c.JOPPFEHKNFO != 0,
+        rewards:[
+            {
+                item_id:c.AIHOJKFNEEN[0],
+                count:c.BFINGCJHOHI[0],
+                reward_id:c.JJHPDDPKBHF[0],
+                limit:c.HJAFPEBIBOP[0],
+            }
+        ]
+    })),
+    quests:json_in.MDDOGIAFDEI.map(c => ({ // MDDOGIAFDEI
+        desc:c.FEMMDNIELFC, // FEMMDNIELFC traduit
+        desc_balloon:c.BGBJPGEIEDE, // BGBJPGEIEDE traduit
+        enabled:c.PLALNIIBLOF, // PLALNIIBLOF
+        LMPPENOILPF:c.ADCKKAFCIAC, // ADCKKAFCIAC
+        id:c.PPFNGGCBJKC, // PPFNGGCBJKC
+        type:c.GBJFNGCDKPM, // GBJFNGCDKPM
+        target_music_type:c.BDKFOMGCOOE, // BDKFOMGCOOE
+        target_music_condition_id:c.PJGIAKGGHPF, // PJGIAKGGHPF
+        target_difficulty_type:c.MMCBOJHFDEF, // MMCBOJHFDEF
+        target_unit_type:c.JBECECBFFBF, // JBECECBFFBF
+        target_unit_condition_id:c.LDOMFAMFGLM, // LDOMFAMFGLM
+        target_unit_condition_value:c.BMDGADMKOIH, // BMDGADMKOIH
+        target_clear_type:c.AIIEBILNLGO, // AIIEBILNLGO
+        target_clear_condition_id:c.JOGDEMBADLO, // JOGDEMBADLO
+        target_clear_condition_value:c.GMJBANCDOJK, // GMJBANCDOJK
+        target_clear_count:c.AIEOAMKDHJC, // AIEOAMKDHJC
+        item_id:c.GLCLFMGPMAN, // GLCLFMGPMAN
+        item_count:c.MBJIFDBEDAC, // MBJIFDBEDAC
+        slt:c.JJHPDDPKBHF, // JJHPDDPKBHF
+        slt2:c.KOACGMPOIGN, // KOACGMPOIGN
+        link_quest_id:c.HLOBFDBFINJ, // HLOBFDBFINJ
+        order:c.FPOMEEJFBIG, // FPOMEEJFBIG
+        opened_at:c.FNEIADJMHHO, // FNEIADJMHHO
+        close_at:c.EICJBAEDMNM, // EICJBAEDMNM
+        is_limited:c.HJAFPEBIBOP // HJAFPEBIBOP != 0
+    })),
+    AFHHBNBCOKI:json_in.DDIGKGINBKL.map(c => ({ // DDIGKGINBKL
+        consecutive_win:c.EEAPIKNJNDB, // EEAPIKNJNDB_ConsecutiveWin
+        min:c.NNDBJGDFEEM, //NNDBJGDFEEM_Min
+        max:c.DOOGFEGEKLG, //DOOGFEGEKLG_max
+        bonus_value:c.DJJGNDCMNHF, //DJJGNDCMNHF_BonusValue
+        HNDOLKNBOIJ:c.HNDOLKNBOIJ,
+        HHGFOIMIGED:c.HHGFOIMIGED,
+        IBCMDICBGHH:c.IBCMDICBGHH,
+        HKAILALAFDG:c.HKAILALAFDG
+    })),
+    default_rivals:json_in.MDMKOGDHCIC.map(c => ({ //MDMKOGDHCIC
+        name:c.OPFGFINHFCE, //OPFGFINHFCE_name
+        notes_result:c.MJNMPAKBNKB, //MJNMPAKBNKB_NotesResult
+        luck:c.ENNCJKLIGKE, //ENNCJKLIGKE_Luck
+        leaf:c.PALEGNNHIKH, //PALEGNNHIKH_Leaf
+        excellent_ratio:c.JCDEDIOAGKE, //JCDEDIOAGKE_ExcellentRatio
+        costume_model_id:c.JFFOEAANFPG, //JFFOEAANFPG
+        difficulty:c.AKNELONELJK, //AKNELONELJK_difficulty
+        diva_id:c.DIPKCALNIII, //DIPKCALNIII_diva_id
+        diva_level:c.HEBKEJBDCBH, //HEBKEJBDCBH_diva_lv
+        enabled:c.PLALNIIBLOF, //PLALNIIBLOF_en
+        free_music_id:c.GOIKCKHMBDL, //GOIKCKHMBDL_FreeMusicId
+        id:c.PPFNGGCBJKC, //PPFNGGCBJKC_id
+        score1:c.EDJMDDAGCEJ, //EDJMDDAGCEJ_Score1
+        score2:c.HEFPAIOLBAG, //HEFPAIOLBAG_Score2
+        scene_id:c.GLILAGLJLEP, //GLILAGLJLEP_SceneId
+        scene_level:c.ECOLMPLOPFM, //ECOLMPLOPFM_SceneLevel
+        mlt:c.CFCIMKOHLIG, //CFCIMKOHLIG_Mlt
+        total:c.BDLNMOIOMHK, //BDLNMOIOMHK_total
+        combo:c.NLKEBAOBJCM, //NLKEBAOBJCM_combo
+        score:c.KNIFCANOHOC, //KNIFCANOHOC_score
+        score_average:c.IPPNCOHEEOD, //IPPNCOHEEOD_ScoreAverage
+    })),
+    bonuses:json_in.OLACFKILCFD.map(c => ( // OLACFKILCFD
+        {
+            id:c.PPFNGGCBJKC,
+            scene_id:c.CNKFPJCGNFE,
+            bonus_before:c.GNFBMCGMCFO,
+            bonus_after:c.BFFGFAMJAIG
+        }
+    )),
+    episode_bonus_by_scene_rarity:json_in.MIOCOKLMLBD.map(c => ( // MIOCOKLMLBD
+        {
+            id:c.PPFNGGCBJKC,
+            bonus_before:c.GNFBMCGMCFO,
+            bonus_after:c.BFFGFAMJAIG
+        }
+    )),
+    episode_bonus_info:/*json_in.HMBHNLCFDIH.KHPHAAMGMJP.map((c, idx) => ({
+        episode_id:c,
+        base_bonus:json_in.HMBHNLCFDIH.OFIAENKCJME[idx],
+        gacha_ids:[]
+    }))*/json_in.IEJLJIHIDJC.map(c => ( // IEJLJIHIDJC
+        {
+            episode_id:c.KHPHAAMGMJP,
+            base_bonus:c.OFIAENKCJME,
+            gacha_ids:c.JMLCLHHLJHM
+        }
+    )),
+    MBHDIJJEOFL:[]/*json_in.MHKNGJMEGFI.map(c => ( // MHKNGJMEGFI
+        {
+            id:c.PPFNGGCBJKC,
+            type:c.GBJFNGCDKPM,
+            value:c.JBGEEPFKIGG,
+            spurt:c.MAFAIIHJAFG
+        }
+    ))*/,
+    banner_info:json_in.IHNBOEPLJKE.map(c => ( // IHNBOEPLJKE
+        {
+            id:c.PPFNGGCBJKC,
+            open_at:c.PDBPFJJCADD,
+            close_at:c.FDBNFFNFOND,
+            desc:c.FEMMDNIELFC
+        }
+    )),
+    event_music:json_in.GHIHAGAOPNC.map(c => ({ // GHIHAGAOPNC
+        id:c.PPFNGGCBJKC, //PPFNGGCBJKC_id
+        enabled:c.PLALNIIBLOF, //PLALNIIBLOF_en
+        free_music_id:c.MPLGPBNJDJB, //MPLGPBNJDJB_FreeMusicId
+        center_skill:c.CPBFAMJEODF, //CPBFAMJEODF_c_skill
+        live_skill:c.MGHPJNNDCIG, //MGHPJNNDCIG_l_skill
+        open_at:c.PDBPFJJCADD, //PDBPFJJCADD_open_at
+        close_at:c.FDBNFFNFOND, //FDBNFFNFOND_close_at
+    })),
+    GCFOLMHPDBG:json_in.PLHPEOKOMHH.map(c => ({ // PLHPEOKOMHH
+        id:c.PPFNGGCBJKC, //PPFNGGCBJKC_id
+        enabled:c.PLALNIIBLOF, //PLALNIIBLOF_en
+        event_music_id:c.KOJMEPJBOJM, //KOJMEPJBOJM_EvMusicId
+        open_at:c.PDBPFJJCADD, //PDBPFJJCADD_open_at
+        close_at:c.FDBNFFNFOND, //FDBNFFNFOND_close_at
+    })),
+    class_datas:json_in.NIPMOFJPFJG.map(c => ({ // NIPMOFJPFJG
+        id:c.PPFNGGCBJKC, //PPFNGGCBJKC_id
+        enabled:c.PLALNIIBLOF, //PLALNIIBLOF_en
+        emblem_id:c.APGKOJKNNGP, //APGKOJKNNGP_EmblemId
+        score:c.AFKHNFBOMKI, //AFKHNFBOMKI_sc
+        ex_bonus:c.GCPKJPNENJJ, //GCPKJPNENJJ_ExBns
+        b_min:c.FLOAHHHAOLE, //FLOAHHHAOLE_BMin
+        b_max:c.COJMPBFFJFI, //COJMPBFFJFI_BMax
+        a_min:c.KPFDEBIEAME, //KPFDEBIEAME_AMin
+        a_max:c.MCBDCDLKACL, //MCBDCDLKACL_AMax
+        s_min:c.JLDNDNNDEEH, //JLDNDNNDEEH_SMin
+        s_max:c.LIIIGJFLAAB, //LIIIGJFLAAB_SMax
+        ex_min:c.NGNKKFNDEPD, //NGNKKFNDEPD_ExMin
+        ex_max:c.MKOKEGGPFBC, //MKOKEGGPFBC_ExMax
+        points:c.HHOFENIINIJ, //HHOFENIINIJ
+    })),
+    ADPFKHEMNBL:json_in.KIEKMCKCMGD.map(c => ( // KIEKMCKCMGD
+        {
+            "id":c.PPFNGGCBJKC,
+            "v1":c.KFCIJBLDHOK,
+            "v2":c.JLEIHOEGMOP
+        }
+    )),
+    "int_params":Object.fromEntries(json_in.BHGDNGHDDAC.map(c => (// BHGDNGHDDAC 
+        [c.LJNAKDMILMC, c.JBGEEPFKIGG]
+    ))),
+    "string_params":Object.fromEntries(json_in.MHGMDJNOLMI.map(c => (// MHGMDJNOLMI 
+        [c.LJNAKDMILMC, c.JBGEEPFKIGG]
+    )))
+}
+
+---
+<meta charset="utf-8"/>
+<ExportJson json_data={json_out} client:only="react" />

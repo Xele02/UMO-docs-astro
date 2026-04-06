@@ -1,0 +1,16 @@
+---
+title: Musics
+sidebar:
+    order: 3
+---
+
+import { ErrorDisplay } from '@components/PageContext'
+import { UniqueTooltip } from '@components/tooltip/Tooltip'
+import MusicsFilterList from '@components/music/MusicsFilterList/Component.astro'
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server'
+import { slugSpecBuilder } from '@components/route_helpers_client';
+ 
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<MusicsFilterList hydrate={true} pageData={await new PageDataBuilder().addDatabaseData(["music"]).then(b => b.addSpec(slugSpecBuilder["music"].build())).then(b => b.build())} />

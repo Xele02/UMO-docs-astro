@@ -1,0 +1,25 @@
+#tweetContainer { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.tweet { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.tweet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.tweet-username { font-weight: bold; }
+.tweet-date a { color: #657786; font-size: 13px; text-decoration: none; }
+.tweet-date a:hover { text-decoration: underline; }
+mark { background: yellow; padding: 0; }
+.tweet-images img { max-width: 100%; border-radius: 10px; margin-right: 8px; max-height: 250px; }
+.tweet-links a { color: #1DA1F2; text-decoration: none; font-size: 14px; }
+.tweet-links a:hover { text-decoration: underline; }
+.tag { display: inline-block; background: #e8f5fd; color: #1DA1F2; padding: 3px 8px; border-radius: 6px; margin: 2px; font-size: 13px; user-select: none; }
+.tag.clickable { cursor: pointer; }
+.tag.active { background: #1DA1F2; color: white; }
+.translateLink { font-size: 14px; color: #1DA1F2; text-decoration: underline; cursor: pointer; margin-top: 5px; display: inline-block; }
+.translationContainer textarea { width: 100%; resize: vertical; padding: 4px 8px; font-size: 14px; margin-top: 5px; border-radius: 6px; border: 1px solid #ccc; }
+.translationContainer button { margin-top: 5px; padding: 5px 10px; border-radius: 6px; background: #1DA1F2; color: white; border: none; cursor: pointer; }
+.translationContainer button:hover { background: #0d8ddb; }
+.tag-filters label { display: flex; align-items: center; gap: 4px; font-size: 14px; background: #e8f5fd; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+#tweetCount { font-size: 14px; color: #555; margin-left: 10px; }
+.tweet-text-container { display: flex; gap: 10px; flex-wrap: wrap; }
+.tweet-original, .tweet-translation { flex: 1; min-width: 200px; }
+.tweet-original { border-right: 1px solid #ccc; padding-right:5px; }
+.tweet-translation { padding-left:5px; }
+.tweet-original strong, .tweet-translation strong { display:block; margin-bottom:3px; }
+.tweet-text { font-size: 15px; white-space: pre-wrap; margin-bottom: 10px; }

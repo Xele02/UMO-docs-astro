@@ -1,0 +1,240 @@
+{
+  "settings": {
+    "id": 9001,
+    "name": "ワルキューレ 3rdLive 開催キャンペーン",
+    "name_for_api": "test_event_present_campaign_ranking_9001",
+    "ranking_start": 1517292000,
+    "ranking_end": 1517842799,
+    "ranking_end2": 0,
+    "reward_start": 1518242400,
+    "reward_end": 1518246000,
+    "reward_end2": 1518246000,
+    "month_odd": 1,
+    "day_group": 4,
+    "save_idx": 0,
+    "key_prefix": "event_present_campaign_m1_d4_",
+    "help_ids": [
+      8001,
+      8001,
+      8011
+    ]
+  },
+  "EENHCEEKBBD": [
+    {
+      "id": 1,
+      "month": 1,
+      "day": 30,
+      "start": 1517292000,
+      "end": 1517324399
+    },
+    {
+      "id": 2,
+      "month": 1,
+      "day": 31,
+      "start": 1517324400,
+      "end": 1517410799
+    },
+    {
+      "id": 3,
+      "month": 2,
+      "day": 1,
+      "start": 1517410800,
+      "end": 1517497199
+    },
+    {
+      "id": 4,
+      "month": 2,
+      "day": 2,
+      "start": 1517497200,
+      "end": 1517583599
+    },
+    {
+      "id": 5,
+      "month": 2,
+      "day": 3,
+      "start": 1517583600,
+      "end": 1517669999
+    },
+    {
+      "id": 6,
+      "month": 2,
+      "day": 4,
+      "start": 1517670000,
+      "end": 1517756399
+    },
+    {
+      "id": 7,
+      "month": 2,
+      "day": 5,
+      "start": 1517756400,
+      "end": 1517842799
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "count": 100,
+      "desc": "ライブチケット1枚、歌晶石1000個、ストーンセット大中小100個、シミュレーションライブチケット10枚",
+      "key_1": "present_campaign_vc_9001_1_",
+      "key_2": "present_campaign_item_9001_1_",
+      "PNFGDBDNODC": 1,
+      "ticket": 1,
+      "item_id": [
+        10000,
+        130003,
+        130002,
+        130001,
+        160001
+      ],
+      "item_count": [
+        1000,
+        100,
+        100,
+        100,
+        10
+      ]
+    },
+    {
+      "id": 2,
+      "count": 100,
+      "desc": "歌晶石1000個、ストーンセット大中小100個、シミュレーションライブチケット10枚",
+      "key_1": "present_campaign_vc_9001_2_",
+      "key_2": "present_campaign_item_9001_2_",
+      "PNFGDBDNODC": 7,
+      "ticket": 0,
+      "item_id": [
+        10000,
+        130003,
+        130002,
+        130001,
+        160001
+      ],
+      "item_count": [
+        1000,
+        100,
+        100,
+        100,
+        10
+      ]
+    },
+    {
+      "id": 3,
+      "count": 500,
+      "desc": "歌晶石500個、ストーンセット大中小100個、シミュレーションライブチケット10枚",
+      "key_1": "present_campaign_vc_9001_3_",
+      "key_2": "present_campaign_item_9001_3_",
+      "PNFGDBDNODC": 7,
+      "ticket": 0,
+      "item_id": [
+        10000,
+        130003,
+        130002,
+        130001,
+        160001
+      ],
+      "item_count": [
+        500,
+        100,
+        100,
+        100,
+        10
+      ]
+    },
+    {
+      "id": 4,
+      "count": 1000,
+      "desc": "歌晶石250個、ストーンセット大中小50個、シミュレーションライブチケット5枚",
+      "key_1": "present_campaign_vc_9001_4_",
+      "key_2": "present_campaign_item_9001_4_",
+      "PNFGDBDNODC": 7,
+      "ticket": 0,
+      "item_id": [
+        10000,
+        130003,
+        130002,
+        130001,
+        160001
+      ],
+      "item_count": [
+        250,
+        50,
+        50,
+        50,
+        5
+      ]
+    },
+    {
+      "id": 5,
+      "count": 10000,
+      "desc": "歌晶石50個、ストーンセット大中小25個、シミュレーションライブチケット2枚",
+      "key_1": "present_campaign_vc_9001_5_",
+      "key_2": "present_campaign_item_9001_5_",
+      "PNFGDBDNODC": 7,
+      "ticket": 0,
+      "item_id": [
+        10000,
+        130003,
+        130002,
+        130001,
+        160001
+      ],
+      "item_count": [
+        50,
+        25,
+        25,
+        25,
+        2
+      ]
+    },
+    {
+      "id": 6,
+      "count": 100000,
+      "desc": "歌晶石25個、ストーンセット大中小10個、シミュレーションライブチケット1枚",
+      "key_1": "present_campaign_vc_9001_6_",
+      "key_2": "present_campaign_item_9001_6_",
+      "PNFGDBDNODC": 7,
+      "ticket": 0,
+      "item_id": [
+        10000,
+        130003,
+        130002,
+        130001,
+        160001
+      ],
+      "item_count": [
+        25,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "count": 9999999,
+      "desc": "ストーンセット大中小10個",
+      "key_1": "",
+      "key_2": "present_campaign_item_9001_7_",
+      "PNFGDBDNODC": 7,
+      "ticket": 0,
+      "item_id": [
+        130003,
+        130002,
+        130001
+      ],
+      "item_count": [
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  "int_params": {
+    "test": 1
+  },
+  "string_params": {
+    "prize_template": "present_campaign_prize_9001",
+    "entry_url": "https://questant.jp/q/EILL34E5",
+    "kiyaku_template": "present_campaign_kiyaku_9001"
+  }
+}

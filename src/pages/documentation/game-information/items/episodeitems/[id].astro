@@ -1,0 +1,74 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import EpisodeItemImage from '@components/episodeitem/EpisodeItemImage/Component';
+import { getEpisodeItemImageUrl, pageDataEpisodeItemImageSpec } from '@components/episodeitem/EpisodeItemImage/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["episodeitem"].build())
+    .then(b => b.addDatabaseData(["epi_item"]))
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addDatabase(["epi_item"])
+    .addBuilder(pageDataEpisodeItemImageSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.epi_item.CDENCMNHNGA.map(s =>
+    ({
+      params:{id:getSlugParam("episodeitem", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+const id4 = id.toString().padStart(4, '0');
+const episodeItemName = pageData.language.master.jp["ep_i_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"evn_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"evdsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+const ogImage = Astro.site + getEpisodeItemImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:episodeItemName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><EpisodeItemImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="epi_item" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Rarity : <DatabaseValue database_name="epi_item" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Value : <DatabaseValue database_name="epi_item" path={`CDENCMNHNGA[].JBGEEPFKIGG`} indexes={[id - 1]} pageData={pageData} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

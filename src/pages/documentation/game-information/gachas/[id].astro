@@ -1,0 +1,258 @@
+---
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { gachaList } from '@components/database/helpers_client';
+import DateDisplay from '@components/date/DateDisplay';
+import { getItemId } from '@components/item/herlper_client';
+import ItemLink from '@components/item/ItemLink/Component';
+import { pageDataItemLinkSpec } from '@components/item/ItemLink/helpers_client';
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { PieCharts } from '@components/PieCharts';
+import { getSlugParam } from '@components/route_helpers_client';
+import SceneLink from '@components/scene/SceneLink/Component.astro';
+import { pageDataSceneLinkSpec, SceneLinkType } from '@components/scene/SceneLink/helpers_client';
+import { gachaLotSchema, gachaSchema } from '@data/json/gacha/gacha_schemas';
+import { getEntry } from 'astro:content';
+import { getCollection, type CollectionKey } from 'astro:content';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { Aside } from '@astrojs/starlight/components';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+export async function getStaticPaths() {  
+    const ids = (await Promise.all(gachaList.map(async c => {
+        const gachas = await getCollection(("gacha_"+c) as CollectionKey);
+        return gachas.map(d => parseInt(d.id));
+    }))).flat(1).sort((a, b) => a-b);
+
+    const pageDataSpec = new PageDataSpecBuilder()
+        .addLanguage(["string_literals", "menu"])
+        .addBuilder(pageDataSceneLinkSpec)
+        .addBuilder(pageDataItemLinkSpec)
+    const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return ids.map(s =>
+    ({
+      params:{id:getSlugParam("gacha", s, {})},
+      props:{id:s, pageData:pageData}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+const title = id.toString();
+const cat = Math.floor(id/10000);
+const dir = ["", "service", "", "debut", "decal", "", "", "", "", "special1", "special2"] as const;
+
+const gachaDb = await getEntry((`gacha_${dir[cat]}`) as CollectionKey, id.toString())
+if(!gachaDb)
+    throw new Error("Gacha not found")
+const gachaData = gachaSchema.parse(gachaDb.data);
+const gachaLotList = [...new Set(gachaData.map(c => c.item_set_name_for_api).flat(2).filter(c => c != undefined))];
+const lots = (await Promise.all(gachaLotList.map(async c => {
+    const lot = await getEntry("gacha_lots", dir[cat]+"/lot/"+c);
+    if(!lot)
+        throw new Error("Lot not found");
+    return gachaLotSchema.parse(lot.data)
+    }))).sort()
+
+const mediaTitleImages = [...new Set(gachaData.map(c => c.media_title).filter(c => c != undefined))]
+const mediaBannerImages = [...new Set(gachaData.map(c => c.media_banner).filter(c => c != undefined))]
+const homePickupImages = [...new Set(gachaData.map(c => c.home_pickup_image).filter(c => c != undefined))]
+const homeBannerImages = [...new Set(gachaData.map(c => c.home_banner_image).filter(c => c != undefined))]
+const pickupImages = [...new Set(gachaData.map(c => c.pickup_image).filter(c => c != undefined))]
+const productImages = [...new Set(gachaData.map(c => c.product_image).filter(c => c != undefined))]
+const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c != undefined))]
+
+---
+<StarlightPage frontmatter={{title:title}}>
+
+<Tabs>
+{gachaData.map((d, _) => {
+    const allTexts = [
+    ...[
+    {
+        name:"Name",
+        id:d.name,
+        bank:"string_literals"
+    }
+    ] as const satisfies TranslatedTextTableRowPropsNoLangArray,
+    ...(d.description.name ? [{
+            name:"Desc Name",
+            id:d.description.name,
+            bank:"string_literals"
+        }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ...(d.description.desc ? [
+    {
+            name:"Desc Desc",
+            id:d.description.desc,
+            bank:"string_literals"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ...(d.description.free_badge_mess ? [
+    {
+            name:"Desc Free badge message",
+            id:d.description.free_badge_mess,
+            bank:"string_literals"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ...(d.description.free_multi ? [
+    {
+            name:"Desc Free multi",
+            id:d.description.free_multi,
+            bank:"string_literals"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ...(d.description.free_single ? [
+    {
+            name:"Desc Free single",
+            id:d.description.free_single,
+            bank:"string_literals"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ...(d.description.kakutei && typeof(d.description.kakutei) == "string" ? [
+    {
+            name:"Desc Free single",
+            id:d.description.kakutei,
+            bank:"string_literals"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ...(d.description.label ? [
+    {
+            name:"Desc Label",
+            id:d.description.label,
+            bank:"menu"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+    ]
+    return (
+<TabItem label={d.label.toString()}>
+{d.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
+{d.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+<h2>Basic Infos</h2>
+<ul>
+    <li>Id : {d.id}</li>
+    {d.platform_product_id ? <li>Platform product id : {d.platform_product_id}</li> : ""}
+    <li>Product type : {d.productType}</li>
+    <li>Use limit : {d.buy_limit}</li>
+    <li>Group : {d.group_key}</li>
+    <li>Start : <DateDisplay date={d.opened_at} client:load /></li>
+    <li>End : <DateDisplay date={d.closed_at} client:load/></li>
+    {d.item_set_name_for_api ? <li>Item sets : 
+        <ul>
+            {d.item_set_name_for_api.map((e) => (<li>{e}</li>))}
+        </ul>
+    </li> : ""}
+    {d.imageUrl ? <li>Image Url : {d.imageUrl}</li> : ""}
+    <li>Label : {d.label}</li>
+    <li>Original name: {pageData.language.string_literals.jp[d.original_name.replace("_jp","")]}</li>
+    {d.normal_lot_free_setting ? <li>
+        Normal lot free settings :
+        <ul>
+            {d.normal_lot_free_setting.duration_days ? <li>Duration days: {d.original_name}</li> : ""}
+            {d.normal_lot_free_setting.reset_hours ? <li>Reset hours: {d.original_name}</li> : ""}
+            {d.normal_lot_free_setting.reset_count ? <li>Reset count: {d.original_name}</li> : ""}
+        </ul>
+    </li> : ""}
+    {d.price_by_currency ? <li>
+        Price : 
+        <ul>
+            {d.price_by_currency.entries().map(([e, v]) => <li class="not-content inline_item_image"><ItemLink id={getItemId(1, "", e)} type={ItemLinkType.Image} pageData={pageData} /> x{v}</li>)}
+        </ul>
+    </li> : ""}
+    <li>
+        Description :
+        <ul>
+            {d.description.banner_id ? <li>Banner Id : {d.description.banner_id}</li> : ""}
+            {d.description.bg_id ? <li>Bg Id : {d.description.bg_id}</li> : ""}
+            {d.description.cost_item_id ? <li>Cost item Id : {d.description.cost_item_id}</li> : ""}
+            <li>Day count : {d.description.day_count}</li>
+            <li>Disable carousel : {d.description.disable_carousel}</li>
+            {d.description.feature ? <li>Featured card : 
+                <ul>
+                {d.description.feature.map(c => <li><SceneLink pageData={pageData} id={c} type={SceneLinkType.Image} /></li>)}
+                </ul>
+            </li> : ""}
+            {d.description.free_multi ? <li>Free multi : {d.description.free_multi}</li> : ""}
+            {d.description.free_only ? <li>Free only : {d.description.free_only}</li> : ""}
+            {d.description.free_texture_id ? <li>Free texture : {d.description.free_texture_id}</li> : ""}
+            <li>Group id : {d.description.group_id}</li>
+            {d.description.label ? <li>Label : {d.description.label}</li> : ""}
+            <li>Original name : {pageData.language.string_literals.jp[d.description.original_name.replace("_jp","")]}</li>
+            {d.description.one_day ? <li>One day : {d.description.one_day}</li> : ""}
+            {d.description.open_time ? <li>Open time : <DateDisplay date={d.description.open_time} client:load /></li> : ""}
+            <li>Sale button visible : {d.description.sale_button_visible ? "true" : "false"}</li>
+            <li>Show popup : {d.description.show_popup ? "true" : "false"}</li>
+            {d.description.templ ? <li>Webpage template : {d.description.templ}</li> : ""}
+            {d.description.ver ? <li>Version : {d.description.ver}</li> : ""}
+            {d.description.view_order ? <li>View order : {d.description.view_order}</li> : ""}
+        </ul>
+    </li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={allTexts.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</TabItem>
+)}
+)}
+</Tabs>
+
+<h2>Images</h2>
+
+<Tabs>
+{mediaBannerImages.map(c => <TabItem label={"Media banner"}><img src={"/data/images/gachas/media_banner/"+c+".jpg"} /></TabItem>)}
+{mediaTitleImages.map(c => <TabItem label={"Media title"}><img src={"/data/images/media_titles/gachas/"+c+".jpg"} /></TabItem>)}
+{homePickupImages.map(c => <TabItem label="Home pickup"><img src={"/data/images/home_pickups/gachas/"+c+".jpg"} /></TabItem>)}
+{homeBannerImages.map(c => <TabItem label="Home Banner"><img src={"/data/images/home_banners/gachas/"+c+".png"} /></TabItem>)}
+{pickupImages.map(c => <TabItem label="Pickup"><img src={"/data/images/gachas/pickups/"+c+".png"} /></TabItem>)}
+{productImages.map(c => <TabItem label="Product"><img src={"/data/images/gachas/products/"+c+".png"} /></TabItem>)}
+{titleImages.map(c => <TabItem label="Title"><img src={"/data/images/gachas/titles/"+c+".png"} /></TabItem>)}
+</Tabs>
+
+<h2>Lots</h2>
+
+<Tabs>
+{lots.map((l, idx) => {
+    const pieData = {
+        labels:Object.entries(l.probability_per_group_key).map(([c, v]) => c.replace("rarity_","")+"*: "+v.toString()+"%" ),
+        datasets:[{
+            label:"Groups percentage",
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(255, 159, 64, 0.2)',
+            ],
+            data:Object.values(l.probability_per_group_key)
+        }]
+    }
+    const groups = [...new Set(l.items.map(c => c.group_key))].sort().reverse();
+    return (
+    <TabItem label={gachaLotList[idx]}>
+Desc : {l.description}
+<PieCharts data={pieData} client:only="react" />
+
+<Tabs>
+{groups.map(g => {
+    const items = l.items.filter(c => c.group_key == g).sort((a, b) => b.probability == a.probability ? a.value - b.value : b.probability - a.probability);
+    return (
+        <TabItem label={g.replace("rarity_","")+"*"}>
+        <table>
+        <tr><th>Card</th><th>Probability</th></tr>
+        {items.map(c => (<tr><td><SceneLink id={c.value} pageData={pageData} type={SceneLinkType.Image} /></td><td>{c.probability}%</td></tr>))}
+        </table>
+        </TabItem>)
+})}
+</Tabs>
+    </TabItem>
+)})}
+</Tabs>
+
+<Tabs>
+{gachaData.map(c => c.refs).flat(2).map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>
+
+</StarlightPage>

@@ -1,0 +1,42 @@
+---
+import TranslatedString from "@components/language/TranslatedString/Component";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl } from "@components/route_helpers_client";
+
+
+const pageData = await new PageDataBuilder().addDatabaseData(["login_bonuses"])
+    .then(b => b.addLanguageData({"string_literals":["jp"]}))
+    .then(b => b.build());
+
+const type = [
+    {name:"regular",title:"Regular"},
+    {name:"continue",title:"Continue"},
+    {name:"comback1",title:"Comeback 1"},
+    {name:"comback2",title:"Comeback 2"},
+    {name:"start",title:"Start"},
+    {name:"campaign",title:"Campaign"},
+    {name:"total",title:"Total"},
+    {name:"return",title:"Return"},
+];
+
+const typeData = type.map(c => ({...c, data:pageData.database.login_bonuses.filter(d => d.name_for_apis.startsWith(c.name)).sort((a, b) => a.id - b.id)})).filter(d => d.data.length && d.data.length > 0)
+
+---
+
+<p>Login bonuses are gift given once a day when connecting. Users get one type of item each day. There is multiple categories :</p>
+
+<ul>
+    <li>Regular : The standard daily bonus.</li>
+    <li>Continue : No idea</li>
+    <li>Comeback 1 : Bonus when the user return after 28 days not playing.</li>
+    <li>Comeback 2 : Stones bonus when the user return after 28 days not playing.</li>
+    <li>Start : The gifts you get after creating a new account.</li>
+    <li>Campaign : The bonus for a special event (Anniversary, special campaign, ...)</li>
+    <li>Total : No idea</li>
+    <li>Return : No idea</li>
+</ul>
+
+{typeData.map(d => (<Fragment>
+    <h2>{d.title}</h2>
+    {d.data.map(c => <div><a href={getUrl("login-bonus", c.id, pageData)}>{c.id} - <TranslatedString bank="string_literals" id={c.name} language="jp" pageData={pageData} /></a></div>)}
+</Fragment>))}

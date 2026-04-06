@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import GachaTicketsFilterList, { pageDataGachaTicketsFilterListSpec } from "@components/gachaticket/GachaTicketsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataGachaTicketsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.gacha_ticket.CDENCMNHNGA.filter(c => c.PLALNIIBLOF == 2).map(c => c.PPFNGGCBJKC);
+
+---
+
+<GachaTicketsFilterList ids={ids} pageData={pageData} hydrate={false} />

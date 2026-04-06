@@ -1,0 +1,11 @@
+---
+import CompoLink, { CompoTooltipRegister } from "./Component";
+import type { CompoLinkCompProps } from "./helpers_client";
+
+export interface Props extends CompoLinkCompProps {
+    
+}
+
+---
+<CompoTooltipRegister client:load />
+<CompoLink {...Astro.props} />

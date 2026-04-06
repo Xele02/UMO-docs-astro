@@ -1,0 +1,75 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import EmblemImage from '@components/emblem/EmblemImage/Component';
+import { getEmblemImageUrl, pageDataEmblemImageSpec } from '@components/emblem/EmblemImage/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(new PageDataSpecBuilder().addBuilder(slugSpecBuilder["emblem"]).addDatabase(["emblem"]).build()).then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addDatabase(["emblem"])
+    .addBuilder(pageDataEmblemImageSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+
+  return pageData.database.emblem.CDENCMNHNGA.filter(c => c.PLALNIIBLOF == 2).map(s =>
+    ({
+      params:{id:getSlugParam("emblem", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  )
+}
+
+const {id, pageData} = Astro.props;
+
+//const emblemData = pageData.database.emblem.CDENCMNHNGA[id - 1];
+const id4 = id.toString().padStart(4, '0');
+const emblemName = pageData.language.master.jp["em_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"em_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"em_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+const ogImage = Astro.site + getEmblemImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:emblemName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><EmblemImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="emblem" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Pic : <DatabaseValue database_name="emblem" path={`CDENCMNHNGA[].HANMDEBPBHG`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Order : <DatabaseValue database_name="emblem" path={`CDENCMNHNGA[].FPOMEEJFBIG`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Rarity : <DatabaseValue database_name="emblem" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]} pageData={pageData} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

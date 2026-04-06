@@ -1,0 +1,11 @@
+---
+import GrowItemLink, { GrowItemTooltipRegister } from "./Component";
+import type { GrowItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends GrowItemLinkCompProps {
+    
+}
+
+---
+<GrowItemTooltipRegister client:load />
+<GrowItemLink {...Astro.props} />

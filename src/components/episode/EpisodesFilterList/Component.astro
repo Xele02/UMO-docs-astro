@@ -1,0 +1,44 @@
+---
+import { EpisodesList, pageDataEpisodeListSpec } from './Component.tsx'
+import { _HMGPODKEFBADbSchemaPartial } from '@data/json/database/episode/episode.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("episode", "BBAJKJPKOHD[].KELFCMEOPPM")
+    .addDatabaseDeepPick("episode", "BBAJKJPKOHD[].PPEGAKEIEGM"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataEpisodesFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataEpisodeListSpec)
+    .addFlag("EpisodesFilterList"))
+type PageDataEpisodesFilterList = PageDataSpecBuilderInfer<typeof pageDataEpisodesFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataEpisodesFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.episode.BBAJKJPKOHD[]">//PageDataValid["database"]["episode"]["BBAJKJPKOHD"] extends (infer U)[] ? U : never
+const isValid = (info:Valid) =>
+{
+    return info && info.KELFCMEOPPM && info.PPEGAKEIEGM == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.KELFCMEOPPM));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const list = Astro.props.pageData.database.episode.BBAJKJPKOHD.filter(c => isValid(c)).map(d => d.KELFCMEOPPM);
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataEpisodeListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataEpisodeListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataEpisodeListSpec)
+        //.addArrayFilter("",  (data:DeepType<PageDataDatabase<["episode"]>, "database.episode.BBAJKJPKOHD[]">, _:number) => list.includes(data.KELFCMEOPPM))
+    filteredPageData = pageDataEpisodeListSpec2.filter(filteredPageData);
+}
+---
+{hydrate && <EpisodesList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <EpisodesList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

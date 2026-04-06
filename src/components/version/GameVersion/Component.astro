@@ -1,0 +1,15 @@
+---
+import DateDisplay from '@components/date/DateDisplay';
+import { getGameVersionData, type GameVersionCompProps } from './helpers_client'
+import { getUrl } from '@components/route_helpers_client';
+
+export interface Props extends GameVersionCompProps {
+
+}
+
+const { version, pageData } = Astro.props;
+const {versionData} = getGameVersionData(Astro.props);
+
+---
+{!versionData && ""}
+{versionData && version && <Fragment>[<a href={getUrl("version", version, pageData) || ""}>{version}</a>] {versionData.IBDFJIDNDJH && <DateDisplay date={versionData.IBDFJIDNDJH} client:load />} : {versionData.IIDCFMHCPLJ}</Fragment>}

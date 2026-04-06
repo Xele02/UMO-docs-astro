@@ -1,0 +1,180 @@
+{
+    "settings": // NGHKJOEDLIP
+    {
+        "id":OBGBAOLONDD,
+        "name":"OPFGFINHFCE",
+        "ranking_name":"HEDAGCNPHGD",
+        "name_for_api":"OCGFKMHNEOF",
+        "desc":"FEMMDNIELFC",
+        "ranking_start":BONDDBOFBND,
+        "ranking_end":HPNOGLIFJOP,
+        "EHHFFKAFOMC":,
+        "ranking_end2":LNFKGHNHJKE,
+        "reward_start":JGMDAOACOJF,
+        "reward_end":IDDBFFBPNGI,
+        "reward_end2":KNLGKBBIBOH,
+        "ranking_reward_scene":KHIKEGLBGAF,
+        "DPJCFLKFEPN":,
+        "item_type":MJBKGOJBPAD,
+        "songs":JKFPADIAKCK,
+        "EKJFNHHKBPL":,
+        "month_odd":POGEFBMBPCB,
+        "day_group":AHKNMANFILO,
+        "save_idx":MOEKELIIDEO,
+        "ranking_support":HKKNEAGCIEB,
+        "extream_open":AHKPNPNOAMO,
+        "lb":"OMCAOJJGOGG",
+        "key_prefix":"OCDMGOGMHGE",
+        "ranking_threshold":[JHPCPNJJHLI],
+        "EPHAKDAPAHE":[],
+        "play_cost":[HIAMHLLHAON],
+        "BKBEPOFJOJG":[],
+        "start_adventure_id":HIOOGLEJBKM,
+        "end_adventure_id":FJCADCDNPMP,
+        "help_ids":[EJBGHLOOLBC],
+        "drops":[EEOGPJJCKHH],
+        "HEABAENHIDE":[]
+    },
+    "total_rewards": // FCIPEDFHFEM
+    {
+        "id":PPFNGGCBJKC,
+        "point":DNBFMLBNAEE,
+        "pickup":JOPPFEHKNFO(bool),
+        "rewards":[ // AHJNPEAMCCH
+            {
+                "item_id":GLCLFMGPMAN,
+                "count":HMFFHLPNMPH,
+                "reward_id":NMKEOMCMIPP
+            }
+        ]
+    },
+    "quests":[ // Todo questschema // NNMPGOAGEOL
+        {
+            "desc":"FEMMDNIELFC",
+            "desc_balloon":"BGBJPGEIEDE",
+            "enabled":PLALNIIBLOF,
+            "LMPPENOILPF":ADCKKAFCIAC,
+            "id":PPFNGGCBJKC,
+            "type":GBJFNGCDKPM,
+            "group":(opt),
+            "target_music_type":BDKFOMGCOOE,
+            "target_music_condition_id":PJGIAKGGHPF,
+            "target_difficulty_type":MMCBOJHFDEF,
+            "target_unit_type":JBECECBFFBF,
+            "target_unit_condition_id":LDOMFAMFGLM,
+            "target_unit_condition_value":BMDGADMKOIH,
+            "target_clear_type":AIIEBILNLGO,
+            "target_clear_condition_id":JOGDEMBADLO,
+            "target_clear_condition_value":GMJBANCDOJK,
+            "target_clear_count":AIEOAMKDHJC,
+            "target_next_music":(opt),
+            "OOLNFBFBONH":(opt),
+            "JAFIPGKNCAA":(opt),
+            "JJALDEPKCIJ":(opt),
+            "HJNLDPMJFLB":(opt),
+            "item_id":GLCLFMGPMAN,
+            "item_count":MBJIFDBEDAC,
+            "slt":JJHPDDPKBHF,
+            "slt2":KOACGMPOIGN,
+            "link_quest_id":HLOBFDBFINJ,
+            "order":FPOMEEJFBIG,
+            "opened_at":FNEIADJMHHO,
+            "close_at":EICJBAEDMNM,
+            "is_limited":HJAFPEBIBOP != 0
+        }
+    ],
+    "cards":[
+        {  // HKODBHPMLCP
+            "category":JONPKLHMOBL,
+            "weight":MKNDAOHGOAK,
+            "points":EIOFPIHABFC,
+            "IAGDDKLKGJN":,
+            "desc2":"DCOFJKBIOAH",
+            
+            "desc":"FEMMDNIELFC",
+            "desc_balloon":"BGBJPGEIEDE",
+            "enabled":PLALNIIBLOF,
+            "LMPPENOILPF":ADCKKAFCIAC,
+            "id":PPFNGGCBJKC,
+            "type":GBJFNGCDKPM,
+            "group":(opt),
+            "target_music_type":BDKFOMGCOOE,
+            "target_music_condition_id":PJGIAKGGHPF,
+            "target_difficulty_type":MMCBOJHFDEF,
+            "target_unit_type":JBECECBFFBF,
+            "target_unit_condition_id":LDOMFAMFGLM,
+            "target_unit_condition_value":BMDGADMKOIH,
+            "target_clear_type":AIIEBILNLGO,
+            "target_clear_condition_id":JOGDEMBADLO,
+            "target_clear_condition_value":GMJBANCDOJK,
+            "target_clear_count":AIEOAMKDHJC,
+            "target_next_music":(opt),
+            "OOLNFBFBONH":(opt),
+            "JAFIPGKNCAA":(opt),
+            "JJALDEPKCIJ":(opt),
+            "HJNLDPMJFLB":(opt),
+            "item_id":GLCLFMGPMAN,
+            "item_count":MBJIFDBEDAC,
+            "slt":JJHPDDPKBHF,
+            "slt2":KOACGMPOIGN,
+            "link_quest_id":HLOBFDBFINJ,
+            "order":FPOMEEJFBIG,
+            "opened_at":FNEIADJMHHO,
+            "close_at":EICJBAEDMNM,
+            "is_limited":HJAFPEBIBOP != 0
+        }
+    ],
+    "bonuses":[ // GEGAEDDGNMA
+        {
+            "id":PPFNGGCBJKC,
+            "scene_id":CNKFPJCGNFE,
+            "bonus_before":GNFBMCGMCFO,
+            "bonus_after":BFFGFAMJAIG,
+        }
+    ],
+    "episode_bonus_by_scene_rarity":[ // OGMHMAGDNAM
+        {
+            "id":PPFNGGCBJKC,
+            "bonus_before":GNFBMCGMCFO,
+            "bonus_after":BFFGFAMJAIG,
+        }
+    ],
+    "episode_bonus_info":[ // LHAKGDAGEMM
+        {
+            "episode_id":KHPHAAMGMJP,
+            "base_bonus":OFIAENKCJME,
+            "gacha_ids":[KDNMBOBEGJM]
+        }
+    ],
+    "ADPFKHEMNBL":[ // KIEKMCKCMGD/2
+        {
+            "id":PPFNGGCBJKC,
+            "v1":KFCIJBLDHOK,
+            "v2":JLEIHOEGMOP
+        }
+    ],
+    "MBHDIJJEOFL":[ // MBHDIJJEOFL
+        {
+            "id":PPFNGGCBJKC,
+            "type":INDDJNMPONH,
+            "value":JBGEEPFKIGG,
+            "spurt":MAFAIIHJAFG
+        }
+    ],
+    "int_params":// FJOEBCMGDMI LJNAKDMILMC/JBGEEPFKIGG
+    {
+    },
+    "string_params":// OHJFBLFELNK LJNAKDMILMC/JBGEEPFKIGG
+    {
+    },
+    "rewards":[],
+    "players_results":[],
+    "refs":[],
+    "status":,
+    "comments":"",
+    "media_banner":,
+    "home_pickup_image":,
+    "home_banner_image":,
+    "banner":,
+    "music_image":
+}

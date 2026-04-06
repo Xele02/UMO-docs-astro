@@ -1,0 +1,79 @@
+---
+import type { DatabaseType } from '@components/database/helpers_client';
+import type { DeepKeyOf } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import type { FBKPFMKPMAFDbSchema } from '@data/json/database/costume/costume.schema';
+
+export const pageDataCostumeUpgradeTableRowUnlockSpec = (
+  new PageDataSpecBuilder()
+  .addDatabaseDeepPick("costume", "CDENCMNHNGA[].BJGNGNPHCBA[]")
+  .addFlag("CostumeUpgradeTableRowUnlock"))
+type PageDataCostumeUpgradeTableRowUnlock = PageDataSpecBuilderInfer<typeof pageDataCostumeUpgradeTableRowUnlockSpec>
+
+export interface Props 
+{
+    cosId:number,
+    idx:number,
+    level:FBKPFMKPMAFDbSchema
+    pageData:PageDataCostumeUpgradeTableRowUnlock
+}
+
+const levelPath:DeepKeyOf<DatabaseType<"costume">> = "CDENCMNHNGA[].BJGNGNPHCBA[]" as const;
+const indexes=[Astro.props.cosId - 1, Astro.props.idx];
+
+export type CostumeUpgradeTableRowUnlockSlotDataDatabase = {
+    path:DeepKeyOf<DatabaseType<"costume">>,
+    indexes:number[],
+  }
+export type CostumeUpgradeTableRowUnlockSlotDataItem = {
+    id:number,
+  }
+export type CostumeUpgradeTableRowUnlockSlotDataStat = {
+    type:number,
+    value:number
+  }
+export type CostumeUpgradeTableRowUnlockSlotDataSupplate = {
+    attr:number,
+    status:number
+  }
+
+type SlotData = {
+  data:CostumeUpgradeTableRowUnlockSlotDataDatabase,
+  slot?:undefined
+} | {
+  data:CostumeUpgradeTableRowUnlockSlotDataItem,
+  slot:"item"
+} | {
+  data:CostumeUpgradeTableRowUnlockSlotDataStat,
+  slot:"stat"
+} | {
+  data:CostumeUpgradeTableRowUnlockSlotDataSupplate
+  slot:"supplate"
+}
+
+// server, generic react/astro
+const getText = async ({getSlot}:{getSlot:(props:SlotData)=>Promise<string>}):Promise<string> =>
+{
+  switch(Astro.props.level.INDDJNMPONH)
+  {
+    case 0:
+      return "None";
+    case 1:
+      return "("+await getSlot({data:{path:`${levelPath}.INDDJNMPONH`, indexes:indexes}})+")Costume Effect, skill level "+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 0]}});
+    case 2:
+    case 3:
+      return "("+await getSlot({data:{path:`${levelPath}.INDDJNMPONH`, indexes:indexes}})+")Get Object : "+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 1]}})+"x "+await getSlot({data:{id:Astro.props.level.PIBLLGLCJEO[0]}, slot:"item"})+"("+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 0]}})+")";
+    case 4:
+      return "("+await getSlot({data:{path:`${levelPath}.INDDJNMPONH`, indexes:indexes}})+")Unlock costume color "+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 0]}});
+    case 5:
+      return "("+await getSlot({data:{path:`${levelPath}.INDDJNMPONH`, indexes:indexes}})+")Add stat : "+await getSlot({data:{type:Astro.props.level.PIBLLGLCJEO[0],value:Astro.props.level.PIBLLGLCJEO[1]}, slot:"stat"})+"("+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 0]}})+"/"+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 1]}})+")";
+    case 6:
+      return "("+await getSlot({data:{path:`${levelPath}.INDDJNMPONH`, indexes:indexes}})+")Unlock support plate "+await getSlot({data:{attr:Astro.props.level.PIBLLGLCJEO[0],status:Astro.props.level.PIBLLGLCJEO[1]}, slot:"supplate"})+"("+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 0]}})+"/"+await getSlot({data:{path:`${levelPath}.PIBLLGLCJEO[]`, indexes:[...indexes, 1]}})+")";
+  }
+  return "";
+}
+
+const text = await getText({getSlot: (async (props:SlotData) => await Astro.slots.render(props.slot || 'default', [props.data]))});
+
+---
+{text != "" && (<Fragment set:html={text} />)}

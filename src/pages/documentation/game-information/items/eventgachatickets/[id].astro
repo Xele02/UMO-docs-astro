@@ -1,0 +1,82 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import EventGachaTicketImage from '@components/eventgachaticket/EventGachaTicketImage/Component';
+import { getEventGachaTicketImageUrl, pageDataEventGachaTicketImageSpec } from '@components/eventgachaticket/EventGachaTicketImage/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["eventgachaticket"].build())
+    .then(b => b.addDatabaseData(["event_gacha_ticket"]))
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addDatabase(["event_gacha_ticket"])
+    .addBuilder(pageDataEventGachaTicketImageSpec)
+    .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.event_gacha_ticket.CDENCMNHNGA.map(s =>
+    ({
+      params:{id:getSlugParam("eventgachaticket", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+const id4 = id.toString().padStart(4, '0');
+const eventGachaTicketName = pageData.language.master.jp["egt_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"egt_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"egt_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+const ogImage = Astro.site + getEventGachaTicketImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:eventGachaTicketName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><EventGachaTicketImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Event Number : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].EJPKFBHNDGI`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Event Id : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].GOBMACPDDCL`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Value : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].JBGEEPFKIGG`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Enabled : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].PLALNIIBLOF`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Max : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].DOOGFEGEKLG`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Version : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].IJEKNCDIIAE`} indexes={[id - 1]} pageData={pageData} /><GameVersion pageData={pageData} version={pageData.database.event_gacha_ticket.CDENCMNHNGA[id - 1].IJEKNCDIIAE} /></li>
+    <li>Expire : <DatabaseValue database_name="event_gacha_ticket" path={`CDENCMNHNGA[].EMIJNAFJFJO`} indexes={[id - 1]} pageData={pageData} display_type="date" /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

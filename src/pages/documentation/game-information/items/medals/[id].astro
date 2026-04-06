@@ -1,0 +1,84 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import MedalImage from '@components/medal/MedalImage/Component';
+import { getMedalImageUrl, pageDataMedalImageSpec } from '@components/medal/MedalImage/helpers_client';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import DateDisplay from '@components/date/DateDisplay';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["medal"].build())
+    .then(b => b.addDatabaseData(["medal"]))
+    .then(b => b.build());
+    
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["medal"])
+    .addLanguage(["master"])
+    .addBuilder(pageDataMedalImageSpec)
+    .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.medal.CDENCMNHNGA.filter(c => c.PLALNIIBLOF == 2).map(s =>
+    ({
+      params:{id:getSlugParam("medal", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+//const medalData = pageData.database.grow_item.CDENCMNHNGA[id - 1];
+const id4 = id.toString().padStart(4, '0');
+const medalName = pageData.language.master.jp["mdl_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"mdl_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"mdl_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+const ogImage = Astro.site + getMedalImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:medalName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><MedalImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="medal" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Type : <DatabaseValue database_name="medal" path={`CDENCMNHNGA[].GBJFNGCDKPM`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Month : <DatabaseValue database_name="medal" path={`CDENCMNHNGA[].IBAKPKKEDJM`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Value : <DatabaseValue database_name="medal" path={`CDENCMNHNGA[].JBGEEPFKIGG`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Start : <DateDisplay date={pageData.database.medal.CDENCMNHNGA[id - 1].AHILKBKLFJM} client:load /></li>
+    <li>End : <DateDisplay date={pageData.database.medal.CDENCMNHNGA[id - 1].ODPMNBBBBIM} client:load /></li>
+    <li>Rarity : <DatabaseValue database_name="medal" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Version : <DatabaseValue database_name="medal" path={`CDENCMNHNGA[].IJEKNCDIIAE`} indexes={[id - 1]} pageData={pageData} /><GameVersion pageData={pageData} version={pageData.database.medal.CDENCMNHNGA[id - 1].IJEKNCDIIAE} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

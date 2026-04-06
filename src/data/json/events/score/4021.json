@@ -1,0 +1,41 @@
+{
+    "settings":
+    {
+        "id":4021,
+        "name":"\u30DF\u30B9\u30FB\u30DE\u30AF\u30ED\u30B9\u30B3\u30F3\u30C6\u30B9\u30C8\u3000\u8D85\u6642\u7A7A\u8981\u585E\u30DE\u30AF\u30ED\u30B9",
+        "ranking_name":"\u30B9\u30B3\u30A2\u30E9\u30F3\u30AD\u30F3\u30B0",
+        "name_for_api":"score_ranking_4021",
+        "ranking_start":1654354800,
+        "ranking_end":1654689600,
+        "ranking_end2":1654693200,
+        "reward_start":1654696800,
+        "reward_end":1654873199,
+        "reward_end2":1654873199,
+        "ranking_reward_scene":40001,
+        "month_odd":0,
+        "day_group":1,
+        "save_idx":0,
+        "extream_open":1,
+        "ranking_support":1,
+        "free_music":"1569",
+        "key_prefix":"event_score_reward_m0_d1_",
+        "ranking_threshold":[1, 2, 3, 10, 100, 1000, 5000, 50000]
+    },
+    "string_params":
+    {
+    },
+    "int_params":
+    {
+        "ranking_point_max":99999999
+    },
+    "ADPFKHEMNBL":
+    [
+        {"id":1, "v1":30, "v2":50},
+        {"id":2, "v1":30, "v2":50},
+        {"id":3, "v1":30, "v2":50},
+        {"id":4, "v1":30, "v2":50},
+        {"id":5, "v1":30, "v2":50}
+    ],
+    "rewards":[],
+    "players_results":[]
+}

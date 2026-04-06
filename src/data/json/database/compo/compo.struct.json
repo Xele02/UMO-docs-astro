@@ -1,0 +1,90 @@
+
+{
+    "type" : "class",
+    "name" : "HHPEMHHCKBE_Compo",
+    "cryptedName" : "HHPEMHHCKBE",
+    "realName"    : "Compo",
+    "readerClass" : null,
+    "members"     : [
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "MLMDKHBFOJM",
+                "cryptedName" : "",
+                "realName"    : "MLMDKHBFOJM",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "PPFNGGCBJKC_id",
+                        "member_cryptedName" : "PPFNGGCBJKC",
+                        "member_realName"    : "id",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "EKLIPGELKCL_Rarity",
+                        "member_cryptedName" : "EKLIPGELKCL",
+                        "member_realName"    : "Rarity",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "property",
+                        "member_name" : "ItemIds",
+                        "member_cryptedName" : "",
+                        "member_realName"    : "ItemIds",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "property",
+                        "member_name" : "ItemCount",
+                        "member_cryptedName" : "",
+                        "member_realName"    : "ItemCount",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "field",
+            "member_name" : "CDENCMNHNGA_table",
+            "member_cryptedName" : "CDENCMNHNGA",
+            "member_realName"    : "table",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        }
+    ]
+}

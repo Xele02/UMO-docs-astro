@@ -1,0 +1,85 @@
+---
+import type { PageDataDatabase, PageDataFb } from '@components/database/helpers_client';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server'
+import TimlineView, { pageDataTimelineViewSpec } from '@components/timeline/TimelineView.tsx'
+
+export const pageDataTimeLineViewFilterSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(pageDataTimelineViewSpec)
+    .addFlag("TimeLineViewFilter")
+    .addFb(["version"])
+    .addDatabase(["ar_event"]))
+const pageData = await new PageDataBuilder().addSpec(pageDataTimeLineViewFilterSpec.build()).then(b => b.build());
+const eventsData:{[k:number]:{type:string, [k:string]:any}[]} = {}
+
+pageData.fb.version.MFLNKKKEGJH.forEach(v => {
+    if(!v.IBDFJIDNDJH)
+        return;
+    const d = new Date(v.IBDFJIDNDJH * 1000);
+    const timestamp = v.IBDFJIDNDJH == 1498834800 ? new Date(Date.UTC(2017, 7, 3)).getTime() : new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).getTime()
+    if(!timestamp)
+        return;
+    if(!(timestamp in eventsData))
+        eventsData[timestamp] = [];
+    eventsData[timestamp].push({
+        type:"game-version",
+        version:v.OFMGALJGDAO || -1,
+        name:v.IIDCFMHCPLJ || "",
+    })
+});
+pageData.database.ar_event.m_chengeBg.forEach(bg => {
+    if(!bg || !bg.endTime || !bg.startTime)
+        return;
+    const d = new Date(bg.endTime * 1000);
+    const timestamp = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).getTime();
+    if(!(timestamp in eventsData))
+        eventsData[timestamp] = [];
+    eventsData[timestamp].push({
+        "type":"title_bg",
+        "bgId":bg.bgId,
+        "duration":Math.round((bg.endTime - bg.startTime)) / 86400
+    });
+});
+pageData.database.event_scores.forEach(ev => {
+    if(!ev || !ev.settings.reward_end2 || !ev.settings.ranking_start)
+        return;
+    const d = new Date((ev.settings.reward_end2) * 1000);
+    const timestamp = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).getTime();
+    if(!(timestamp in eventsData))
+        eventsData[timestamp] = [];
+    eventsData[timestamp].push({
+        "type":"event-score",
+        "id":ev.settings.id,
+        "name":ev.settings.name,
+        "duration":Math.round((ev.settings.reward_end2 - ev.settings.ranking_start)) / 86400
+    });
+});
+
+pageData.database.event_collections.forEach(ev => {
+    if(!ev || !ev.settings.reward_end2 || !ev.settings.ranking_start)
+        return;
+    const d = new Date((ev.settings.reward_end2) * 1000);
+    const timestamp = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).getTime();
+    if(!(timestamp in eventsData))
+        eventsData[timestamp] = [];
+    eventsData[timestamp].push({
+        "type":"event-collection",
+        "id":ev.settings.id,
+        "name":ev.settings.name,
+        "duration":Math.round((ev.settings.reward_end2 - ev.settings.ranking_start)) / 86400
+    });
+})
+
+const pageDataTimelineViewSpec2 = new PageDataSpecBuilder()
+    .addBuilder(pageDataTimelineViewSpec)
+    .addArrayFilter("database.event_collections", (data:DeepType<PageDataDatabase<["event_collections"]>, "database.event_collections[]">, _:number) => data.settings.reward_start && data.settings.reward_end)
+    .addArrayFilter("database.event_scores", (data:DeepType<PageDataDatabase<["event_scores"]>, "database.event_scores[]">, _:number) => data.settings.reward_start && data.settings.reward_end2)
+    //.addArrayFilter("database.ar_event", (data:DeepType<PageDataDatabase<["ar_event"]>, "database.ar_event.m_chengeBg[]">, _:number) => data.endTime && data.startTime)
+    .addArrayFilter("fb.version.MFLNKKKEGJH", (data:DeepType<PageDataFb<["version"]>, "fb.version.MFLNKKKEGJH[]">, _:number) => data.IBDFJIDNDJH)
+const filteredPageData = pageDataTimelineViewSpec2.filter(pageData);
+---
+
+
+<TimlineView pageData={filteredPageData} eventsData={eventsData} client:only="react" />

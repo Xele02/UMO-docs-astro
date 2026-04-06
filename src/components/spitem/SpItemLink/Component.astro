@@ -1,0 +1,11 @@
+---
+import SpItemLink, { SpItemTooltipRegister } from "./Component";
+import type { SpItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends SpItemLinkCompProps {
+    
+}
+
+---
+<SpItemTooltipRegister client:load />
+<SpItemLink {...Astro.props} />

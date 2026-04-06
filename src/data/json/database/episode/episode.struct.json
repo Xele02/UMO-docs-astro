@@ -1,0 +1,238 @@
+
+{
+    "type" : "class",
+    "name" : "KMOGDEOKHPG_Episode",
+    "cryptedName" : "KMOGDEOKHPG",
+    "realName"    : "Episode",
+    "readerClass" : null,
+    "members"     : [
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "HMGPODKEFBA_EpisodeInfo",
+                "cryptedName" : "HMGPODKEFBA",
+                "realName"    : "EpisodeInfo",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int16",
+                        "member_type" : "field",
+                        "member_name" : "KELFCMEOPPM_EpisodeId",
+                        "member_cryptedName" : "KELFCMEOPPM",
+                        "member_realName"    : "EpisodeId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int16",
+                        "member_type" : "field",
+                        "member_name" : "IOFHEGJPHKG_StepId",
+                        "member_cryptedName" : "IOFHEGJPHKG",
+                        "member_realName"    : "StepId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int16",
+                        "member_type" : "field",
+                        "member_name" : "EILKGEADKGH_Order",
+                        "member_cryptedName" : "EILKGEADKGH",
+                        "member_realName"    : "Order",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "SByte",
+                        "member_type" : "field",
+                        "member_name" : "PPEGAKEIEGM_Enabled",
+                        "member_cryptedName" : "PPEGAKEIEGM",
+                        "member_realName"    : "Enabled",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "SByte",
+                        "member_type" : "field",
+                        "member_name" : "FGOGPCMHPIN_Count",
+                        "member_cryptedName" : "FGOGPCMHPIN",
+                        "member_realName"    : "Count",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int16"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "HHJGBJCIFON_Rewards",
+                        "member_cryptedName" : "HHJGBJCIFON",
+                        "member_realName"    : "Rewards",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "BBAJKJPKOHD_EpisodeList",
+            "member_cryptedName" : "BBAJKJPKOHD",
+            "member_realName"    : "EpisodeList",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "FMLIFJBPFNA_Step",
+                "cryptedName" : "FMLIFJBPFNA",
+                "realName"    : "Step",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int16",
+                        "member_type" : "field",
+                        "member_name" : "IOFHEGJPHKG_StepId",
+                        "member_cryptedName" : "IOFHEGJPHKG",
+                        "member_realName"    : "StepId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "SByte",
+                        "member_type" : "field",
+                        "member_name" : "FGOGPCMHPIN_Count",
+                        "member_cryptedName" : "FGOGPCMHPIN",
+                        "member_realName"    : "Count",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "JENFHJDFFAD_Pt",
+                        "member_cryptedName" : "JENFHJDFFAD",
+                        "member_realName"    : "Pt",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "KODIKHBMBBJ_Steps",
+            "member_cryptedName" : "KODIKHBMBBJ",
+            "member_realName"    : "Steps",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "JNIKPOIKFAC_Reward",
+                "cryptedName" : "JNIKPOIKFAC",
+                "realName"    : "Reward",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Boolean",
+                        "member_type" : "field",
+                        "member_name" : "MFKJAOLIPMA_IsVc",
+                        "member_cryptedName" : "MFKJAOLIPMA",
+                        "member_realName"    : "IsVc",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "JDLJPNMLFID_ItemCount",
+                        "member_cryptedName" : "JDLJPNMLFID",
+                        "member_realName"    : "ItemCount",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "KIJAPOFAGPN_ItemId",
+                        "member_cryptedName" : "KIJAPOFAGPN",
+                        "member_realName"    : "ItemId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "LFAAEPAAEMB_Rewards",
+            "member_cryptedName" : "LFAAEPAAEMB",
+            "member_realName"    : "Rewards",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        }
+    ]
+}

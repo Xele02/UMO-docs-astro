@@ -1,0 +1,358 @@
+
+{
+    "type" : "class",
+    "name" : "NBPHJDCOECH_Drop",
+    "cryptedName" : "NBPHJDCOECH",
+    "realName"    : "Drop",
+    "readerClass" : null,
+    "members"     : [
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "HNJKJCDDIMG_SetInfo",
+                "cryptedName" : "HNJKJCDDIMG",
+                "realName"    : "SetInfo",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "LIHEBNPAIFI_SId",
+                        "member_cryptedName" : "LIHEBNPAIFI",
+                        "member_realName"    : "SId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "property",
+                        "member_name" : "Items",
+                        "member_cryptedName" : "",
+                        "member_realName"    : "Items",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "KPEOJPKLJBH_Set",
+            "member_cryptedName" : "KPEOJPKLJBH",
+            "member_realName"    : "Set",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "OPGDJANLKBM_RateInfo",
+                "cryptedName" : "OPGDJANLKBM",
+                "realName"    : "RateInfo",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "BFOLFCOBBJD_RateId",
+                        "member_cryptedName" : "BFOLFCOBBJD",
+                        "member_realName"    : "RateId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "HMFFHLPNMPH_count",
+                        "member_cryptedName" : "HMFFHLPNMPH",
+                        "member_realName"    : "count",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "ADKDHKMPMHP_rate",
+                        "member_cryptedName" : "ADKDHKMPMHP",
+                        "member_realName"    : "rate",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "DOOGFEGEKLG_max",
+                        "member_cryptedName" : "DOOGFEGEKLG",
+                        "member_realName"    : "max",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "FDCBLEDPHBM_Rate",
+            "member_cryptedName" : "FDCBLEDPHBM",
+            "member_realName"    : "Rate",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "HNJKJCDDIMG_SetInfo",
+                "cryptedName" : "HNJKJCDDIMG",
+                "realName"    : "SetInfo",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "LIHEBNPAIFI_SId",
+                        "member_cryptedName" : "LIHEBNPAIFI",
+                        "member_realName"    : "SId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "property",
+                        "member_name" : "Items",
+                        "member_cryptedName" : "",
+                        "member_realName"    : "Items",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "LMILCGIFPGC_RareSet",
+            "member_cryptedName" : "LMILCGIFPGC",
+            "member_realName"    : "RareSet",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "OPGDJANLKBM_RateInfo",
+                "cryptedName" : "OPGDJANLKBM",
+                "realName"    : "RateInfo",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "BFOLFCOBBJD_RateId",
+                        "member_cryptedName" : "BFOLFCOBBJD",
+                        "member_realName"    : "RateId",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "HMFFHLPNMPH_count",
+                        "member_cryptedName" : "HMFFHLPNMPH",
+                        "member_realName"    : "count",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "ADKDHKMPMHP_rate",
+                        "member_cryptedName" : "ADKDHKMPMHP",
+                        "member_realName"    : "rate",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "DOOGFEGEKLG_max",
+                        "member_cryptedName" : "DOOGFEGEKLG",
+                        "member_realName"    : "max",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "ABNFGCEDJIM_RareRate",
+            "member_cryptedName" : "ABNFGCEDJIM",
+            "member_realName"    : "RareRate",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "Int32"
+            },
+            "member_type" : "property",
+            "member_name" : "BNFPHOEFKBA_GameDropRate",
+            "member_cryptedName" : "BNFPHOEFKBA",
+            "member_realName"    : "GameDropRate",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "Int32"
+            },
+            "member_type" : "property",
+            "member_name" : "CFECAEBGLIH_GameDropMaNe",
+            "member_cryptedName" : "CFECAEBGLIH",
+            "member_realName"    : "GameDropMaNe",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "Int32"
+            },
+            "member_type" : "property",
+            "member_name" : "BFNDKINIEOE_GameDropMaEq",
+            "member_cryptedName" : "BFNDKINIEOE",
+            "member_realName"    : "GameDropMaEq",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "Int32"
+            },
+            "member_type" : "property",
+            "member_name" : "ENLMDHJIPLA_GameDropEvCnt",
+            "member_cryptedName" : "ENLMDHJIPLA",
+            "member_realName"    : "GameDropEvCnt",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        },
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "Int32"
+            },
+            "member_type" : "property",
+            "member_name" : "DGCBAFGBOCL_GameDropEvBns",
+            "member_cryptedName" : "DGCBAFGBOCL",
+            "member_realName"    : "GameDropEvBns",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        }
+    ]
+}

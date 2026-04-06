@@ -1,0 +1,112 @@
+{
+    "settings":
+    {
+        "id":4007,
+        "name":"第7回ミスマクロスコンテスト",
+        "ranking_name":"",
+        "name_for_api":"score_ranking_4007",
+        "ranking_start":0,
+        "ranking_end":0,
+        "ranking_end2":0,
+        "reward_start":0,
+        "reward_end":0,
+        "reward_end2":0,
+        "ranking_reward_scene":40001,
+        "month_odd":-1,
+        "day_group":-1,
+        "save_idx":-1,
+        "extream_open":1,
+        "ranking_support":1,
+        "free_music":"157",
+        "key_prefix":"---",
+        "ranking_threshold":[
+            1,
+            50,
+            100,
+            500,
+            1000]
+    },
+    "int_params":
+    {
+    },
+    "string_params":
+    {
+        "ranking_point_max":"99999999"
+    },
+    "ADPFKHEMNBL":
+    [
+        {"id":1, "v1":30, "v2":50},
+        {"id":2, "v1":30, "v2":50},
+        {"id":3, "v1":30, "v2":50},
+        {"id":4, "v1":30, "v2":50},
+        {"id":5, "v1":30, "v2":50}
+    ],
+
+    "rewards":[{
+        "ranking_threshold":1,
+        "rewards":[{"item_id":90002, "number":1}]
+    },{
+        "ranking_threshold":2,
+        "rewards":[{"item_id":90003, "number":1}]
+    },{
+        "ranking_threshold":3,
+        "rewards":[{"item_id":90004, "number":1}]
+    },{
+        "ranking_threshold":4,
+        "rewards":[{"item_id":90005, "number":1}]
+    },{
+        "ranking_threshold":11,
+        "rewards":[{"item_id":90006, "number":1}]
+    },{
+        "ranking_threshold":101,
+        "rewards":[{"item_id":90007, "number":1}]
+    },{
+        "ranking_threshold":1001,
+        "rewards":[{"item_id":90008, "number":1}]
+    },{
+        "ranking_threshold":5001,
+        "rewards":[{"item_id":90009, "number":1}]
+    },{
+        "ranking_threshold":50001,
+        "rewards":[]
+    }],
+    "players_results":[
+        {"rank":6, "score":2333045},
+        {"rank":1852, "score":1205270},
+        {"rank":67, "score":1840806},
+        {"rank":10080, "score":886366},
+        {"rank":2344, "score":1163434},
+        {"rank":9761, "score":894142},
+        {"rank":5889, "score":1003348},
+        {"rank":141, "score":1680365},
+        {"rank":942, "score":1315029},
+        {"rank":14383, "score":802771},
+        {"rank":2688, "score":1140152},
+        {"rank":74, "score":1821793},
+        {"rank":2792, "score":1132569},
+        {"rank":2241, "score":1171102},
+        {"rank":443, "score":1439126},
+        {"rank":7, "score":2326848},
+        {"rank":1582, "score":1228943},
+        {"rank":205, "score":1569276},
+        {"rank":2019, "score":1190163},
+        {"rank":4861, "score":1040097},
+        {"rank":3586, "score":1092204},
+        {"rank":484, "score":1423776},
+        {"rank":27, "score":2037269},
+        {"rank":3088, "score":1117047},
+        {"rank":4611, "score":1048621},
+        {"rank":4701, "score":1045169},
+        {"rank":23180, "score":662525},
+        {"rank":1454, "score":1244177},
+        {"rank":5167, "score":1029404}
+    ],
+    "status":2,
+    "media_banner":4007,
+    "media_title":4007,
+    "home_banner_image":4007,
+    "home_pickup_image":4007,
+    "refs":["2017-11-26T07-05-36_934679516030439424_1.jpg",
+        "2017-11-26T08-53-25_934706649708732416_1.jpg"
+    ]
+}

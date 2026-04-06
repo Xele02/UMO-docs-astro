@@ -1,0 +1,11 @@
+---
+import EventItemLink, { EventItemTooltipRegister } from "./Component";
+import type { EventItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends EventItemLinkCompProps {
+    
+}
+
+---
+<EventItemTooltipRegister client:load />
+<EventItemLink {...Astro.props} />

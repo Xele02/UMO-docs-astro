@@ -1,0 +1,11 @@
+---
+import EpisodeLink, { EpisodeTooltipRegister } from "./Component";
+import type { EpisodeLinkCompProps } from "./helpers_client";
+
+export interface Props extends EpisodeLinkCompProps {
+    
+}
+
+---
+<EpisodeTooltipRegister client:load />
+<EpisodeLink {...Astro.props} />

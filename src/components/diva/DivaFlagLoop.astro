@@ -1,0 +1,19 @@
+---
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const pageDataDivaFlagLoopSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("diva", "CDENCMNHNGA[].AHHJLDLAPAN")
+    .addFlag("DivaFlagLoop"))
+type PageDataDivaFlagLoop = PageDataSpecBuilderInfer<typeof pageDataDivaFlagLoopSpec>
+
+export interface Props {
+    flags:number;
+    pageData:PageDataDivaFlagLoop
+}
+
+const divaList = Astro.props.pageData.database.diva.CDENCMNHNGA
+    ?.filter(d => d && d.AHHJLDLAPAN && (1 << (d.AHHJLDLAPAN - 1) & Astro.props.flags))
+    .map(d => d.AHHJLDLAPAN);
+---
+{divaList.map(async d => <Fragment set:html={await Astro.slots.render('default', [{id:d}])} />)}

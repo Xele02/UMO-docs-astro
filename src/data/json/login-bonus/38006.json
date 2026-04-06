@@ -1,0 +1,33 @@
+{
+    "id":38006,
+    "name":"Hayate birthday",
+    "description":"Hayate birthday",
+    "name_for_apis":"campaign_0001_bg_704",
+    "opened_at":1505919600,
+    "closed_at":1506005999,
+    "reset_at":1505919600,
+    "max_count":1,
+    "max_period":null,
+    "repeat_with_count":false,
+    "repeat_with_period":false,
+    "prizes":[
+        {
+            "inventory_message":"?",
+            "is_lot":false,
+            "items":[
+                {
+                    "count":25,
+                    "name":"StringLiteral_10137",
+                    "type":1,
+                    "value":1001
+                }
+            ],
+            "required_count":1
+        }
+    ],
+    "status":2,
+    "home_banner_image":759,
+    "refs":["2017-09-20T15-02-30_910519541729333249_1.jpg",
+        "2017-09-20T16-07-31_910535906725027841_1.jpg"
+    ]
+}

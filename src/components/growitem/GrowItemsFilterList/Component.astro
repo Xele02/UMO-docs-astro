@@ -1,0 +1,59 @@
+---
+import { GrowItemsList, pageDataGrowItemsListSpec } from './Component.tsx'
+import { _MDFGLOIGAFEDbSchemaPartial } from '@data/json/database/grow_item/grow_item.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("grow_item", "CDENCMNHNGA[].PPEGAKEIEGM")
+    .addDatabaseDeepPick("grow_item", "CDENCMNHNGA[].PPFNGGCBJKC"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataGrowItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataGrowItemsListSpec)
+    .addFlag("GowItemsFilterList"))
+type PageDataGowItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataGrowItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataGowItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.grow_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PPEGAKEIEGM == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["grow_item"])
+    .then(b => b.addSlugData("growitem"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                grow_item:{
+                    CDENCMNHNGA:data.database?.grow_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _MDFGLOIGAFEDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.grow_item.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <GrowItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <GrowItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

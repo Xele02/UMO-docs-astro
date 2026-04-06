@@ -1,0 +1,146 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import SceneImage from '@components/scene/SceneImage/Component';
+import { getSceneImageUrl, pageDataSceneImageSpec, SceneImageType } from '@components/scene/SceneImage/helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import DatabaseValue from '@components/database/DatabaseValue/Component';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getCollection } from 'astro:content';
+import DivaLink from '@components/diva/DivaLink/Component.astro';
+import DivaFlagLoop, { pageDataDivaFlagLoopSpec } from '@components/diva/DivaFlagLoop.astro';
+import { DivaLinkType, pageDataDivaLinkSpec } from '@components/diva/DivaLink/helpers_client';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import EpisodeLink from '@components/episode/EpisodeLink/Component.astro';
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import FbValue from '@components/database/FbValue/Component.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+import { pageDataEpisodeLinkSpec } from '@components/episode/EpisodeLink/helpers_client';
+
+export async function getStaticPaths() {
+  const scenes = await getCollection('scenes_db');
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["scene"].build()).then(b => b.build());
+  
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["scene"])
+    .addLanguage(["master"])
+    .addFb(["scene"])
+    .addBuilder(pageDataSceneImageSpec)
+    .addBuilder(pageDataGameVersionSpec)
+    .addBuilder(pageDataEpisodeLinkSpec)
+    .addBuilder(pageDataDivaFlagLoopSpec)
+    .addBuilder(pageDataDivaLinkSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return scenes.map(s =>
+    ({
+      params:{id:getSlugParam("scene", s.data.BCCHOBPJJKE, pageData)},
+      props:{id:s.data.BCCHOBPJJKE, pageData:pageData2}
+    })
+  )
+}
+
+const { id:sceneId, pageData } = Astro.props;
+
+const scene = pageData.database.scene.CDENCMNHNGA[sceneId - 1];
+
+const ogImage = Astro.site + getSceneImageUrl({id:sceneId, pageData:pageData});
+const id4 = sceneId.toString().padStart(4, '0');
+
+const sceneName = pageData.language.master.jp["sn_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"sn_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"sn_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+
+---
+<StarlightPage frontmatter={{ title: sceneId.toString()+" - "+sceneName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}] }}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><SceneImage id={sceneId} pageData={pageData} /><SceneImage id={sceneId} evolve={2} pageData={pageData} /></div></div>
+
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+  <li>Id : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].BCCHOBPJJKE`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Version : <FbValue database_name="scene" path={`JEHCMIMHAKD[].OFMGALJGDAO`} indexes={[sceneId - 1]} pageData={pageData} /><GameVersion pageData={pageData} version={pageData.fb.scene.JEHCMIMHAKD[sceneId - 1].OFMGALJGDAO || 0} /></li>
+  <li>Serie : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].AIHCEGFANAM`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Serie logo : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].EMIKBGHIOMN`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Base rarity : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Jacket Attribute : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].FKDCCLPGKDK`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Divas : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].AOLIJKMIJJE`} indexes={[sceneId - 1]} pageData={pageData} />
+    <section class="row">
+    <DivaFlagLoop flags={pageData.database.scene.CDENCMNHNGA[sceneId - 1].AOLIJKMIJJE || 0} pageData={pageData}>
+      {(context:any) => <DivaLink divaId={context.id} pageData={pageData} type={DivaLinkType.Image} />}
+    </DivaFlagLoop>
+    </section>
+  </li>
+  <li>Episode : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].KELFCMEOPPM`} indexes={[sceneId - 1]} pageData={pageData} /><div style={{maxWidth:"200px"}} >{scene.KELFCMEOPPM ? <EpisodeLink id={scene.KELFCMEOPPM} type={ItemLinkType.Image} pageData={pageData} />:""}</div></li>
+  <li>Feed : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].MCCIFLKCNKO`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Single : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].FBJDHLGODPP`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Pstv : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].LFPEIEOHABE`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Life : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].HFIDCMNFBJG`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Soul : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].PFJCOCPKABN`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Vocal : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].JFJDLEMNKFE`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Charm : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].GDOLPGBLMEA`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Support : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].HCFOMFDPGEC`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Fold : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].ONDFNOOICLE`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Expected Notes : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].FLGDCCFAGEL`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Aver : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].JIJOGLFOOMN`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Life1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].JABFJHJFJEO`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Soul1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].EFMJLKIFNJK`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Vocal1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].EGNCKFNALIA`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Charm1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].OIOABIDEJPG`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Support1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].DCICNKHCBJK`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Fold1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].EANBFFCPKOO`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Expected Notes 1 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].GPAOEGPMBOJ`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Center Skill : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].EMAGAIKNHDN`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Center Skill 2 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].AEIBPIEIBFO`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Active Skill : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].PBEPKDEEBBK`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Active Skill 2 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].ECKJJCGPOPN`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Live Skill : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].KPIIIEGGPIB`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Live Skill 2 : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].PJKJFIOKBGJ`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Board Id : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].BJNBBEMBMIK`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>SubBoard Id : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].AOPBAOJIOGO`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Va : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].ILABPFOMEAG`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Note Type : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].FIHNJFKBKBD`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Gdrp : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].LDMOHIKFDEK`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Odrp : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].FPHOPBNPCML`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+  <li>Aofs : <DatabaseValue database_name="scene" path={`CDENCMNHNGA[].GCLAAGFKPPJ`} indexes={[sceneId - 1]} pageData={pageData} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h2>Images</h2>
+
+<Tabs syncKey="sceneImages">
+  <TabItem label="Default">
+    <SceneImage id={sceneId} evolve={1} pageData={pageData} />
+    <SceneImage id={sceneId} evolve={2} pageData={pageData} />
+  </TabItem>
+  <TabItem label="Large">
+    <SceneImage id={sceneId} type={SceneImageType.Large} evolve={1} pageData={pageData} />
+    <SceneImage id={sceneId} type={SceneImageType.Large} evolve={2} pageData={pageData} />
+  </TabItem>
+</Tabs>
+</StarlightPage>

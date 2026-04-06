@@ -1,0 +1,10 @@
+---
+import Default from '@astrojs/starlight/components/TableOfContents.astro';
+
+const starlightRoute = Astro.locals.starlightRoute;
+if("toc_items" in Astro.locals && Astro.locals.starlightRoute.toc)
+{
+    Astro.locals.starlightRoute.toc.items = Astro.locals.toc_items;
+}
+---
+<Default><slot /></Default>

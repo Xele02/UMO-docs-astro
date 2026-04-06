@@ -1,0 +1,136 @@
+
+{
+    "type" : "class",
+    "name" : "JNGINLMOJKH_EventGachaTicket",
+    "cryptedName" : "JNGINLMOJKH",
+    "realName"    : "EventGachaTicket",
+    "readerClass" : null,
+    "members"     : [
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "JDNAAGCHCOH",
+                "cryptedName" : "",
+                "realName"    : "JDNAAGCHCOH",
+                "readerClass" : null,
+                "members"     : [
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "PPFNGGCBJKC_id",
+                        "member_cryptedName" : "PPFNGGCBJKC",
+                        "member_realName"    : "id",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "EJPKFBHNDGI_ev_no",
+                        "member_cryptedName" : "EJPKFBHNDGI",
+                        "member_realName"    : "ev_no",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "GOBMACPDDCL_ev_id",
+                        "member_cryptedName" : "GOBMACPDDCL",
+                        "member_realName"    : "ev_id",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "JBGEEPFKIGG_val",
+                        "member_cryptedName" : "JBGEEPFKIGG",
+                        "member_realName"    : "val",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int64",
+                        "member_type" : "property",
+                        "member_name" : "EMIJNAFJFJO_expir",
+                        "member_cryptedName" : "EMIJNAFJFJO",
+                        "member_realName"    : "expir",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "PLALNIIBLOF_en",
+                        "member_cryptedName" : "PLALNIIBLOF",
+                        "member_realName"    : "en",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "IJEKNCDIIAE_mver",
+                        "member_cryptedName" : "IJEKNCDIIAE",
+                        "member_realName"    : "mver",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "property",
+                        "member_name" : "DOOGFEGEKLG_max",
+                        "member_cryptedName" : "DOOGFEGEKLG",
+                        "member_realName"    : "max",
+                        "member_reader"      : null,
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "field",
+            "member_name" : "CDENCMNHNGA_table",
+            "member_cryptedName" : "CDENCMNHNGA",
+            "member_realName"    : "table",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        }
+    ]
+}

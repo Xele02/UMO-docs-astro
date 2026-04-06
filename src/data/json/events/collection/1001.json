@@ -1,0 +1,1347 @@
+{
+  "settings": {
+    "id": 1001,
+    "name": "超時空ヴィーナス ワルキューレ",
+    "ranking_name": "",
+    "IDGAEEJLGIK": "",
+    "name_for_api": "collect_ranking_1001",
+    "OGMGLOFKKPA": "collect_ranking2_1001",
+    "desc": "",
+    "ranking_start": 1502258400,
+    "EHHFFKAFOMC": 1502863199,
+    "ranking_end": 1502863199,
+    "ranking_end2": 1502866800,
+    "reward_start": 1502870400,
+    "reward_end": 1503133199,
+    "reward_end2": 1503133199,
+    "inventory_end_date": 0,
+    "ranking_reward_scene": 0,
+    "DPJCFLKFEPN": 0,
+    "item_type": 3,
+    "month_odd": 0,
+    "day_group": 4,
+    "save_idx": 2,
+    "lb": "",
+    "EKJFNHHKBPL": 0,
+    "key_prefix": "event_achv_m0_d4_",
+    "PJBILOFOCIC": "",
+    "MPKNCMEAMLO": 2,
+    "extream_open": 1,
+    "ranking_support": 1,
+    "free_music": [
+      0
+    ],
+    "HKEAFPNNAPC": [],
+    "MCDPPHKEMJI": [],
+    "BJHHDGCOACI": [],
+    "JDDIOIMOFDE": [],
+    "DMDHPBNAPKI": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "HOJFGDGNBCF": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ranking_threshold": [
+      1,
+      100,
+      500,
+      1000
+    ],
+    "start_adventure_id": 1,
+    "end_adventure_id": 2,
+    "help_ids": [
+      1001,
+      1002
+    ],
+    "drops": [
+      
+    ]
+  },
+  "total_rewards": [
+    {
+      "id": -1,
+      "point": 100,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 400,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 10,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 700,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140860,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 4000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 10,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 4500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 5000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 25,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 6000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 7000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 8000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40219,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 9000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 10000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140861,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 11200,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 12400,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 13600,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 5000,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 14800,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 16000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 90011,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 17500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 10,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 19000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 20500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 22000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 24000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140862,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 26000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 28000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 25,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 30000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40217,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 32000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 34000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 36000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 10,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 38000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 40000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 42000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 44000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40219,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 46000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 48000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 50000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 52000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 10,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 54000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 56000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 58000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 60000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 62000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 64000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 10,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 66000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 68000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 70000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 20000,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 72000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 74000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 76000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 78000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70022,
+          "count": 16,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 80000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70023,
+          "count": 8,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 82000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70024,
+          "count": 4,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 84000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 30000,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 86000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 12,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 88000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 6,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 90000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "is_limited": false
+        }
+      ]
+    }
+  ],
+  "event_music": [
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music": 45,
+      "bonus": 0,
+      "opent_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 2,
+      "enabled": 2,
+      "free_music": 46,
+      "bonus": 0,
+      "opent_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 3,
+      "enabled": 2,
+      "free_music": 47,
+      "bonus": 0,
+      "opent_at": 0,
+      "close_at": 0
+    }
+  ],
+  "quests": [],
+  "episode_bonus_info": [],
+  "ADPFKHEMNBL": [
+    {
+      "id": 1,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 2,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 3,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 4,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 5,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 6,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 7,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 8,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 9,
+      "v1": 50,
+      "v2": 50
+    }
+  ],
+  "GKCBPNPEJJF": [
+    {
+      "id": 11,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 12,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 13,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 14,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 15,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 16,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 17,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 18,
+      "v1": 50,
+      "v2": 50
+    },
+    {
+      "id": 19,
+      "v1": 50,
+      "v2": 50
+    }
+  ],
+  "MBHDIJJEOFL": [
+  ],
+  "banner_info": [
+    {
+      "id": 1,
+      "open_at": 0,
+      "close_at": 0,
+      "desc": ""
+    }
+  ],
+  "int_params": {
+    "ranking_point_max": 10000000,
+    "new_episode_mver": 0,
+    "new_episode_help_pict_id": 1006,
+    "event_prologue_achv_item_id": 10001,
+    "event_epilogue_achv_item_id": 10001
+  },
+  "string_params": {
+    "event_prologue_achv_key": "event_prologue_achv_m0_d4_19",
+    "event_epilogue_achv_key": "event_epilogue_achv_m0_d4_20",
+    "total_reward_feature_option": "vc,scene_4,scene_5"
+  },
+  "rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":10
+        },
+        {
+          "item_id":90010,
+          "number":1
+        },
+        {
+          "item_id":40217,
+          "number":5
+        },
+        {
+          "item_id":40219,
+          "number":10
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":40217,
+          "number":3
+        },
+        {
+          "item_id":40219,
+          "number":7
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":40217,
+          "number":1
+        },
+        {
+          "item_id":40219,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":40219,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":40219,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "players_results":[
+    {"rank":999,"point":180030},
+    {"rank":316,"point":215830},
+    {"rank":64,"point":437700},
+    {"rank":850,"point":182375},
+    {"rank":11746,"point":52810},
+    {"rank":1403,"point":135405},
+    {"rank":165,"point":250120},
+    {"rank":3625,"point":76225},
+    {"rank":986,"point":180355},
+    {"rank":11477,"point":53900},
+    {"rank":15,"point":547035},
+    {"rank":787,"point":183385},
+    {"rank":786,"point":        183415},
+    {"rank":4048,"point":73235},
+    {"rank":4047,"point":        73250},
+    {"rank":4049,"point":        73230},
+    {"rank":235,"point":222335},
+    {"rank":13656,"point":47190},
+    {"rank":36,"point":452320},
+    {"rank":5774,"point":65955},
+    {"rank":7903,"point":62005},
+    {"rank":16,"point":545295},
+    {"rank":17,"point":518355},
+    {"rank":590,"point":195190},
+    {"rank":2,"point":1011740},
+    {"rank":1,"point":        1200000},
+    {"rank":1792,"point":107815},
+    {"rank":8874,"point":60620},
+    {"rank":8568,"point":60980},
+    {"rank":7444,"point":62510},
+    {"rank":390,"point":213130},
+    {"rank":488,"point":210125},
+    {"rank":6472,"point":64295},
+    {"rank":714,"point":185240},
+    {"rank":5190,"point":68040},
+    {"rank":95,"point":429955},
+    {"rank":29,"point":461120},
+    {"rank":5502,"point":66690},
+    {"rank":2558,"point":89515},
+    {"rank":6602,"point":64080},
+    {"rank":8167,"point":61575},
+    {"rank":258,"point":219885},
+    {"rank":10130,"point":58655},
+    {"rank":38521,"point":21290},
+    {"rank":2387,"point":91035},
+    {"rank":32454,"point":26770},
+    {"rank":6366,"point":64480},
+    {"rank":9726,"point":59485},
+    {"rank":4577,"point":70500},
+    {"rank":47602,"point":17265},
+    {"rank":7771,"point":62150},
+    {"rank":2815,"point":84885},
+    {"rank":34849,"point":24260},
+    {"rank":6598,"point":64085},
+    {"rank":6343,"point":64505},
+    {"rank":860,"point":182255},
+    {"rank":18709,"point":39305},
+    {"rank":21598,"point":34270},
+    {"rank":24295,"point":31895},
+    {"rank":6659,"point":63955},
+    {"rank":2760,"point":85860},
+    {"rank":655,"point":188100},
+    {"rank":204,"point":228820},
+    {"rank":64015,"point":11270},
+    {"rank":9994,"point":58980},
+    {"rank":13458,"point":47660},
+    {"rank":252,"point":220685},
+    {"rank":2996,"point":82565},
+    {"rank":4771,"point":69700},
+    {"rank":1968,"point":101325},
+    {"rank":32586,"point":26580},
+    {"rank":28229,"point":30250},
+    {"rank":493,"point":209865},
+    {"rank":8,"point":700000},
+    {"rank":2057,"point":98710},
+    {"rank":14851,"point":45170},
+    {"rank":2068,"point":98360},
+    {"rank":1090,"point":174540},
+    {"rank":12638,"point":50085},
+    {"rank":13,"point":566365},
+    {"rank":9426,"point":59995},
+    {"rank":8040,"point":61780},
+    {"rank":31494,"point":28420},
+    {"rank":772,"point":183710},
+    {"rank":4637,"point":70295},
+    {"rank":9320,"point":60115},
+    {"rank":7856,"point":62050},
+    {"rank":736,"point":184575},
+    {"rank":5412,"point":67020},
+    {"rank":67582,"point":10375},
+    {"rank":3039,"point":82055},
+    {"rank":39263,"point":        20840},
+    {"rank":39264,"point":        20840},
+    {"rank":37518,"point":22055},
+    {"rank":1046,"point":178045},
+    {"rank":7988,"point":61875},
+    {"rank":4133,"point":72755},
+    {"rank":178,"point":239715},
+    {"rank":2774,"point":85525},
+    {"rank":24400,"point":31800},
+    {"rank":340,"point":214485},
+    {"rank":71784,"point":9605},
+    {"rank":11658,"point":53200},
+    {"rank":51762,"point":16110},
+    {"rank":7754,"point":62165},
+    {"rank":495,"point":209735},
+    {"rank":1094,"point":       174180},
+    {"rank":1095,"point":       174120},
+    {"rank":9469,"point":59920},
+    {"rank":6167,"point":64875},
+    {"rank":42924,"point":19050},
+    {"rank":33564,"point":25395},
+    {"rank":9818,"point":59315},
+    {"rank":67,"point":436855},
+    {"rank":579,"point":196890},
+    {"rank":8399,"point":61210},
+    {"rank":200,"point":231120},
+    {"rank":20574,"point":      35800},
+    {"rank":27222,"point":30390},
+    {"rank":1670,"point":113560},
+    {"rank":22819,"point":32905},
+    {"rank":5859,"point":     65655},
+    {"rank":5860,"point":     65655},
+    {"rank":3504,"point":77150},
+    {"rank":7874,"point":62035},
+    {"rank":2436,"point":90535},
+    {"rank":14028,"point":46460},
+    {"rank":6765,"point":63715},
+    {"rank":4715,"point":70055},
+    {"rank":5954,"point":65395},
+    {"rank":7044,"point":63165},
+    {"rank":107,"point":409815},
+    {"rank":394,"point":213065},
+    {"rank":2790,"point":85340},
+    {"rank":21518,"point":34335},
+    {"rank":22120,"point":33655},
+    {"rank":83,"point":434035},
+    {"rank":3351,"point":     78615},
+    {"rank":6861,"point":63525},
+    {"rank":4895,"point":69080},
+    {"rank":4087,"point":     73020},
+    {"rank":27767,"point":30305},
+    {"rank":21655,"point":34215},
+    {"rank":24330,"point":31860},
+    {"rank":329264,"point":25},
+    {"rank":36012,"point":23285},
+    {"rank":55826,"point":13990},
+    {"rank":49518,"point":16580},
+    {"rank":1011,"point":179765},
+    {"rank":6236,"point":64735},
+    {"rank":4476,"point":70960},
+    {"rank":70,"point":436255},
+    {"rank":35057,"point":      24160},
+    {"rank":35056,"point":      24160},
+    {"rank":35058,"point":      24160},
+    {"rank":35057,"point":24160},
+    {"rank":72607,"point":      9410},
+    {"rank":72608,"point":      9405},
+    {"rank":35571,"point":23840},
+    {"rank":3878,"point":74340},
+    {"rank":14387,"point":45865},
+    {"rank":19609,"point":37460},
+    {"rank":8191,"point":61520},
+    {"rank":1201,"point":163580},
+    {"rank":5094,"point":68335},
+    {"rank":578,"point":197025},
+    {"rank":5512,"point":66655},
+    {"rank":2277,"point":93235},
+    {"rank":9901,"point":59170},
+    {"rank":19102,"point":38430},
+    {"rank":32330,"point":26960},
+    {"rank":40235,"point":        20380},
+    {"rank":40236,"point":        20380},
+    {"rank":32290,"point":27015},
+    {"rank":985,"point":        180380},
+    {"rank":986,"point":        180355},
+    {"rank":987,"point":        180355},
+    {"rank":30615,"point":30030},
+    {"rank":164899,"point":1745},
+    {"rank":81767,"point":8100},
+    {"rank":33933, "point":24980},
+    {"rank":100, "point":   422080},
+    {"rank":500, "point":   209255},
+    {"rank":1000, "point":    180030},
+    {"rank":5000, "point":    70000}
+  ],
+  "status":2,
+  "media_banner":1001,
+  "banner":1001,
+  "home_pickup_image":1001,
+  "home_banner_image":1001,
+  "music_image":1001,
+  "media_title":1001,
+  "background":1001,
+  "refs":[
+    "2017-08-09T06-16-05_895166774483836928_1.jpg",
+    "2017-08-09T06-22-20_895168350757715968_3.jpg",
+    "2017-08-09T07-31-30_895185755403952130_1.jpg",
+    "2017-08-09T07-31-30_895185755403952130_2.jpg",
+    "2017-08-09T07-31-30_895185755403952130_3.jpg",
+    "2017-08-09T07-31-30_895185755403952130_4.jpg",
+    "2017-08-09T09-40-08_895218125553057792_3.jpg",
+    "2017-08-09T13-01-53_895268901117755392_1.jpg",
+    "2017-08-10T16-01-35_895676509624516609_1.jpg",
+    "2017-08-16T08-54-21_897743320230707200_1.jpg"
+  ],
+  "sources_url":[
+    "https://utamacross.miraheze.org/wiki/Super_Dimension_Venus"
+  ]
+}

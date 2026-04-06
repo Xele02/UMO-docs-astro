@@ -1,0 +1,26 @@
+---
+import DivaStatsTableRows, { pageDataDivaStatsTableRowsSpec } from "./DivaStatsTableRows.astro";
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from "@components/pagedatabuilder/helpers_client";
+
+export const pageDataDivaStatsTableSpec = (
+  new PageDataSpecBuilder()
+  .addBuilder(pageDataDivaStatsTableRowsSpec)
+  .addFlag("DivaStatsTable"))
+type PageDataDivaStatsTable = PageDataSpecBuilderInfer<typeof pageDataDivaStatsTableSpec>
+
+
+export interface Props {
+    values_list?:number[];
+    pageData:PageDataDivaStatsTable;
+    divaId:number
+}
+
+---
+<table>
+<thead>
+<tr><td>Level</td><td>Life</td><td>Soul</td><td>Vocal</td><td>Charm</td><td>Fold</td><td>Support</td></tr>
+</thead>
+<tbody>
+<DivaStatsTableRows {...Astro.props} />
+</tbody>
+</table>

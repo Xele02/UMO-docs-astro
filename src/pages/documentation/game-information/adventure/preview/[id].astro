@@ -1,0 +1,111 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { labels } from '@components/adventure/helpers_client';
+import { getAdvData, getAdvList } from '@components/adventure/helpers_server';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import TranslatedString from '@components/language/TranslatedString/Component';
+import { ErrorDisplay } from '@components/PageContext';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import LanguageLink from '@components/language/LanguageLink';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import { AdvTooltipRegister } from '@components/adventure/AdventureTooltip'
+import { CommandTooltipRegister } from '@components/adventure/CommandTooltip';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const advList = await getAdvList();
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["adventure"].build())
+    .then(b => b.build());
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addFb(["adventure"])
+    .addLanguage(["snsDb_text", "adv_text"])
+    .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+  
+  return advList.map(s =>
+    ({
+      params:{id:getSlugParam("adventure", s, pageData)},
+      props:{
+        id:s,
+        pageData:pageData2
+      }
+    })
+  )
+}
+
+const {id:AdvId, pageData:pageData} = Astro.props;
+const advData = await getAdvData(AdvId);
+
+const advDbVersion = pageData.fb.adventure.EJNIGLEDAFJ.find(c => c.JCIIGMCDKAH == parseInt(AdvId))?.OFMGALJGDAO;
+
+---
+<StarlightPage frontmatter={{title:AdvId}} >
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+<AdvTooltipRegister client:load />
+<CommandTooltipRegister client:load />
+
+{advDbVersion && <>* Added in version : <GameVersion version={advDbVersion} pageData={pageData} /></>}
+
+{advData.PIIOHCJFHBD.map((c, cidx) => {
+    const commands = c.IIBAJDOLFBM.map((c2, c2idx) => {
+        const lbl = labels[c2.BNFLNMGOJCM]; //{c2.BNFLNMGOJCM} 
+        return (<Fragment><code class="tooltipTarget" id={AdvId+"_"+c.BBPHAPFBFHK+"_"+c2idx}
+            data-pr-position="top"
+            data-pr-at="center top-6"
+            data-pr-my="center bottom"
+            data-tooltip-type="CommandTooltip"
+            data-tooltip-command-id={c2.BNFLNMGOJCM}>{lbl.name}</code>(
+            {c2.BPODDGNIDBG.map((_, idx, self) => {
+                const prefix = !!idx && ", ";
+                if(lbl.params && lbl.params[idx] && lbl.params[idx].name == "bgId")
+                {
+                    const url = "/data/images/adv/bg/"+self[idx].toString().padStart(4, '0')+".jpg";
+                    return (
+                        <>{prefix}{lbl.params[idx].name} : <code class="tooltipTarget" 
+                        data-pr-position="top"
+                        data-pr-at="center top-6"
+                        data-pr-my="center bottom"
+                        data-tooltip-type="AdvBgTooltip"
+                        data-tooltip-url={url}>{self[idx]}</code></>
+                    );
+                }
+                if(lbl.params && lbl.params[idx] && lbl.params[idx].name == "charaId" && lbl.params.find(p => p.name == "poseId"))
+                {
+                    const poseId = self[lbl.params.findIndex(p => p.name == "poseId")];
+                    const url = "/data/images/adv/chara/"+self[idx].toString().padStart(4, '0')+"_"+poseId.toString().padStart(3, '0')+".png";
+                    return (
+                        <>{prefix}{lbl.params[idx].name} : <code class="tooltipTarget"
+                        data-pr-position="top"
+                        data-pr-at="center top-6"
+                        data-pr-my="center bottom"
+                        data-tooltip-type="AdvCharaTooltip"
+                        data-tooltip-url={url}>{self[idx]}</code></>
+                    );
+                }
+                return <>{prefix}{lbl.params && lbl.params[idx] && lbl.params[idx].name} : {self[idx]}</>
+            })
+            })<br /></Fragment>)
+    });
+    return (<Fragment>
+    <h3>Step {c.BBPHAPFBFHK}</h3>
+    {c.GELNDPJNLJM != 0 && <Fragment><strong>Speaker</strong> : ({c.GELNDPJNLJM}) <TranslatedString pageData={pageData} bank="snsDb_text" id={"chara_name_"+((c.GELNDPJNLJM - 1).toString().padStart(4, '0'))+"_txt"} language="fr" fallbackToJp={true} /><br /></Fragment>}
+    {c.IAHNDJDBCAJ != "" && <Fragment>Message : 
+        <LanguageTabs>
+            {(context:any) => (<LanguageLink language={context.language} bank="adv_text" id={"adv_"+AdvId.padStart(6, '0')+"_"+(cidx).toString().padStart(4, '0')+"_msg"} /><TranslatedString pageData={pageData} bank="adv_text" id={"adv_"+AdvId.padStart(6, '0')+"_"+(cidx).toString().padStart(4, '0')+"_msg"} language={context.language} />)}
+        </LanguageTabs>
+
+        {/* <LanguageContext_.Provider value={ {...languageStr, files:advData2.language} } >
+        <LanguageTabs><LanguageLink bank="adv_text" id={"adv_"+data.name.padStart(6, '0')+"_"+(cidx).toString().padStart(4, '0')+"_msg"} /><TranslatedString bank="adv_text" id={"adv_"+data.name.padStart(6, '0')+"_"+(cidx).toString().padStart(4, '0')+"_msg"} /></LanguageTabs>
+        </LanguageContext_.Provider> */}
+    <br /></Fragment>}
+    {commands}
+    </Fragment>)})
+}
+
+</StarlightPage>

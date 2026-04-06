@@ -1,0 +1,11 @@
+---
+export interface Props
+{
+    type:number,
+    value:number
+}
+
+const statType = ["Soul", "Voice", "Charm", "Life", "Support", "Bio-fold"];
+const text =  statType[Astro.props.type - 1]+" +"+Astro.props.value;
+---
+{text}

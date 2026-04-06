@@ -1,0 +1,55 @@
+---
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import type { DatabaseType } from '@components/database/helpers_client';
+import type { DeepKeyOf } from '@components/helpers_client';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import type { PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import type { EPPOHFLMDBCDbSchema } from '@data/json/database/diva/diva.schema';
+
+const list = ["ANAJIAENLNB", "HFIDCMNFBJG", "PFJCOCPKABN", "JFJDLEMNKFE", "GDOLPGBLMEA", "ONDFNOOICLE", "HCFOMFDPGEC"] as const;
+export const pageDataDivaStatsTableRowSpec = (
+    new PageDataSpecBuilder()
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].ANAJIAENLNB`)
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].HFIDCMNFBJG`)
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].PFJCOCPKABN`)
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].JFJDLEMNKFE`)
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].GDOLPGBLMEA`)
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].ONDFNOOICLE`)
+        .addDatabaseDeepPick("diva", `CDENCMNHNGA[].CMCKNKKCNDK[].HCFOMFDPGEC`)
+        .addFlag("DivaStatsTableRow"))
+
+type PageDataDivaStatsTableRow = PageDataSpecBuilderInfer<typeof pageDataDivaStatsTableRowSpec>
+
+export interface Props {
+    data:EPPOHFLMDBCDbSchema,
+    prevData:EPPOHFLMDBCDbSchema | undefined,
+    idx:number,
+    divaId:number,
+    pageData:PageDataDivaStatsTableRow
+}
+
+const { data, prevData, idx, divaId, pageData } = Astro.props;
+
+const col = list.map((c):{
+        stat:string,
+        prevVal?:number,
+        val:number,
+        path:DeepKeyOf<DatabaseType<"diva">>,
+        indexes:number[],
+        value:string
+    } => {
+    const prevVal = prevData?.[c];
+    const val = data[c] || 0;
+    return {
+        stat:c,
+        prevVal: prevVal,
+        val:val,
+        path: `CDENCMNHNGA[].CMCKNKKCNDK[].${c}`,
+        indexes: [divaId - 1, idx],
+        value:(c != "ANAJIAENLNB" && prevVal && prevVal != val) ? " (+"+(val-prevVal)+")" : ""
+    }
+});
+---
+<tr>
+    {col.map(c => <td><DatabaseValue database_name="diva" path={c.path} pageData={pageData} indexes={c.indexes} />{c.value}</td>)}
+</tr>

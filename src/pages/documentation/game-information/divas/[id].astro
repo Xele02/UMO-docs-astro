@@ -1,0 +1,188 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import DivaImage from "@components/diva/DivaImage/Component";
+import { DivaImageType } from "@components/diva/DivaImage/helpers_client";
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server'
+import { getSlugParam, slugSpecBuilder } from "@components/route_helpers_client";
+import { getCollection } from 'astro:content';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import GameVersion from '@components/version/GameVersion/Component.astro'
+import LanguageTabs from "@components/language/LanguageTabs.astro";
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import DivaStatsTable, { pageDataDivaStatsTableSpec } from "@components/diva/DivaStatsTable.astro";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import LanguageLink from "@components/language/LanguageLink";
+import TranslatedString from "@components/language/TranslatedString/Component";
+import { ErrorDisplay, type Languages } from "@components/PageContext";
+import { UniqueTooltip } from "@components/tooltip/Tooltip";
+import CostumeFilterList, { pageDataCostumeFilterListSpec } from '@components/costume/CostumeFilterList/Component.astro'
+import type { TranslatedTextTableRowPropsNoLangArray } from "@components/language/TranslatedTextTable/Row/helpers_client";
+import { pageDataGameVersionSpec } from "@components/version/GameVersion/helpers_client";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+export async function getStaticPaths() {
+  const divas = await getCollection('divas_db');
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["diva"].build())
+    .then(b => b.build());
+
+    const pageDataSpec = new PageDataSpecBuilder()
+        .addBuilder(pageDataDivaStatsTableSpec)
+        .addBuilder(pageDataGameVersionSpec)
+        .addBuilder(pageDataCostumeFilterListSpec)
+        .addDatabase(["diva"])
+        .addLanguage(["master", "common", "menu"])
+        .addFb(["diva"]);
+    const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+
+  return divas.map(s =>
+    ({
+      params:{id:getSlugParam("diva", s.data.AHHJLDLAPAN, pageData)},
+      props:{id:s.data.AHHJLDLAPAN, pageData:pageData2}
+    })
+  )
+}
+
+const { id, pageData } = Astro.props;
+const divaId = id;
+const divaIdx = id - 1;
+const id2 = divaId.toString().padStart(2, '0');
+const ogImage = Astro.site+"/data/images/divas/"+id2+"_01_diva-l-size.png";
+
+const divaName = pageData.language.master.en["diva_"+id2];
+const version = pageData.fb.diva.NCMGOKNHGNL[divaIdx].OFMGALJGDAO;
+const maxLevels = pageData.database.diva.AGNCAAFGLBE;
+
+const profilData = [
+{
+    name:"Age",
+    id:"profile_diva0"+id2+"_age",
+    bank:"common"
+},
+{
+    name:"Birthday",
+    id:"profile_diva0"+id2+"_birthday",
+    bank:"common"
+},
+{
+    name:"Birthplace",
+    id:"profile_diva0"+id2+"_birthplace",
+    bank:"common"
+},
+{
+    name:"Favorite",
+    id:"profile_diva0"+id2+"_favorite",
+    bank:"common"
+},
+{
+    name:"Description",
+    id:"profile_diva0"+id2+"_description",
+    bank:"common"
+}
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+
+const textsData = 
+[
+    {
+        name:"Name",
+        id:"diva_"+id2,
+        bank:"master"
+    },
+    {
+        name:"Name short",
+        id:"diva_s_"+id2,
+        bank:"master"
+    },
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+
+---
+
+<StarlightPage frontmatter={{title:divaName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-140px', right:'-50px', width:'40%'}}><DivaImage type={DivaImageType.LSize} id={divaId} /></div></div>
+
+<h2>Linked Data</h2>
+
+<ul>
+    <li></li>
+</ul>
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="diva" path="CDENCMNHNGA[].AHHJLDLAPAN" indexes={[divaIdx]} pageData={pageData} /></li>
+    <li>Serie : <DatabaseValue database_name="diva" path="CDENCMNHNGA[].AIHCEGFANAM" indexes={[divaIdx]} pageData={pageData} /></li>
+    <li>Birthday : <DatabaseValue database_name="diva" path="CDENCMNHNGA[].DOAJJALOKLI" indexes={[divaIdx]} pageData={pageData} /> 
+                / <DatabaseValue database_name="diva" path="CDENCMNHNGA[].PKNONBBKCCP" indexes={[divaIdx]} pageData={pageData} /></li>
+    <li>Added in version : <GameVersion version={version} pageData={pageData} /></li>
+</ul>
+
+<h2>Profil</h2>
+
+<LanguageTabs>
+    {(context:{language:Languages}) => <TranslatedTextTable pageData={pageData} data={profilData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:{language:Languages}) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h2>Stats</h2>
+
+<DivaStatsTable divaId={divaId} values_list={[0, maxLevels]} pageData={pageData} />
+
+<details>
+<summary>Full list of diva stats by level</summary>
+<DivaStatsTable divaId={divaId} pageData={pageData} />
+</details>
+
+<h2>Icons</h2>
+
+<Tabs syncKey="divaIcon">
+    <TabItem label="S size">
+    <DivaImage type={DivaImageType.SSize} id={divaId} />
+    </TabItem>
+    <TabItem label="M size">
+    <DivaImage type={DivaImageType.MSize} id={divaId} />
+    </TabItem>
+    <TabItem label="L size">
+    <DivaImage type={DivaImageType.LSize} id={divaId} />
+    </TabItem>
+    <TabItem label="PS">
+    <DivaImage type={DivaImageType.Ps} id={divaId} />
+    </TabItem>
+    <TabItem label="Story">
+    <DivaImage type={DivaImageType.Story} id={divaId} />
+    </TabItem>
+    <TabItem label="Small bustup">
+    <DivaImage type={DivaImageType.SmallBustUp} id={divaId} />
+    </TabItem>
+    <TabItem label="Standing Costume">
+    <DivaImage type={DivaImageType.StandingCostume} id={divaId} />
+    </TabItem>
+    <TabItem label="Event Go Diva">
+    <DivaImage type={DivaImageType.EventGoDiva} id={divaId} />
+    </TabItem>
+    <TabItem label="Event Go Diva Typed">
+    <DivaImage type={DivaImageType.EventGoDivaTyped} id={divaId} />
+    </TabItem>
+</Tabs>
+
+
+<h2>Story Description</h2>
+
+<LanguageTabs>
+{(context:any) => (<LanguageLink language={context.language} bank="menu" id={"story_diva_desc_"+id2} />  
+<blockquote><TranslatedString pageData={pageData} language={context.language} bank="menu" id={"story_diva_desc_"+id2} /></blockquote>)}
+</LanguageTabs>
+
+<h2>Costumes</h2>
+
+<CostumeFilterList divaId={divaId} pageData={pageData} />
+
+</StarlightPage>

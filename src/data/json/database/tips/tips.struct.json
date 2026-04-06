@@ -1,0 +1,217 @@
+
+{
+    "type" : "class",
+    "name" : "BCKMELFCKKN_Tips",
+    "cryptedName" : "BCKMELFCKKN",
+    "realName"    : "Tips",
+    "readerClass" : "DGLENODDACE",
+    "members"     : [
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "class",
+                "name" : "ALLFFCNKFBG",
+                "cryptedName" : "",
+                "realName"    : "ALLFFCNKFBG",
+                "readerClass" : "JBFGONALAMG",
+                "members"     : [
+                    {
+                        "type" : "Int16",
+                        "member_type" : "field",
+                        "member_name" : "PPFNGGCBJKC_id",
+                        "member_cryptedName" : "PPFNGGCBJKC",
+                        "member_realName"    : "id",
+                        "member_reader"      : "PPFNGGCBJKC_id",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "SByte",
+                        "member_type" : "field",
+                        "member_name" : "PPEGAKEIEGM_Enabled",
+                        "member_cryptedName" : "PPEGAKEIEGM",
+                        "member_realName"    : "Enabled",
+                        "member_reader"      : "IJEKNCDIIAE_mver|PLALNIIBLOF_en",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "SByte",
+                        "member_type" : "field",
+                        "member_name" : "NCGNCEOOBGP_EventType",
+                        "member_cryptedName" : "NCGNCEOOBGP",
+                        "member_realName"    : "EventType",
+                        "member_reader"      : "CBDOEDKIOJK_ev",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "list",
+                        "innerType" : {
+                            "type" : "Int32"
+                        },
+                        "member_type" : "field",
+                        "member_name" : "HFLGGIBMEOL",
+                        "member_cryptedName" : "",
+                        "member_realName"    : "HFLGGIBMEOL",
+                        "member_reader"      : "KPECMLFDLOI_pri",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int64",
+                        "member_type" : "field",
+                        "member_name" : "KJBGCLPMLCG_OpenedAt",
+                        "member_cryptedName" : "KJBGCLPMLCG",
+                        "member_realName"    : "OpenedAt",
+                        "member_reader"      : "MGPEOHKLOEP",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int64",
+                        "member_type" : "field",
+                        "member_name" : "GJFPFFBAKGK_CloseAt",
+                        "member_cryptedName" : "GJFPFFBAKGK",
+                        "member_realName"    : "CloseAt",
+                        "member_reader"      : "LFAFFICDFMJ_Done",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "String",
+                        "member_type" : "field",
+                        "member_name" : "ADCMNODJBGJ_title",
+                        "member_cryptedName" : "ADCMNODJBGJ",
+                        "member_realName"    : "title",
+                        "member_reader"      : "ADCMNODJBGJ_title",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "String",
+                        "member_type" : "field",
+                        "member_name" : "JONNCMDGMKA_Message",
+                        "member_cryptedName" : "JONNCMDGMKA",
+                        "member_realName"    : "Message",
+                        "member_reader"      : "IPBHCLIHAPG_Msg",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "EAHPLCJMPHD_PId",
+                        "member_cryptedName" : "EAHPLCJMPHD",
+                        "member_realName"    : "PId",
+                        "member_reader"      : "HANMDEBPBHG_pic",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "LKDJHPLBKAI_GraffitiId",
+                        "member_cryptedName" : "LKDJHPLBKAI",
+                        "member_realName"    : "GraffitiId",
+                        "member_reader"      : "HBDKKPIOFND",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "MHPAFEEPBNJ",
+                        "member_cryptedName" : "",
+                        "member_realName"    : "MHPAFEEPBNJ",
+                        "member_reader"      : "NHBLDIPBHNF_pg",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "GGHHHIIENAF_DivaLId",
+                        "member_cryptedName" : "GGHHHIIENAF",
+                        "member_realName"    : "DivaLId",
+                        "member_reader"      : "GENGOHFLGLG",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "NLPDDGADNFP_DivaRId",
+                        "member_cryptedName" : "NLPDDGADNFP",
+                        "member_realName"    : "DivaRId",
+                        "member_reader"      : "OAAMGLOGJNN",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    },
+                    {
+                        "type" : "Int32",
+                        "member_type" : "field",
+                        "member_name" : "ILPJHHKLOEN_Situation",
+                        "member_cryptedName" : "ILPJHHKLOEN",
+                        "member_realName"    : "Situation",
+                        "member_reader"      : "PDMJBLLHICB",
+                        "member_reader_child" : null,
+                        "member_readableName" : null,
+                        "member_readerDisplay" : null,
+                        "member_desc"          : null,
+                        "member_display"       : null
+                    }
+                ]
+            },
+            "member_type" : "property",
+            "member_name" : "CDENCMNHNGA_table",
+            "member_cryptedName" : "CDENCMNHNGA",
+            "member_realName"    : "table",
+            "member_reader"      : "KCCHMPEPAII",
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        }
+    ]
+}

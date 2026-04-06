@@ -1,0 +1,65 @@
+---
+import DatabaseValue from "@components/database/DatabaseValue/Component";
+//import { pageDataTmpSceneListSpec, SceneList } from "@components/FilteredList.jsx"
+import SceneList, { pageDataSceneFilterListSpec } from "@components/scene/SceneFilterList/Component.astro"
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getScenesList } from "@components/Scene.astro"
+import { UniqueTooltip } from "@components/tooltip/Tooltip";
+import { _KKLDOOJBJMNDbSchemaPartial } from "@data/json/database/scene/scene.schema";
+
+const scenesIds = await getScenesList();
+const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["scene", "game"])
+    .addLanguage({master:["jp"]})
+    .addBuilder(pageDataSceneFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+const filteredPageData = pageData
+// {
+//     database:{
+//         scene:{
+//             CDENCMNHNGA:pageData.database.scene.CDENCMNHNGA/*.map(c => {
+//                 return (c?.PPEGAKEIEGM == 2 &&_KKLDOOJBJMNDbSchemaPartial.pick({BCCHOBPJJKE:true}).parse(c)) || undefined;
+//             })*/
+//         }
+//     },
+//     language:{
+//         master:{
+//             jp:Object.fromEntries(Object.entries(pageData.language.master.jp || {}).filter(([k, _]) => k.startsWith("sn_") && !k.startsWith("sn_dsc")))
+//         }
+//     }
+// }
+
+const rarity = [1, 2, 3, 4, 5, 6];
+const feed = [true, false];
+---
+
+<UniqueTooltip client:only="react" />
+<h2>Scenes as items</h2>
+
+<p>Scene item id is formed with 40000 + the scene id. </p>
+
+<p>The maximum number of each scene a user can have is :</p>
+<ul>
+    <li>Number depending of card rarity/feed value :
+        <table>
+            <thead><tr><th>MCCIFLKCNKO (Feed)</th><th colspan={rarity.length} scope="colgroup">EKLIPGELKCL (Rarity)</th></tr></thead>
+            <tbody><tr><td></td>
+                {rarity.map(c => <th scope="col">{c}</th>)}
+            </tr>
+            {feed.map(f => (
+                <tr><th scope="row">{f?"true":"false"}</th>
+                {rarity.map(c => <td><DatabaseValue pageData={pageData} database_name="game" path={(f?"ALPMOLDJJKL[]":"LLDJIAKLOGC[]")} indexes={[c - 1]} /></td>)}
+                </tr>
+            ))}
+            </tbody>
+        </table>
+
+    </li>
+    <li>+ 1 if the scene has the parameter FBJDHLGODPP (Single) at false</li>
+</ul>
+
+<h2>List of scenes</h2>
+
+<SceneList ids={scenesIds} pageData={filteredPageData} hydrate={true} />

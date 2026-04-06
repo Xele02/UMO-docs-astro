@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import EmblemsFilterList, { pageDataEmblemsFilterListSpec } from "@components/emblem/EmblemsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataEmblemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const emblemsIds = pageData.database.emblem.CDENCMNHNGA.filter(c => c.PLALNIIBLOF == 2).map(c => c.PPFNGGCBJKC);
+
+---
+
+<EmblemsFilterList ids={emblemsIds} pageData={pageData} hydrate={true} />

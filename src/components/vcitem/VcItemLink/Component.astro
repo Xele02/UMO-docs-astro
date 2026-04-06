@@ -1,0 +1,11 @@
+---
+import VcItemLink, { VcItemTooltipRegister } from "./Component";
+import type { VcItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends VcItemLinkCompProps {
+    
+}
+
+---
+<VcItemTooltipRegister client:load />
+<VcItemLink {...Astro.props} />

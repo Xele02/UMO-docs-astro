@@ -1,0 +1,96 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import CompoImage from '@components/compo/CompoImage/Component';
+import { getCompoImageUrl, pageDataCompoImageSpec } from '@components/compo/CompoImage/helpers_client';
+import { pageDataItemLinkSpec } from '@components/item/ItemLink/helpers_client';
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
+import ItemLink from '@components/item/ItemLink/Component';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["compo"].build())
+    .then(b => b.addDatabaseData(["compo"]))
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addDatabase(["compo"])
+    .addBuilder(pageDataCompoImageSpec)
+    .addBuilder(pageDataItemLinkSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+
+  return pageData.database.compo.CDENCMNHNGA.map(s =>
+    ({
+      params:{id:getSlugParam("compo", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+const compoData = pageData.database.compo.CDENCMNHNGA[id - 1];
+const id4 = id.toString().padStart(4, '0');
+const compoName = pageData.language.master.jp["cmp_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"cmp_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"cmp_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+const ogImage = Astro.site + getCompoImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:compoName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><CompoImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="compo" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Rarity : <DatabaseValue database_name="compo" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]} pageData={pageData} /></li>
+</ul>
+
+<h3>Content</h3>
+
+
+<table>
+    <tr><th>Item</th><th>Count</th></tr>
+    {
+        compoData.ItemIds.map((c, idx_c) => (
+            <tr>
+              <td><DatabaseValue database_name="compo" path={`CDENCMNHNGA[].ItemIds[]`} indexes={[id - 1, idx_c]} pageData={pageData} />
+              <ItemLink id={c} pageData={pageData} type={ItemLinkType.Image} /></td>
+              <td><DatabaseValue database_name="compo" path={`CDENCMNHNGA[].ItemCount[]`} indexes={[id - 1, idx_c]} pageData={pageData} /></td>
+            </tr>
+        ))
+    }
+</table>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

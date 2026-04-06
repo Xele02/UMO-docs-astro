@@ -1,0 +1,105 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import FbValue from '@components/database/FbValue/Component.astro';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+
+export async function getStaticPaths() {
+  const pageDataSpec = new PageDataSpecBuilder().addBuilder(slugSpecBuilder["tips"]);
+  const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())//.addSlugData("tips")
+    .then(b => b.build());
+    
+  const pageDataSpec2 = new PageDataSpecBuilder()
+    .addDatabase(["tips"])
+    .addFb(["tips"])
+    .addBuilder(pageDataGameVersionSpec)
+    .addLanguage(["tipsDb_text"])
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec2.build()).then(b => b.build());
+
+  return pageData.database.tips.CDENCMNHNGA.filter(s => s.PPEGAKEIEGM == 2).map(s =>
+    ({
+      params:{id:getSlugParam("tips", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  )
+}
+
+const { id, pageData } = Astro.props;
+
+const data = pageData.database.tips.CDENCMNHNGA[id - 1];
+const title = data.ADCMNODJBGJ;
+
+const textsData = [
+    {
+      name:"Title",
+      id:"tips_"+(id-1).toString().padStart(4, '0')+"_title",
+      bank:"tipsDb_text"
+    },
+    {
+      name:"Message",
+      id:"tips_"+(id-1).toString().padStart(4, '0')+"_msg",
+      bank:"tipsDb_text"
+    },
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+
+const graffitiId = pageData.database.tips.CDENCMNHNGA[id - 1].LKDJHPLBKAI;
+const graffitiImg = Math.floor(((graffitiId - 1) / 2 + 1))
+const graffitiElem = ((graffitiId - 1) % 2);
+---
+<StarlightPage frontmatter={{title:title}}>
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].PPFNGGCBJKC"} indexes={[id - 1]} /></li>
+    <li>Event Type : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].NCGNCEOOBGP"} indexes={[id - 1]} /></li>
+    <li>Priority : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].HFLGGIBMEOL"} indexes={[id - 1]} /></li>
+    {data.KJBGCLPMLCG && data.KJBGCLPMLCG != 0 ? <li>Start Date : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].KJBGCLPMLCG"} indexes={[id - 1]} display_type="date" /></li> : ""}
+    {data.GJFPFFBAKGK && data.GJFPFFBAKGK != 0 ? <li>End Date : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].GJFPFFBAKGK"} indexes={[id - 1]} display_type="date" /></li> : ""}
+    <li>Image : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].EAHPLCJMPHD"} indexes={[id - 1]} /></li>
+    <li>Graffiti : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].LKDJHPLBKAI"} indexes={[id - 1]} /></li>
+    <li>Left character : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].GGHHHIIENAF"} indexes={[id - 1]} /></li>
+    <li>Right character : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].NLPDDGADNFP"} indexes={[id - 1]} /></li>
+    <li>Situation (Special flags for filter) : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].ILPJHHKLOEN"} indexes={[id - 1]} /></li>
+    <li>??? : <DatabaseValue pageData={pageData} database_name="tips" path={"CDENCMNHNGA[].MHPAFEEPBNJ"} indexes={[id - 1]} /></li>
+    <li>Version : <FbValue pageData={pageData} database_name="tips" path={"GLOAIMAJLCM[].OFMGALJGDAO"} indexes={[id - 1]} /><GameVersion pageData={pageData} version={pageData.fb.tips.GLOAIMAJLCM[id - 1].OFMGALJGDAO} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h2>Images</h2>
+
+<Tabs syncKey="tipsImage">
+    {((pageData.database.tips.CDENCMNHNGA[id - 1].EAHPLCJMPHD) > 0) ? <TabItem label="Image">
+      <img src={"/data/images/tips/images/"+pageData.database.tips.CDENCMNHNGA[id - 1].EAHPLCJMPHD.toString().padStart(2, '0')+".png"} />
+    </TabItem> : ""}
+    {((pageData.database.tips.CDENCMNHNGA[id - 1].LKDJHPLBKAI) > 0) ? <TabItem label="Grafitti">
+      <div class="not-content" style={"width:"+(256+256*graffitiElem)+"px;height:296px;overflow:hidden"}>
+      <img style={"margin-top:-1px;margin-left:-"+(1+256*graffitiElem)+"px"} src={"/data/images/tips/graffitis/"+graffitiImg.toString().padStart(3, '0')+".png"} />
+      </div>
+    </TabItem> : ""}
+    <TabItem label="Left character">
+      <img src={"/data/images/tips/charas/l"+pageData.database.tips.CDENCMNHNGA[id - 1].GGHHHIIENAF.toString().padStart(7, '0')+".png"} />
+    </TabItem>
+    <TabItem label="Right character">
+      <img src={"/data/images/tips/charas/r"+pageData.database.tips.CDENCMNHNGA[id - 1].NLPDDGADNFP.toString().padStart(7, '0')+".png"} />
+    </TabItem>
+</Tabs>
+
+</StarlightPage>

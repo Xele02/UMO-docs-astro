@@ -1,0 +1,10 @@
+---
+import { SceneItemLink, SceneItemTooltipRegister } from './Component';
+import type { SceneItemLinkCompProps } from './helpers_client';
+
+export interface Props extends SceneItemLinkCompProps {
+
+}
+---
+<SceneItemTooltipRegister client:load />
+<SceneItemLink {...Astro.props} />

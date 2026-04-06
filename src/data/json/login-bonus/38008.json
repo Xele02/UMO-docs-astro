@@ -1,0 +1,33 @@
+{
+    "id":38008,
+    "name":"Minmay birthday",
+    "description":"Minmay birthday",
+    "name_for_apis":"campaign_0001_bg_706",
+    "opened_at":1506697200,
+    "closed_at":1507647599,
+    "reset_at":1506697200,
+    "max_count":1,
+    "max_period":null,
+    "repeat_with_count":false,
+    "repeat_with_period":false,
+    "prizes":[
+        {
+            "inventory_message":"?",
+            "is_lot":false,
+            "items":[
+                {
+                    "count":25,
+                    "name":"StringLiteral_10137",
+                    "type":1,
+                    "value":1001
+                }
+            ],
+            "required_count":1
+        }
+    ],
+    "status":2,
+    "home_banner_image":0,
+    "refs":["2017-10-09T15-08-14_917406354796507137_1.jpg",
+        "2017-10-10T10-26-28_917697833859350528_1.jpg"
+    ]
+}

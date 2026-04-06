@@ -1,0 +1,40 @@
+---
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import ItemLink from '@components/item/ItemLink/Component';
+import { pageDataItemLinkSpec } from '@components/item/ItemLink/helpers_client';
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const pageDataDropTableSpec = (
+    new PageDataSpecBuilder()
+    .addDatabase(["drop"])
+    .addBuilder(pageDataItemLinkSpec)
+    .addFlag("DropTable"))
+type PageDataDropTable = PageDataSpecBuilderInfer<typeof pageDataDropTableSpec>
+
+export interface Props {
+    setId:number,
+    rateId:number,
+    pageData:PageDataDropTable,
+    isRare:boolean
+}
+
+const setIdx = (Astro.props.isRare ? Astro.props.pageData.database.drop.LMILCGIFPGC.findIndex(s => s.LIHEBNPAIFI == Astro.props.setId) : 
+                                    Astro.props.pageData.database.drop.KPEOJPKLJBH.findIndex(s => s.LIHEBNPAIFI == Astro.props.setId)) || 0;
+const setData = Astro.props.isRare ? Astro.props.pageData.database.drop.LMILCGIFPGC[setIdx] : 
+                                    Astro.props.pageData.database.drop.KPEOJPKLJBH[setIdx];
+const rateIdx = (Astro.props.isRare ? Astro.props.pageData.database.drop.ABNFGCEDJIM.findIndex(s => s.BFOLFCOBBJD == Astro.props.rateId) : 
+                                    Astro.props.pageData.database.drop.FDCBLEDPHBM.findIndex(s => s.BFOLFCOBBJD == Astro.props.rateId)) || 0;
+const rateData = Astro.props.isRare ? Astro.props.pageData.database.drop.ABNFGCEDJIM[rateIdx] : 
+                                    Astro.props.pageData.database.drop.FDCBLEDPHBM[rateIdx];
+
+---
+<table>
+    <tr><th>Item</th><th>Count</th><th>Rate</th><th>Max</th></tr>
+{setData?.Items.map((c, idx) => (((rateData.ADKDHKMPMHP[idx] || 0) != 0) && <tr>
+        <td class="inline_item_image"><DatabaseValue database_name='drop' path={`${Astro.props.isRare?"LMILCGIFPGC":"KPEOJPKLJBH"}[].Items[]`} indexes={[setIdx, idx]} pageData={Astro.props.pageData} /><ItemLink id={c || 0} pageData={Astro.props.pageData} type={ItemLinkType.Image} /></td>
+        <td><DatabaseValue database_name='drop' path={`${Astro.props.isRare?"ABNFGCEDJIM":"FDCBLEDPHBM"}[].HMFFHLPNMPH[]`} indexes={[rateIdx, idx]} pageData={Astro.props.pageData} /></td>
+        <td><DatabaseValue database_name='drop' path={`${Astro.props.isRare?"ABNFGCEDJIM":"FDCBLEDPHBM"}[].ADKDHKMPMHP[]`} indexes={[rateIdx, idx]} pageData={Astro.props.pageData} /></td>
+        <td><DatabaseValue database_name='drop' path={`${Astro.props.isRare?"ABNFGCEDJIM":"FDCBLEDPHBM"}[].DOOGFEGEKLG[]`} indexes={[rateIdx, idx]} pageData={Astro.props.pageData} /></td>
+    </tr>))}
+</table>

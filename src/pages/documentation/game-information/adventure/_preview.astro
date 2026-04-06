@@ -1,0 +1,17 @@
+---
+import { getAdvList } from "@components/adventure/helpers_server"
+import { getUrl } from "@components/route_helpers_client";
+
+
+const advList = await getAdvList();
+const list = advList.map(adv => ({name:adv, url:getUrl("adventure", adv, {})}))
+
+---
+
+<section class="row">
+{list.map(c => (
+    <article class="col col--3 margin-bottom--lg" >
+    <a href={c.url}>{c.name}</a>
+    </article>
+))}
+</section>

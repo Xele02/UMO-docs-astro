@@ -1,0 +1,58 @@
+---
+import { EventItemsList, pageDataEventItemsListSpec } from './Component.tsx'
+import { _JMCDEDCMCJEDbSchemaPartial } from '@data/json/database/event_item/event_item.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("event_item", "CDENCMNHNGA[].PPFNGGCBJKC"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataEventItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataEventItemsListSpec)
+    .addFlag("EventItemsFilterList"))
+type PageDataEventItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataEventItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataEventItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.event_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PPFNGGCBJKC && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["event_item"])
+    .then(b => b.addSlugData("eventitem"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                event_item:{
+                    CDENCMNHNGA:data.database?.event_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _JMCDEDCMCJEDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.event_item.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <EventItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <EventItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

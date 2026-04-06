@@ -1,0 +1,37 @@
+---
+import { getCostumeInfo, type CosInfoId } from './helpers_client'
+import CostumeUpgradeTableRow, { pageDataCostumeUpgradeTableRowSpec } from './CostumeUpgradeTableRow.astro';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const pageDataCostumeUpgradeTableSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("costume", "CDENCMNHNGA[].BJGNGNPHCBA[]")
+    .addBuilder(pageDataCostumeUpgradeTableRowSpec))
+
+type PageDataCostumeUpgradeTable = PageDataSpecBuilderInfer<typeof pageDataCostumeUpgradeTableSpec>
+
+export type Props = (CosInfoId & {
+    pageData:PageDataCostumeUpgradeTable,
+})
+
+const cosInfo = getCostumeInfo(Astro.props, Astro.props.pageData);
+
+const items = cosInfo && cosInfo.data.BJGNGNPHCBA.filter(l => l != undefined).filter((l) => l.INDDJNMPONH != 0).map((l, idx) => ({level:l, idx:idx}));
+if(items?.length == 0)
+    return "No upgrade";
+---
+{!items || items?.length == 0 && "No upgrade"}
+{items && items?.length != 0 && (<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Unlock bonus</th>
+<th>Unlock conditions</th>
+<th>Point needed</th>
+<th>Uc Cost per point (Total)</th>
+</tr>
+</thead>
+<tbody>
+{items.map(c => <CostumeUpgradeTableRow {...c} {...Astro.props} />)}
+</tbody>
+</table>)}

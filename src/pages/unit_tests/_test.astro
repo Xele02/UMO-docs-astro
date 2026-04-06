@@ -1,0 +1,25 @@
+---
+
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import Page from './_test'
+import TranslatedString from '@components/language/TranslatedString/Component.astro';
+import Test3 from './_test1.astro'
+import type { Test3_Name1, Test3_Name2 } from './_test3';
+
+const languageData3 = await new PageDataBuilder().addLanguageData({menu:["en"]}).then(b => b.build());
+const languageData4 = await new PageDataBuilder().addLanguageData({menu:["en", "jp"]}).then(b => b.build());
+
+const data = {
+    data:[
+        {var1:"a", var2:"z"}
+    ], 
+    data2:{}
+} as const satisfies {
+    data:{var1:Test3_Name1, var2:Test3_Name2}[],
+    data2:{}
+}
+---
+<TranslatedString bank="menu" language="en" id="" pageData={languageData3} />
+<TranslatedString bank="menu" language="en" id="" fallbackToJp={true} pageData={languageData4} />
+<Test3 {...data} />
+<Page />

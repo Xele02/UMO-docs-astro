@@ -1,0 +1,12 @@
+---
+title: Timeline
+sidebar:
+    order: 8
+---
+
+import TimlineView from '@components/timeline/TimelineView.astro'
+import { UniqueTooltip } from '@components/tooltip/Tooltip'
+
+<UniqueTooltip client:only="react" />
+
+<TimlineView />

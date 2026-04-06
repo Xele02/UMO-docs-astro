@@ -1,0 +1,75 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import LanguageTabs from "@components/language/LanguageTabs.astro";
+import type { TranslatedTextTableRowPropsNoLangArray } from "@components/language/TranslatedTextTable/Row/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { snsDataSchema } from "@components/sns/helpers_client";
+import TranslatedTextTable from '@components/language/TranslatedTextTable/Component.astro'
+import { ErrorDisplay } from "@components/PageContext";
+import { UniqueTooltip } from "@components/tooltip/Tooltip";
+
+const pageData = await new PageDataBuilder().addDatabaseData(["sns"])
+    .then(b => b.addLanguageData(["master", "room_text"]))
+    .then(b => b.build());
+
+const { id:talkId } = Astro.props.props;
+
+const talkName = pageData.language.master.jp["sns_nm_"+talkId.toString().padStart(4, '0')];
+const talkData = pageData.database.sns.CDENCMNHNGA[talkId - 1];
+const data = await import(`@data/json/sns/snslist.json`);
+const snsRoomsData = snsDataSchema.parse(data.default);
+const talk_data = snsRoomsData[talkData.AJIDLAGFPGM];
+
+const sns_text_data = [
+    ...[{
+    name:"Name",
+    id:"sns_nm_"+talkData.AIPLIEMLHGC.toString().padStart(4, '0'),
+    bank:"master"
+}, {
+    name:"Description",
+    id:"sns_dsc_"+talkData.AIPLIEMLHGC.toString().padStart(4, '0'),
+    bank:"master"
+}] as const satisfies TranslatedTextTableRowPropsNoLangArray,
+...(talk_data.headMessageIndex != 0 ? [
+{
+        name:"Head message",
+        id:"message_"+talk_data.headMessageIndex.toString().padStart(4, '0')+"_txt",
+        bank:"room_text"
+}] as const satisfies TranslatedTextTableRowPropsNoLangArray : []),
+]
+
+---
+
+<StarlightPage frontmatter={{title:talkName}}>
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<h2>{talkData.AJIDLAGFPGM} ({talkData.AIPLIEMLHGC})</h2>
+TalkData from index <code>{talk_data.startIndex.toString()}</code> to <code>{talk_data.endIndex.toString()}</code><br />
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={sns_text_data.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+{talk_data.snsTalkDatas.map(d => {
+    const txt_data = [{
+        name:"Message",
+        id:"message_"+d.messageIndex.toString().padStart(4, '0')+"_txt",
+        bank:"room_text"
+    }] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+
+    return (<Fragment key={d.index}>
+    <h3>{d.index}</h3>
+    Character : {d.charaId} <img src={"/data/images/sns/character/"+(pageData.database.sns.KHCACDIKJLG[d.charaId - 1].EAHPLCJMPHD.toString().padStart(2, '0'))+".png"} /><br />
+    Window shape id : {d.windowShapeId}<br />
+    Window size id : {d.windowSizeId}<br />
+    Time offset : {d.timeOffset}<br />
+
+    <LanguageTabs>
+        {(context:any) => <TranslatedTextTable pageData={pageData} data={txt_data.map(c => ({...c, language:context.language}))} />}
+    </LanguageTabs>
+
+    </Fragment>);
+})}
+</StarlightPage>

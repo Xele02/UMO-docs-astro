@@ -1,0 +1,44 @@
+---
+import { _AKJPPHFGEFGDbSchemaPartial, type AKJPPHFGEFGDbSchema } from '@data/json/database/emblem/emblem.schema';
+import { EmblemsList, pageDataEmblemsListSpec } from './Component.tsx'
+import type { DeepMergeArray, DeepPick, DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import type { PageDataDatabase } from '@components/database/helpers_client';
+
+export const pageDataEmblemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(pageDataEmblemsListSpec)
+    .addDatabaseDeepPick("emblem", "CDENCMNHNGA[].PPFNGGCBJKC")
+    .addDatabaseDeepPick("emblem", "CDENCMNHNGA[].PLALNIIBLOF")
+    .addFlag("EmblemsFilterList"))
+type PageDataEmblemsFilterList = PageDataSpecBuilderInfer<typeof pageDataEmblemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataEmblemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type ValidPartial = DeepMergeArray<[DeepPick<AKJPPHFGEFGDbSchema, "PPFNGGCBJKC">,
+                                    DeepPick<AKJPPHFGEFGDbSchema, "PLALNIIBLOF">
+                                    ]>
+
+const isValid = (info:ValidPartial) =>
+{
+    return info && info.PLALNIIBLOF == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const list = Astro.props.pageData.database.emblem.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+const hydrate = Astro.props.hydrate || false;
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataEmblemsListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataEmblemsListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataEmblemsListSpec)
+        .addArrayFilter("database.emblem.CDENCMNHNGA",  (data:DeepType<PageDataDatabase<["emblem"]>, "database.emblem.CDENCMNHNGA[]">, _:number) => list.includes(data.PPFNGGCBJKC))
+    filteredPageData = pageDataEmblemsListSpec2.filter(filteredPageData);
+}
+---
+{hydrate && <EmblemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <EmblemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

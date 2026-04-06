@@ -1,0 +1,34 @@
+---
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import RoomPage from './_room.astro'
+import TalkPage from './_talk.astro'
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(new PageDataSpecBuilder().addBuilder(slugSpecBuilder["sns_room"]).addBuilder(slugSpecBuilder["sns_talk"]).build())//.addSlugData("sns_room")).addSlugData("sns_talk")
+    .then(b => b.addDatabaseData(["sns"]))
+    .then(b => b.build());
+  return (pageData.database.sns.NPKPBDIDBBG.filter(s => s != undefined).map(s =>
+    ({
+      params:{slug:getSlugParam("sns_room", s.MALFHCHNEFN, pageData)},
+      props:{id:s.MALFHCHNEFN, type:"room"}
+    })
+  )).concat(pageData.database.sns.CDENCMNHNGA.filter(s => s != undefined).filter(s => s.PPEGAKEIEGM == 2).map(s => 
+    ({
+      params:{slug:getSlugParam("sns_talk", s.AIPLIEMLHGC, pageData)},
+      props:{id:s.AIPLIEMLHGC, type:"talk"}
+    })
+  ))
+}
+
+const isRoom = Astro.props.type == "room";
+
+---
+{
+  isRoom && <RoomPage {...Astro} />
+}
+
+{
+  !isRoom && <TalkPage {...Astro} />
+}

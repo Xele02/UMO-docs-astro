@@ -1,0 +1,15 @@
+---
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import { languageList } from "./helpers_client";
+---
+<Tabs syncKey="language">
+    {
+        languageList.map(async data => {
+            return (
+                <TabItem label={data.name}>
+                    <Fragment set:html={await Astro.slots.render('default', [{language:data.locale}])} />
+                </TabItem>
+            )
+        })
+    }
+</Tabs>

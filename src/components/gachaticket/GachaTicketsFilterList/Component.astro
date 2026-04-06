@@ -1,0 +1,59 @@
+---
+import { GachaTicketsList, pageDataGachaTicketsListSpec } from './Component.tsx'
+import { _EJAKHFONNGNDbSchemaPartial } from '@data/json/database/gacha_ticket/gacha_ticket.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("gacha_ticket", "CDENCMNHNGA[].PLALNIIBLOF")
+    .addDatabaseDeepPick("gacha_ticket", "CDENCMNHNGA[].PPFNGGCBJKC"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataGachaTicketsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataGachaTicketsListSpec)
+    .addFlag("GachaTicketsFilterList"))
+type PageDataGachaTicketsFilterList = PageDataSpecBuilderInfer<typeof pageDataGachaTicketsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataGachaTicketsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.gacha_ticket.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PLALNIIBLOF == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["gacha_ticket"])
+    .then(b => b.addSlugData("gachaticket"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                gacha_ticket:{
+                    CDENCMNHNGA:data.database?.gacha_ticket?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _EJAKHFONNGNDbSchemaPartial.pick({PPFNGGCBJKC:true, PLALNIIBLOF:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("vc_gt_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.gacha_ticket.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <GachaTicketsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <GachaTicketsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

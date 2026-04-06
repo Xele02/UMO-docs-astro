@@ -1,0 +1,158 @@
+---
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import { FreeMusicLink } from '@components/music/FreeMusicLink/Component';
+import { FreeMusicLinkType, pageDataFreeMusicLinkSpec } from '@components/music/FreeMusicLink/helpers_client';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import TocAnchor from '@components/TocAnchor.astro'
+import { findToc, type TocItem } from '@components/TocAnchor_helpers_client';
+import EventSettings from '@components/event/EventSettings.astro';
+import { pageDataEventSettingsSpec, pageDataEventMissionsSpec, type InfoTableType } from '@components/event/helpers_client';
+import EventMissions from '@components/event/EventMissions.astro';
+import GameVersionLink from '@components/version/GameVersion/Component.astro';
+import ItemLink from '@components/item/ItemLink/Component.astro';
+import { ItemLinkType } from '@components/item/ItemLink/helpers_client2';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["event-present-campaign"].build())
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+      .addDatabase(["event_present_campaigns"])
+      .addBuilder(pageDataFreeMusicLinkSpec)
+      .addBuilder(pageDataEventSettingsSpec)
+      .addBuilder(pageDataEventMissionsSpec)
+      .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.event_present_campaigns.map(s =>
+    ({
+      params:{id:getSlugParam("event-present-campaign", s.settings.id, pageData)},
+      props:{id:s.settings.id, pageData:pageData2}
+    })
+  )
+}
+
+
+const {id:eventId, pageData} = Astro.props;
+
+const toc = [
+  {slug:"basic_infos", depth:2, text:"Basic Infos", children:[
+    {slug:"settings", depth:3, text:"Settings", children:[]},
+    {slug:"int_params", depth:3, text:"Int params", children:[]},
+    {slug:"string_params", depth:3, text:"String params", children:[]}
+  ]},
+  {slug:"EENHCEEKBBD", depth:2, text:"EENHCEEKBBD", children:[]},
+  {slug:"items", depth:2, text:"items", children:[]},
+  {slug:"images", depth:2, text:"Images", children:[
+    {slug:"refs", depth:3, text:"Refs", children:[]},
+  ]},
+  {slug:"sources", depth:2, text:"Sources", children:[]},
+] as const satisfies TocItem[];
+
+Astro.locals.toc_items = toc;
+
+const eventIdx = pageData.database.event_present_campaigns.findIndex(c => c.settings.id == eventId) || 0;
+const eventData = pageData.database.event_present_campaigns.find(c => c.settings.id == eventId);
+if(!eventData)
+  throw new Error("Event undefined");
+const eventName = eventData.settings.name;
+
+const infosTableSettings = [
+  {name:"Id", path:"[].settings.id"},
+  {name:"Name", path:"[].settings.name"},
+  {name:"Ranking Api Name", path:"[].settings.name_for_api"},
+  {name:"Ranking Start", path:"[].settings.ranking_start", display_type:"datefull"},
+  {name:"Ranking End", path:"[].settings.ranking_end", display_type:"datefull"},
+  {name:"Ranking End 2", path:"[].settings.ranking_end2", display_type:"datefull"},
+  {name:"Reward Start", path:"[].settings.reward_start", display_type:"datefull"},
+  {name:"Reward End", path:"[].settings.reward_end", display_type:"datefull"},
+  {name:"Reward End 2", path:"[].settings.reward_end2", display_type:"datefull"},
+  {name:"Month odd", path:"[].settings.month_odd"},
+  {name:"Day group", path:"[].settings.day_group"},
+  {name:"Save Idx", path:"[].settings.save_idx"},
+  {name:"Key prefix", path:"[].settings.key_prefix"},
+  {name:"Help ids", path:"[].settings.help_ids", is_list:true},
+] as const satisfies InfoTableType<"event_present_campaigns">[];
+
+---
+<StarlightPage frontmatter={{title:eventName}}>
+<UniqueTooltip client:only="react" pageData={{}} />
+
+{eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
+{eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+
+<TocAnchor data={findToc(toc, "basic_infos")} />
+
+<TocAnchor data={findToc(toc, "settings")} />
+
+<EventSettings database="event_present_campaigns" data={infosTableSettings} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "int_params")} />
+
+<ul>
+{eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_present_campaigns" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "string_params")} />
+
+<TocAnchor data={findToc(toc, "EENHCEEKBBD")} />
+
+<table>
+<tr><th>Id</th><th>Month</th><th>Day</th><th>Start</th><th>End</th></tr>
+{eventData.EENHCEEKBBD.map((c, idx) => (<tr>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].EENHCEEKBBD[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].EENHCEEKBBD[].month" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].EENHCEEKBBD[].day" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].EENHCEEKBBD[].start" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].EENHCEEKBBD[].end" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "items")} />
+
+<table>
+<tr><th>Id</th><th>Count</th><th>Desc</th><th>Key 1</th><th>Key 2</th><th>PNFGDBDNODC</th><th>Ticket</th><th>Item Id</th><th>Item Count</th></tr>
+{eventData.items.map((c, idx) => (<tr>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].count" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].desc" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].key_1" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].key_2" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].PNFGDBDNODC" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].ticket" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+    <td>{c.item_id.map((d, idx2) => (<div class="inline_item_image"><DatabaseValue database_name="event_present_campaigns" path="[].items[].item_id[]" indexes={[eventIdx, idx, idx2]} pageData={pageData} />{d > 0 ? <ItemLink pageData={pageData} id={d} type={ItemLinkType.Image} /> : ""}</div>))}</td>
+    <td><DatabaseValue database_name="event_present_campaigns" path="[].items[].item_count" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+</tr>))}
+</table>
+
+<TocAnchor data={findToc(toc, "images")} />
+<Tabs>
+{eventData.media_banner ? <TabItem label={"Media banner"}><img src={"/data/images/event/media_banner/"+eventData.media_banner+".jpg"} /></TabItem> : ""}
+{eventData.media_title ? <TabItem label={"Media title"}><img src={"/data/images/media_titles/events/"+eventData.media_title+".jpg"} /></TabItem> : ""}
+{eventData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
+{eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
+</Tabs>
+
+{eventData.refs ? (
+<TocAnchor data={findToc(toc, "refs")} />
+<Tabs>
+{eventData.refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>) : ""
+}
+
+{eventData.sources_url ? (
+<TocAnchor data={findToc(toc, "sources")} />
+<ul>
+  {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
+</ul>
+) : ""}
+
+</StarlightPage>

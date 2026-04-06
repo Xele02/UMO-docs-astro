@@ -1,0 +1,11 @@
+---
+import MedalLink, { MedalTooltipRegister } from "./Component";
+import type { MedalLinkCompProps } from "./helpers_client";
+
+export interface Props extends MedalLinkCompProps {
+    
+}
+
+---
+<MedalTooltipRegister client:load />
+<MedalLink {...Astro.props} />

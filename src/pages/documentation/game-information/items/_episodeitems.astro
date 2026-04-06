@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import EpisodeItemsFilterList, { pageDataEpisodeItemsFilterListSpec } from "@components/episodeitem/EpisodeItemsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataEpisodeItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.epi_item.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<EpisodeItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

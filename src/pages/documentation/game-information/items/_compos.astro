@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import ComposFilterList, { pageDataComposFilterListSpec } from "@components/compo/ComposFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataComposFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.compo.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<ComposFilterList ids={ids} pageData={pageData} hydrate={false} />

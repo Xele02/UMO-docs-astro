@@ -1,0 +1,10 @@
+---
+title: Characters
+sidebar:
+    order: 2
+---
+
+import SNSCharactersFilterList from '@components/sns/SNSCharactersFilterList/Component.astro'
+import {PageDataBuilder} from '@components/pagedatabuilder/helpers_server'
+
+<SNSCharactersFilterList hydrate={true} pageData={await new PageDataBuilder().addDatabaseData(["sns"]).then(b => b.addLanguageData(["snsDb_text"])).then(b => b.build())} />

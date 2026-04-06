@@ -1,0 +1,49 @@
+---
+import type { PageDataDatabase } from '@components/database/helpers_client';
+import type { DeepKeyOf, DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import type { PGGEBICEDGHDbSchema } from '@data/json/database/costume/costume.schema';
+
+export const pageDataCostumeUpgradeTableRowCondSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("costume", "FDNBEPCEHBH[].NKNBKLHCAFD[]")
+    .addFlag("CostumeUpgradeTableRowCond"))
+type PageDataCostumeUpgradeTableRowCond = PageDataSpecBuilderInfer<typeof pageDataCostumeUpgradeTableRowCondSpec>
+
+export interface Props {
+    condIdx:number,
+    index:number,
+    condData:PGGEBICEDGHDbSchema
+    pageData:PageDataCostumeUpgradeTableRowCond
+}
+
+const basePath:DeepKeyOf<DeepType<PageDataCostumeUpgradeTableRowCond, "database.costume">> = "FDNBEPCEHBH[].NKNBKLHCAFD[]" as const;
+const indexes = [Astro.props.condIdx, Astro.props.index];
+const type = Astro.props.condData.INDDJNMPONH || 0;
+
+type SlotData = {
+    path:DeepKeyOf<DeepType<PageDataDatabase<["costume"]>, "database.costume.FDNBEPCEHBH[].NKNBKLHCAFD[]">>,
+    indexes:number[]
+}
+
+// server, generic react/astro
+const getText = async ({dbElem}:{dbElem:(props:SlotData)=>Promise<string>}):Promise<string> =>
+{
+    switch(type)
+    {
+        case 1:
+            return "("+await dbElem({path:"INDDJNMPONH", indexes:indexes})+")Own "+await dbElem({path:"PIBLLGLCJEO[]", indexes:[...indexes, 1]})+" costumes at level "+await dbElem({path:"PIBLLGLCJEO[]", indexes:[...indexes, 0]})+"+";
+        case 2:
+            return "("+await dbElem({path:"INDDJNMPONH", indexes:indexes})+")Use "+await dbElem({path:"PIBLLGLCJEO[]", indexes:[...indexes, 0]})+" costume items";
+        case 3:
+            return "("+await dbElem({path:"INDDJNMPONH", indexes:indexes})+")Have the owning diva with an affection of "+await dbElem({path:"PIBLLGLCJEO[]", indexes:[...indexes, 0]})+"+";
+    }
+    return "";
+};
+
+const text = await getText({dbElem: (async (p:SlotData) => await Astro.slots.render('default', [{path:basePath+"."+p.path, indexes:p.indexes}]))});
+
+---
+{text != "" && (<li><Fragment set:html={text} /></li>)}
+
+

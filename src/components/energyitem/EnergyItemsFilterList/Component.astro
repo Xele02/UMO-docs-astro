@@ -1,0 +1,59 @@
+---
+import { EnergyItemsList, pageDataEnergyItemsListSpec } from './Component.tsx'
+import { _GFGCCICHBHKDbSchemaPartial } from '@data/json/database/energy_item/energy_item.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("energy_item", "CDENCMNHNGA[].PPFNGGCBJKC")
+    .addDatabaseDeepPick("energy_item", "CDENCMNHNGA[].PPEGAKEIEGM"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataEnergyItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataEnergyItemsListSpec)
+    .addFlag("EnergyItemsFilterList"))
+type PageDataEnergyItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataEnergyItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataEnergyItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.energy_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PPFNGGCBJKC && info.PPEGAKEIEGM == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["energy_item"])
+    .then(b => b.addSlugData("energyitem"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                energy_item:{
+                    CDENCMNHNGA:data.database?.energy_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _GFGCCICHBHKDbSchemaPartial.pick({PPFNGGCBJKC:true, PPEGAKEIEGM:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.energy_item.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <EnergyItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <EnergyItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

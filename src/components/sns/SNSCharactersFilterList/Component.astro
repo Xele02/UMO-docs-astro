@@ -1,0 +1,33 @@
+---
+import type { PageDataDatabase } from '@components/database/helpers_client';
+import type { DeepType } from '@components/helpers_client';
+import { pageDataSnsCharactersListSpec, SnsCharactersList } from './Component.tsx'
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const pageDataSNSCharactersFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(pageDataSnsCharactersListSpec)
+    .addDatabaseDeepPick("sns", "KHCACDIKJLG[].PPEGAKEIEGM")
+    .addDatabaseDeepPick("sns", "KHCACDIKJLG[].IDELKEKDIFD")
+    .addFlag("SNSCharactersFilterList"))
+type PageDataSNSCharactersFilterList = PageDataSpecBuilderInfer<typeof pageDataSNSCharactersFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataSNSCharactersFilterList
+    hydrate?:boolean
+}
+
+const hydrate = Astro.props.hydrate || false;
+const list = Astro.props.pageData.database.sns.KHCACDIKJLG.filter(d => d.PPEGAKEIEGM == 2).map(d => d.IDELKEKDIFD);
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataSnsCharactersListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataSnsCharactersListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataSnsCharactersListSpec)
+        .addArrayFilter("database.sns.KHCACDIKJLG",  (data:DeepType<PageDataDatabase<["sns"]>, "database.sns.KHCACDIKJLG[]">, _:number) => list.includes(data.IDELKEKDIFD))
+    filteredPageData = pageDataSnsCharactersListSpec2.filter(filteredPageData);
+}
+---
+{hydrate && <SnsCharactersList ids={list} pageData={filteredPageData} client:if={hydrate} />}
+{!hydrate && <SnsCharactersList ids={list} pageData={filteredPageData} />}

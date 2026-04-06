@@ -1,0 +1,14 @@
+---
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import SpItemsFilterList, { pageDataSpItemsFilterListSpec } from "@components/spitem/SpItemsFilterList/Component.astro";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataSpItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.sp_item.CDENCMNHNGA.filter(c => c.PLALNIIBLOF == 2).map(c => c.PPFNGGCBJKC);
+
+---
+
+<SpItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

@@ -1,0 +1,4985 @@
+{
+  "settings": {
+    "id": 3002,
+    "name": "Happy Hacking Halloween",
+    "ranking_name": "",
+    "ranking_name2": "",
+    "name_for_api": "battle_ranking_3002",
+    "name_for_api2": "battle_ranking2_3002",
+    "desc": "",
+    "ranking_start": 1508479200,
+    "ranking_end": 1509191999,
+    "EHHFFKAFOMC": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
+    "inventory_end_date": -1,
+    "ranking_reward_scene": -1,
+    "ranking_reward_scene2": -1,
+    "item_type": 2,
+    "month_odd": -1,
+    "day_group": -1,
+    "save_idx": -1,
+    "lb": "",
+    "ranking_support": 1,
+    "extream_open": 1,
+    "EKJFNHHKBPL": 0,
+    "songs": [
+      0,
+      0
+    ],
+    "key_prefix": "---",
+    "NJKIMJAFCPC": "",
+    "ranking_threshold": [
+      1,
+      100,
+      500,
+      1000
+    ],
+    "play_cost": [
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "play_cost_line6": [],
+    "start_adventure_id": -1,
+    "end_adventure_id": -1,
+    "help_ids": [
+      3001,
+      3002,
+      0
+    ],
+    "drops": [
+      
+    ],
+    "LJENLHCBLEL": [
+      600,
+      750,
+      900,
+      1200,
+      1800,
+      800,
+      1000,
+      1200,
+      1600,
+      2400,
+      1000,
+      1250,
+      1500,
+      2000,
+      3000
+    ],
+    "PLGNGKNPNCN": [
+      400,
+      500,
+      600,
+      800,
+      1200
+    ]
+  },
+  "total_rewards": [
+    {
+      "id": -1,
+      "point": 300,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1100,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 5000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1900,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70001,
+          "count": 60,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": 1936,
+      "point": 3100,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40401,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 4300,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 45,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 5700,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140881,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 7100,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 9100,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 15,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 11100,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130001,
+          "count": 30,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 13300,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 5000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 15500,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 17900,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40401,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 20300,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 23100,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 6000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 25900,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 28900,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 80001,
+          "count": -1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 32400,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 10,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 36000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 40000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40399,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 44000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 48000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 52000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 56000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140882,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 60000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 80001,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 64000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 70000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 60,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 76000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 25,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": 79123,
+      "point": 84000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40399,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": 87865,
+      "point": 92000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140883,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 100000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130001,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 108000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 30,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 118000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70025,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 128000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 15,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": 131618,
+      "point": 140000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 152000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 10,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 164000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 178000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40399,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 192000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 90025,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 208000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 224000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 244000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40399,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 264000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 284000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 75,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 306000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 25,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 328000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 350000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 372000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40399,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 394000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 416000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 438000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 462000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 486000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 510000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 534000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 75,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 558000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 25,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 582000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 606000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 630000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 655000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 680000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 705000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 730000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 760000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 100,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 790000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 820000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 850000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 880000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 910000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 940000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 970000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    }
+  ],
+  "quests": [
+  ],
+  "AFHHBNBCOKI": [
+    {
+      "consecutive_win": 0,
+      "min": -40,
+      "max": -30,
+      "bonus_value": 0,
+      "HNDOLKNBOIJ": -25,
+      "HHGFOIMIGED": -15,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 1,
+      "min": -40,
+      "max": -30,
+      "bonus_value": 100,
+      "HNDOLKNBOIJ": -25,
+      "HHGFOIMIGED": -15,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 2,
+      "min": -35,
+      "max": -25,
+      "bonus_value": 110,
+      "HNDOLKNBOIJ": -20,
+      "HHGFOIMIGED": -10,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 3,
+      "min": -35,
+      "max": -25,
+      "bonus_value": 110,
+      "HNDOLKNBOIJ": -20,
+      "HHGFOIMIGED": -10,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 4,
+      "min": -35,
+      "max": -25,
+      "bonus_value": 110,
+      "HNDOLKNBOIJ": -20,
+      "HHGFOIMIGED": -10,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 5,
+      "min": -25,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 6,
+      "min": -25,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 7,
+      "min": -30,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 8,
+      "min": -30,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 9,
+      "min": -30,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 10,
+      "min": -20,
+      "max": -15,
+      "bonus_value": 130,
+      "HNDOLKNBOIJ": -8,
+      "HHGFOIMIGED": -3,
+      "IBCMDICBGHH": 3,
+      "HKAILALAFDG": 8
+    }
+  ],
+  "default_rivals": [
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": 26,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 134,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 482565,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 3,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 26,
+      "scene_level": 51,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 278253,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 16,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 50,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 310125,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 21643,
+      "combo": 119,
+      "score": 288214,
+      "score_average": -1,
+      "display_rank":"A normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 21,
+      "enabled": 2,
+      "free_music_id": 131,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 219,
+      "scene_level": 70,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 295407,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 12,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 265,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 626359,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": 23,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 205,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 800395,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 15,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 319704,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 8,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25914,
+      "combo": 164,
+      "score": 236876,
+      "score_average": -1,
+      "display_rank":"A easy"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 10,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 205,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 438419,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 33036,
+      "combo": 344,
+      "score": 778415,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 38798,
+      "combo": 623,
+      "score": 804982,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 41442,
+      "combo": 424,
+      "score": 987100,
+      "score_average": -1,
+      "display_rank":"A extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 32577,
+      "combo": 348,
+      "score": 658202,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": 29,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 61,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 696391,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 18293,
+      "combo": 239,
+      "score": 185095,
+      "score_average": -1,
+      "display_rank":"A normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 20,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 61,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 393613,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 10,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 562509,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": 9,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 1,
+      "scene_level": 61,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 137394,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 22968,
+      "combo": 240,
+      "score": 249426,
+      "score_average": -1,
+      "display_rank":"S normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 8,
+      "diva_level": 36,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 205,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 1228605,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 30,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 205,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 865691,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 29614,
+      "combo": 430,
+      "score": 431011,
+      "score_average": -1,
+      "display_rank":"S hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": 18,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 73,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 363861,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 33021,
+      "combo": 145,
+      "score": 357208,
+      "score_average": -1,
+      "display_rank":"B normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 30561,
+      "combo": 247,
+      "score": 441796,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 19999,
+      "combo": 430,
+      "score": 218106,
+      "score_average": -1,
+      "display_rank":"A hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 16311,
+      "combo": 623,
+      "score": 327717,
+      "score_average": -1,
+      "display_rank":"B very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 28,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 133,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 600857,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 12,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 37,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 428831,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 16858,
+      "combo": 239,
+      "score": 164179,
+      "score_average": -1,
+      "display_rank":"B normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 24970,
+      "combo": 240,
+      "score": 264235,
+      "score_average": -1,
+      "display_rank":"B normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": 1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 22610,
+      "combo": 119,
+      "score": 311743,
+      "score_average": -1,
+      "display_rank":"A normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": 38,
+      "enabled": 2,
+      "free_music_id": 133,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 1225258,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 3,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 110,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 437613,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25345,
+      "combo": 240,
+      "score": 289239,
+      "score_average": -1,
+      "display_rank":"S normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 17,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 25,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 501485,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 29,
+      "enabled": 2,
+      "free_music_id": 132,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 98,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 583192,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 31963,
+      "combo": 415,
+      "score": 614214,
+      "score_average": -1,
+      "display_rank":"A extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": 25,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 121,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 799175,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": 23,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 694370,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 35124,
+      "combo": 231,
+      "score": 651944,
+      "score_average": -1,
+      "display_rank":"A hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 27090,
+      "combo": 346,
+      "score": 489348,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 30,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 134,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 514837,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 32353,
+      "combo": 348,
+      "score": 565746,
+      "score_average": -1,
+      "display_rank":"A very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 36006,
+      "combo": 231,
+      "score": 655314,
+      "score_average": -1,
+      "display_rank":"S hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 31875,
+      "combo": 633,
+      "score": 650151,
+      "score_average": -1,
+      "display_rank":"S extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 14,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 26,
+      "scene_level": 71,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 306877,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25402,
+      "combo": 346,
+      "score": 441680,
+      "score_average": -1,
+      "display_rank":"A hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 34,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 206,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 672574,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 32094,
+      "combo": 348,
+      "score": 716668,
+      "score_average": -1,
+      "display_rank":"B very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 28327,
+      "combo": 346,
+      "score": 430437,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        9
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25375,
+      "combo": 346,
+      "score": 417079,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 16867,
+      "combo": 231,
+      "score": 297705,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": 21,
+      "enabled": 2,
+      "free_music_id": 133,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 673,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 377133,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 38112,
+      "combo": 231,
+      "score": 734543,
+      "score_average": -1,
+      "display_rank":"S hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 33979,
+      "combo": 489,
+      "score": 648564,
+      "score_average": -1,
+      "display_rank":"A very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 20444,
+      "combo": 489,
+      "score": 406176,
+      "score_average": -1,
+      "display_rank":"B very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 29,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 98,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 691476,
+      "display_rank":"S"
+    },
+    {
+      "name": "ゆう",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": 15,
+      "enabled": 2,
+      "free_music_id": 132,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 25,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 438561,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 15,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 890137,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 38274,
+      "combo": 795,
+      "score": 998735,
+      "score_average": -1,
+      "display_rank":"A extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": 3,
+      "enabled": 2,
+      "free_music_id": 133,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 2,
+      "scene_level": 1,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 65082,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 18850,
+      "combo": 119,
+      "score": 260331,
+      "score_average": -1,
+      "display_rank":"B normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": 17,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 121,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": -1,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25729,
+      "combo": 424,
+      "score": 408538,
+      "score_average": -1,
+      "display_rank":"B extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": 1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 27758,
+      "combo": 247,
+      "score": 463968,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 25,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 98,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 544735,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 10,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 22355,
+      "combo": 240,
+      "score": 207606,
+      "score_average": -1,
+      "display_rank":"S normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": 19,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 2,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 400323,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": 1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 34773,
+      "combo": 231,
+      "score": 635722,
+      "score_average": -1,
+      "display_rank":"S hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 46838,
+      "combo": 415,
+      "score": 1679040,
+      "score_average": -1,
+      "display_rank":"S extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 8,
+      "diva_level": 29,
+      "enabled": 2,
+      "free_music_id": 131,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 169,
+      "scene_level": 81,
+      "mlt": 9,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 1723988,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 37298,
+      "combo": 430,
+      "score": 576019,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 33408,
+      "combo": 489,
+      "score": 591663,
+      "score_average": -1,
+      "display_rank":"A very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 13,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 97,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 382970,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": 1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 33127,
+      "combo": 348,
+      "score": 696364,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 34628,
+      "combo": 424,
+      "score": 851854,
+      "score_average": -1,
+      "display_rank":"S extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 28903,
+      "combo": 346,
+      "score": 505637,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 44261,
+      "combo": 344,
+      "score": 1185122,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": 8,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 97,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 487003,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": 29,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 133,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 544354,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 27220,
+      "combo": 430,
+      "score": 377126,
+      "score_average": -1,
+      "display_rank":"A hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 21,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 49,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 577750,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 38,
+      "enabled": 2,
+      "free_music_id": 133,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 169,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": 49050,
+      "combo": 415,
+      "score": 1634685,
+      "score_average": 1640531,
+      "display_rank":"S extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 39150,
+      "combo": 424,
+      "score": 1145905,
+      "score_average": -1,
+      "display_rank":"S extreme"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 27345,
+      "combo": 489,
+      "score": 508079,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25733,
+      "combo": 346,
+      "score": 431773,
+      "score_average": -1,
+      "display_rank":"A hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": 18,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 110,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 604759,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 28913,
+      "combo": 430,
+      "score": 378283,
+      "score_average": -1,
+      "display_rank":"B hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": 25,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 38,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 608246,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": 27,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 157,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 794783,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 10,
+      "diva_level": 21,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 674,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 515482,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": 20,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 545451,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 37811,
+      "combo": 549,
+      "score": 748294,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 14,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 121,
+      "scene_level": 70,
+      "mlt": -1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 461991,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": 11,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 28,
+      "scene_level": 70,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 274080,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": 21,
+      "enabled": 2,
+      "free_music_id": 133,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 13,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 630128,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 23,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 110,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 479754,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 36146,
+      "combo": 344,
+      "score": 633361,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 37033,
+      "combo": 119,
+      "score": 585538,
+      "score_average": -1,
+      "display_rank":"B normal"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": 27,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 157,
+      "scene_level": 90,
+      "mlt": -1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 794783,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 4,
+      "diva_level": 16,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 50,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 479838,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": 13,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 61,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 368892,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": 8,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 397,
+      "scene_level": 62,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 269562,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 9,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 26866,
+      "combo": 430,
+      "score": 356691,
+      "score_average": -1,
+      "display_rank":"S hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 7,
+      "diva_level": 24,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 97,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 519373,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 1,
+      "diva_level": 19,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 1,
+      "scene_level": 90,
+      "mlt": 1,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 411989,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 29,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 134,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 680326,
+      "display_rank":"A"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 3,
+      "diva_level": 12,
+      "enabled": 2,
+      "free_music_id": 130,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 145,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 624049,
+      "display_rank":"S"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 6,
+      "diva_level": 18,
+      "enabled": 2,
+      "free_music_id": 134,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": 121,
+      "scene_level": 70,
+      "mlt": 0,
+      "total": -1,
+      "combo": -1,
+      "score": -1,
+      "score_average": 500389,
+      "display_rank":"B"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 5,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 32665,
+      "combo": 489,
+      "score": 517139,
+      "score_average": -1,
+      "display_rank":"A very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 2,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 29281,
+      "combo": 489,
+      "score": 496386,
+      "score_average": -1,
+      "display_rank":"S very hard"
+    },
+    {
+      "name": "",
+      "notes_result": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "luck": -1,
+      "leaf": -1,
+      "excellent_ratio": -1,
+      "costume_model_id": 0,
+      "difficulty": 0,
+      "diva_id": 10,
+      "diva_level": -1,
+      "enabled": 2,
+      "free_music_id": -1,
+      "id": -1,
+      "score1": -1,
+      "score2": -1,
+      "scene_id": -1,
+      "scene_level": -1,
+      "mlt": -1,
+      "total": 25236,
+      "combo": 633,
+      "score": 429001,
+      "score_average": -1,
+      "display_rank":"B extreme"
+    }
+  ],
+  "bonuses": [],
+  "episode_bonus_by_scene_rarity": [],
+  "episode_bonus_info": [
+  ],
+  "MBHDIJJEOFL": [],
+  "banner_info": [
+    {
+      "id": 1,
+      "open_at": 0,
+      "close_at": 0,
+      "desc": ""
+    }
+  ],
+  "event_music": [
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 130,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 131,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 132,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 133,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 134,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    }
+  ],
+  "GCFOLMHPDBG": [
+  ],
+  "class_datas": [
+  ],
+  "ADPFKHEMNBL": [
+    {
+      "id": 1,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 2,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 3,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 4,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 5,
+      "v1": 30,
+      "v2": 50
+    }
+  ],
+  "int_params": {
+    "ranking_point_max": 1000000,
+    "warmup_count": 1,
+    "start_avg": 50000,
+    "start_min": -30,
+    "start_max": -20,
+    "start_min2": -15,
+    "start_max2": -5,
+    "start_min3": 0,
+    "start_max3": 5,
+    "score_point_coef": 10000,
+    "score_point_min": 0,
+    "score_point_max": 999,
+    "get_point_min": 0,
+    "get_point_max": 9999,
+    "tips_total_percent": 95,
+    "tips_notes_percent": 1,
+    "search_player_count_0": 20,
+    "search_player_count_1": 20,
+    "search_player_count_2": 20,
+    "cutoff_score_per": 20,
+    "score_limit_0": 10,
+    "score_limit_1": 10,
+    "score_limit_2": 10,
+    "search_avg_min_player": 10000,
+    "search_avg_min_dummy": 10000,
+    "ex_gauge_point_max": 100,
+    "win_pnt_s": 40,
+    "win_pnt_a": 30,
+    "win_pnt_b": 20,
+    "los_pnt_s": 20,
+    "los_pnt_a": 15,
+    "los_pnt_b": 10,
+    "df_bns_es": 0,
+    "df_bns_nm": 25,
+    "df_bns_hd": 50,
+    "df_bns_vh": 100,
+    "df_bns_ex": 200,
+    "df_bns_es_l6": 0,
+    "df_bns_nm_l6": 25,
+    "df_bns_hd_l6": 50,
+    "df_bns_vh_l6": 100,
+    "df_bns_ex_l6": 200,
+    "los_pnt_per": 80,
+    "disable_event_battle_strength_sort": 1,
+    "new_episode_mver": -1,
+    "new_episode_help_pict_id": -1,
+    "event_prologue_achv_item_id": 10001,
+    "event_epilogue_achv_item_id": 10001,
+    "main_ranking_index": 1,
+    "ExRivalHelpId": -1,
+    "match_score_min": 1
+  },
+  "string_params": {
+    "event_prologue_achv_key": "event_prologue_achv_m0_d2_19",
+    "event_epilogue_achv_key": "event_epilogue_achv_m0_d2_20",
+    "total_reward_feature_option": "vc,scene_4,limitover"
+  },
+  "rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":60
+        },
+        {
+          "item_id":130003,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":90024,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40399,
+          "number":10
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":60
+        },
+        {
+          "item_id":130003,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40399,
+          "number":7
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":40
+        },
+        {
+          "item_id":130003,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40399,
+          "number":6
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":40
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40399,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":25
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40399,
+          "number":4
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":25
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":40399,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":15
+        },
+        {
+          "item_id":130003,
+          "number":5
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":1
+        },
+        {
+          "item_id":40399,
+          "number":2
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":40399,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":5
+        },
+        {
+          "item_id":130005,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "players_results":[
+    {"rank":1, "point":      10064908},
+    {"rank":2, "point":      5021843},
+    {"rank":3, "point":      4282995},
+    {"rank":4, "point":      3646104},
+    {"rank":5, "point":      3319492},
+    {"rank":6, "point":      3263018},
+    {"rank":7, "point":3249572},
+    {"rank":8, "point":      3132591},
+    {"rank":9, "point":      3107722},
+    {"rank":10, "point":      3033702},
+    {"rank":11, "point":      2660980},
+    {"rank":12, "point":      2654148},
+    {"rank":13, "point":      2513173},
+    {"rank":14, "point":      2504857},
+    {"rank":15, "point":2427777},
+    {"rank":16, "point":2392134},
+    {"rank":17, "point":      2340718},
+    {"rank":18, "point":      2330746},
+    {"rank":19, "point":      2320280},
+    {"rank":20, "point":      2312472},
+    {"rank":21, "point":      2263502},
+    {"rank":22, "point":      2242938},
+    {"rank":23, "point":      2222657},
+    {"rank":24, "point":      2170186},
+    {"rank":25, "point":      2163213},
+    {"rank":26, "point":      2148251},
+    {"rank":27, "point":2124085},
+    {"rank":28, "point":      2115612},
+    {"rank":29, "point":      2112436},
+    {"rank":30, "point":2111111},
+    {"rank":3907, "point":443373},
+    {"rank":1688, "point":568893},
+    {"rank":1953, "point":562352},
+    {"rank":684, "point":703969},
+    {"rank":669, "point":705958},
+    {"rank":439, "point":847842},
+    {"rank":1976, "point":561547},
+    {"rank":643, "point":711683},
+    {"rank":607, "point":731036},
+    {"rank":29490, "point":120809},
+    {"rank":35, "point":2088505},
+    {"rank":90, "point":1950009},
+    {"rank":15801, "point":213833},
+    {"rank":10579, "point":289130},
+    {"rank":1623, "point":571264},
+    {"rank":830, "point":676830},
+    {"rank":4295, "point":438764},
+    {"rank":3363, "point":456777},
+    {"rank":1410, "point":580922},
+    {"rank":1179, "point":611350},
+    {"rank":128, "point":1315208},
+    {"rank":4383, "point":437858},
+    {"rank":4435, "point":437139},
+    {"rank":12295, "point":253223},
+    {"rank":6085, "point":385538},
+    {"rank":438, "point":847949},
+    {"rank":2935, "point":477524},
+    {"rank":1007, "point":663197},
+    {"rank":938, "point":669488},
+    {"rank":668, "point":706092},
+    {"rank":1421, "point":580204},
+    {"rank":1996, "point":560895},
+    {"rank":1995, "point":    560917},
+    {"rank":1997, "point":    560886},
+    {"rank":19998, "point":192015},
+    {"rank":6895, "point":372885},
+    {"rank":283, "point":866672},
+    {"rank":8727, "point":319128},
+    {"rank":3603, "point":449710},
+    {"rank":210, "point":912169},
+    {"rank":5263, "point":422736},
+    {"rank":39, "point":2055244},
+    {"rank":504, "point":839972},
+    {"rank":1643, "point":570694},
+    {"rank":518, "point":831025},
+    {"rank":12054, "point":256754},
+    {"rank":3702, "point":447371},
+    {"rank":212, "point":     909544},
+    {"rank":213, "point":     907940},
+    {"rank":11451, "point":268230},
+    {"rank":32808, "point":104215},
+    {"rank":5269, "point":422479},
+    {"rank":5300, "point":421064},
+    {"rank":3508, "point":452041},
+    {"rank":853, "point":674945},
+    {"rank":3126, "point":465853},
+    {"rank":55, "point":2016224 },
+    {"rank":8331, "point":327664},
+    {"rank":2000, "point":560562},
+    {"rank":4245, "point":439219},
+    {"rank":2712, "point":489021},
+    {"rank":40594, "point":80817},
+    {"rank":1029, "point":658052},
+    {"rank":889, "point":673000},
+    {"rank":4958, "point":431763},
+    {"rank":22280, "point":169409},
+    {"rank":28272, "point":127873},
+    {"rank":475, "point":845055},
+    {"rank":770, "point":683484},
+    {"rank":31825, "point":109459},
+    {"rank":4037, "point":441726},
+    {"rank":1927, "point":562908},
+    {"rank":17861, "point":196836},
+    {"rank":207, "point":913496},
+    {"rank":1037, "point":655623},
+    {"rank":9245, "point":312123},
+    {"rank":7912, "point":338331},
+    {"rank":936, "point":669595},
+    {"rank":1635, "point":571009},
+    {"rank":2426, "point":509639},
+    {"rank":2992, "point":473639},
+    {"rank":2038, "point":557774},
+    {"rank":6393, "point":377471},
+    {"rank":9499, "point":309164},
+    {"rank":100, "point":     1938033},
+    {"rank":500, "point":     841631},
+    {"rank":1000, "point":    664142},
+    {"rank":672, "point":705591},
+    {"rank":6011, "point":387852},
+    {"rank":18507, "point":194183},
+    {"rank":735, "point":691982},
+    {"rank":102519, "point":      2210},
+    {"rank":5000, "point":      440000},
+    {"rank":22129, "point":171367}
+  ],
+  "refs":[
+    "2017-10-20T06-48-22_921266827547656192_1.jpg",
+    "2017-10-20T07-14-50_921273487636938752_1.jpg",
+    "2017-10-20T14-27-52_921382465595256832_1.jpg",
+    "2017-10-21T07-54-20_921645817236045824_1.jpg",
+    "2017-10-22T03-03-21_921934974663639043_1.jpg",
+    "2017-10-28T12-31-59_924252403074920448_1.jpg"
+  ],
+  "status":2,
+  "media_banner":3002,
+  "media_title":3002,
+  "home_pickup_image":3002,
+  "home_banner_image":3002,
+  "banner":3002,
+  "music_image":3002,
+  "background":3002,
+  "sources_url":["https://utamacross.miraheze.org/wiki/Happy_Hacking_Halloween"]
+}

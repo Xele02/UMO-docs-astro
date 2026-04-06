@@ -1,0 +1,59 @@
+---
+import { pageDataUcItemsListSpec, UcItemsList } from './Component.tsx'
+import { _FCPCMPLGJNPDbSchemaPartial } from '@data/json/database/uc_item/uc_item.schema';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+import type { DeepType } from '@components/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("uc_item", "CDENCMNHNGA[].PPFNGGCBJKC"))
+
+export const pageDataUcItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataUcItemsListSpec)
+    .addFlag("UcItemsFilterList"))
+type PageDataUcItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataUcItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataUcItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+type Valid = DeepType<PageDataValid, "database.uc_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder( || {}).addDatabaseData(["uc_item"])
+    .then(b => b.addSlugData("ucitem"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                uc_item:{
+                    CDENCMNHNGA:data.database?.uc_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _FCPCMPLGJNPDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("gn_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.uc_item.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <UcItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <UcItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

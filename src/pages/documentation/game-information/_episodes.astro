@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import EpisodesFilterList, { pageDataEpisodesFilterListSpec } from '@components/episode/EpisodesFilterList/Component.astro'
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataEpisodesFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+---
+
+
+<EpisodesFilterList pageData={pageData} hydrate={true} />
+

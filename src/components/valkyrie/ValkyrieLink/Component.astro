@@ -1,0 +1,10 @@
+---
+import { ValkyrieLink, ValkyrieTooltipRegister } from './Component';
+import type { ValkyrieLinkCompProps } from './helpers_client';
+
+export interface Props extends ValkyrieLinkCompProps {
+
+}
+---
+<ValkyrieTooltipRegister client:load />
+<ValkyrieLink {...Astro.props} />

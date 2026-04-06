@@ -1,0 +1,70 @@
+---
+import { AdventureLink } from "@components/adventure/AdventureLink"
+import { getAdventureFileId } from "@components/adventure/helpers_client"
+import DatabaseValue from "@components/database/DatabaseValue/Component.astro"
+import { getValueFromPath } from "@components/helpers_client"
+import ItemLink from "@components/item/ItemLink/Component"
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2"
+import SceneLink from "@components/scene/SceneLink/Component.astro"
+import { SceneLinkType } from "@components/scene/SceneLink/helpers_client"
+import type { EventDatabases, EventSettingsProps } from "./helpers_client"
+import EventTicketLink from "@components/eventticket/EventTicketLink/Component"
+import FreeMusicsFilterList from '@components/music/FreeMusicsFilterList/Component.astro';
+
+export interface Props<T extends EventDatabases = "event_battles"> extends EventSettingsProps<T> {}
+
+const {database, data:infosTableSettings, pageData, eventIdx} = Astro.props;
+
+function reduceFunc(acc:number[][], curr:number, index:number)
+{
+  if (index % 2 === 0) {
+    acc.push([index]);
+  } else {
+    acc[acc.length - 1].push(index);
+  }
+  return acc;
+}
+
+---
+
+<table>
+  <tr><th>Name</th><th>Value</th><th></th></tr>
+  {
+    infosTableSettings.map(c => {
+      const val = getValueFromPath(pageData.database[database], c.path, undefined, [eventIdx]).value;
+      const checkPath:any = `${c.path}[]`;
+      const valNumArray:number[] = val as any;
+      return (<tr>
+        <td>{c.name}</td>
+        <td>
+        {
+          ("display_type" in c && c.display_type == "adventure")
+            ? val !== undefined && typeof(val) === "number" ? <AdventureLink id={getAdventureFileId(val, pageData)} pageData={pageData} /> : ""
+            : ("display_type" in c && c.display_type == "datefull")
+              ? <DatabaseValue database_name={database} path={c.path} indexes={[eventIdx]} pageData={pageData} display_type="datefull" />
+              : ("display_type" in c && c.display_type == "rate_override" && Array.isArray(val))
+                ? valNumArray.reduce(reduceFunc, []).map((d, idx) => (<frag><DatabaseValue database_name={database} path={checkPath} indexes={[eventIdx, d[0]]} pageData={pageData} /> => <DatabaseValue database_name={database} path={checkPath} indexes={[eventIdx, d[1]]} pageData={pageData} />{idx == ((val.length / 2) - 1) ? "" : ", "}</frag>))
+                : ("display_type" in c && c.display_type == "free_musics" && Array.isArray(val))
+                  ? <frag>{val.map((_, idx) => (<Fragment><DatabaseValue database_name={database} path={checkPath} indexes={[eventIdx, idx]} pageData={pageData} />{idx == (val.length - 1) ? "" : " - "}</Fragment>))}
+                    <FreeMusicsFilterList ids={valNumArray} pageData={pageData} /></frag>
+                  :(Array.isArray(val) && "is_list" in c && c.is_list)
+                    ? val.map((_, idx) => (<Fragment><DatabaseValue database_name={database} path={checkPath} indexes={[eventIdx, idx]} pageData={pageData} />{idx == (val.length - 1) ? "" : " - "}</Fragment>))
+                    : <DatabaseValue database_name={database} path={c.path} indexes={[eventIdx]} pageData={pageData} />
+        }</td>
+        <td>
+        {
+          ("display_type" in c && c.display_type == "scene")
+            ? val !== undefined && typeof(val) === "number" && val > 0 ? <SceneLink id={val%40000} pageData={pageData} type={SceneLinkType.Image} /> : ""
+            : ("display_type" in c && c.display_type == "lb")
+              ? val && typeof(val) === "string"
+                ? <frag class="inline_item_image"><ItemLink type={ItemLinkType.Image} id={parseInt(val.split(',')[0])} pageData={pageData}/> x{val.split(',')[1]} </frag> 
+                : ""
+              : ("display_type" in c && c.display_type == "event_item" && typeof(val) === "number" && val > 0)
+                  ? <frag class="inline_item_image"><EventTicketLink id={val} pageData={pageData} type={ItemLinkType.Image} /></frag>
+                  : ""
+        }
+        </td>
+      </tr>)
+    })
+  }
+</table>

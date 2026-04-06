@@ -1,0 +1,49 @@
+[
+{
+    "id":300210,
+    "productType":2,
+    "name":"UMO_product_178088_name",
+    "original_name":"UMO_product_178088_name_jp",
+    "buy_limit":1,
+    "opened_at":-1,
+    "closed_at":-1,
+    "item_set_name_for_api":[
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_1_rare4only",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured",
+        "normal_lot_3_0021_0_assured"
+    ],
+    "label":3002104,
+    "price_by_currency":{ "1001":300 },
+    "description":
+    {
+        "banner_id":30021,
+        "bg_id":"",
+        "day_count":0,
+        "disable_carousel":1,
+        "feature":[13,121,73,206],
+        "group_id":30021,
+        "kakutei_num":-1,
+        "name":"UMO_product_178088_desc_name",
+        "original_name":"UMO_product_178088_desc_name_jp",
+        "open_time":-1,
+        "templ":"gacha_debut_detail_30021",
+        "view_order":-1
+    },
+    "refs":["2017-12-20T06-03-45_943361257578655744_1.jpg",
+        "2017-12-20T09-12-47_943408829932347392_1.jpg"
+    ],
+    "status":2,
+    "home_pickup_image":30021,
+    "home_banner_image":30021,
+    "pickup_image":30021,
+    "product_image":30021,
+    "title_image":30021
+}
+]

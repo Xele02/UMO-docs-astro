@@ -1,0 +1,71 @@
+---
+import { CostumesList, pageDataCostumesListSpec } from './Component.tsx'
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("costume", "CDENCMNHNGA[].PPEGAKEIEGM")
+    .addDatabaseDeepPick("costume", "CDENCMNHNGA[].AHHJLDLAPAN")
+    .addDatabaseDeepPick("costume", "CDENCMNHNGA[].JPIDIENBGKH"))
+export const pageDataCostumeFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(pageDataCostumesListSpec)
+    .addBuilder(_pageDataValidSpec)
+    .addFlag("CostumeFilterList"));
+type PageDataCostumeFilterList = PageDataSpecBuilderInfer<typeof pageDataCostumeFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataCostumeFilterList
+    hydrate?:boolean
+    divaId?:number
+    ids?:number[]
+}
+const props = Astro.props;
+
+const divaId = props.divaId;
+const pageData = props.pageData as PageDataCostumeFilterList;
+
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>/*DeepMergeArray<[PageDataDatabaseDeepPick<"costume", "CDENCMNHNGA[].PPEGAKEIEGM">,
+    PageDataDatabaseDeepPick<"costume", "CDENCMNHNGA[].AHHJLDLAPAN">,
+    PageDataDatabaseDeepPick<"costume", "CDENCMNHNGA[].JPIDIENBGKH">
+]>*/
+type Valid = DeepType<PageDataValid, "database.costume.CDENCMNHNGA[]">
+
+const isValid = (cosInfo:Valid) =>
+{
+    return cosInfo && cosInfo.PPEGAKEIEGM == 2 && (!divaId || cosInfo.AHHJLDLAPAN == divaId) && (!props.ids || props.ids.includes(cosInfo.JPIDIENBGKH || 0))
+}
+
+/*const filteredPageData = await new PageDataBuilderT(Astro.props.pageData || {}).addDatabaseData(["costume"])
+    .then(b => b.addSlugData("costume"))
+    .then(async b => {
+        const data = b.build();
+        const slug = {
+                costume:data.database.costume.CDENCMNHNGA.map(c => c && isValid(c) && getUrl("costume", c.JPIDIENBGKH || 0, data) || "") || []
+        };
+        if(!Astro.props.hydrate)
+            return {
+                ...data,
+                slug:slug
+            }
+        const filterCostumeSchema = costumeDbSchema.shape.CDENCMNHNGA.element.pick({});
+        return {
+            database:{
+                costume:{
+                    CDENCMNHNGA:costumeDbSchemaPartial.shape.CDENCMNHNGA.parse(data.database.costume.CDENCMNHNGA.map((s) => {
+                        const v1 = filterCostumeSchema.parse(s);
+                        return s && isValid(s) && v1;
+                    })),
+                }
+            },
+            slug: slug,
+        }
+    })*/
+const costumeList = pageData.database.costume.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.JPIDIENBGKH);
+const hydrate = props.hydrate || false;
+---
+
+{hydrate && <CostumesList ids={costumeList} pageData={pageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <CostumesList ids={costumeList} pageData={pageData} hydrate={hydrate} />}

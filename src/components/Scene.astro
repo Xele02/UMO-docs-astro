@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getScenesList(): Promise<number[]>
+{
+    const scenes = await getCollection("scenes_db");
+    return scenes.map(s => s.data.BCCHOBPJJKE );
+}
+---

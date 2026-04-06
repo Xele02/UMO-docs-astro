@@ -1,0 +1,356 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { CostumeImage } from '@components/costume/CostumeImage/Component';
+import { CostumeImageType, pageDataCostumeImageSpec } from '@components/costume/CostumeImage/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { getCollection } from 'astro:content';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import DivaLink from '@components/diva/DivaLink/Component.astro';
+import { ErrorDisplay, type Banks } from '@components/PageContext';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import CostumeUpgradeTable, { pageDataCostumeUpgradeTableSpec } from '@components/costume/CostumeUpgradeTable.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import TranslatedTextTable from '@components/language/TranslatedTextTable/Component.astro'
+import { getCostumeInfo, pageDataGetCostumeInfoSpec } from '@components/costume/helpers_client';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import { CostumeImageWithColor } from '@components/costume/CostumeImageWithColor';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+import { pageDataDivaLinkSpec } from '@components/diva/DivaLink/helpers_client';
+
+
+export async function getStaticPaths() {
+  const divas = await getCollection('costumes_db');
+  const pageDataBuilder = new PageDataSpecBuilder().addBuilder(slugSpecBuilder["costume"])
+  const pageData = await new PageDataBuilder().addSpec(pageDataBuilder.build())//.addSlugData("costume")
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataCostumeImageSpec)
+    .addBuilder(pageDataCostumeUpgradeTableSpec)
+    .addBuilder(pageDataGameVersionSpec)
+    .addBuilder(pageDataDivaLinkSpec)
+    .addBuilder(pageDataGetCostumeInfoSpec)
+    .addFb(["costume"])
+    .addLanguage(["master", "menu", "string_literals"])
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build())
+
+  const res = divas.map(s =>
+    ({
+      params:{slug:getSlugParam("costume", s.data.JPIDIENBGKH, pageData)},
+      props:{id:s.data.JPIDIENBGKH, pageData:pageData2}
+    })
+  )
+  return res;
+}
+
+const { id, pageData } = Astro.props;
+const cosId = id;
+const cosIdx = cosId - 1;
+const id4 = cosId.toString().padStart(4, '0');
+
+// const pageData = await new PageDataBuilder().addDatabaseData(["costume"])
+//             .then(b => b.addFbData(["costume", "version"]))
+//             .then(b => b.addLanguageData(["master", "menu", "string_literals"]))
+//             .then(b => b.addSlugData("diva"))
+//             .then(b => {
+//                 /*const data = ;
+//                 var divaArray = [];
+//                 const divaId = data.database.costume.CDENCMNHNGA[cosIdx].AHHJLDLAPAN;
+//                 divaArray[divaId - 1] = getUrl("diva", divaId, data);*/
+//                 return b.build();
+//             });
+
+const cosName = pageData.language.master.jp["cos_"+id4];
+const version1 = pageData.fb.costume.AMNNIENGDHI[cosIdx].OFMGALJGDAO;
+const version2 = pageData.fb.costume.AMNNIENGDHI[cosIdx].JMADKJNCBCO;
+const costumeInfo = getCostumeInfo({id:cosId}, pageData);
+const ogImage = Astro.site+"/data/images/costumes/"+costumeInfo.divaId.toString().padStart(2, '0')+"_"+costumeInfo.divaCosId.toString().padStart(3, '0')+"_costume.png";
+
+type TextType = {
+    name: string;
+    id: string;
+    bank: Banks;
+    order?: number;
+    params?: string[];
+}
+
+const data = 
+[
+  {
+    name:"Name",
+    id:"cos_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Skill name",
+    id:"cs_nm_"+(costumeInfo.data.HGHFFJKGNCO).toString().padStart(4, '0'),
+    bank:"master",
+    params:[
+      "Skill value"
+    ]
+  },
+  {
+    name:"Skill desc",
+    id:"cs_dsc_"+(costumeInfo.data.HGHFFJKGNCO).toString().padStart(4, '0'),
+    bank:"master",
+    params:[
+      "Skill value"
+    ]
+  },
+] satisfies TextType[];
+
+const data_unlock = costumeInfo.data.BJGNGNPHCBA.filter((c) => c.INDDJNMPONH != 0).map((c_) => 
+  {
+    const c = c_.INDDJNMPONH;
+    if(c == 1)
+    {
+      return [
+        {
+          name:"Unlock skill reward",
+          id:"cos_reward_"+c.toString().padStart(4, '0'),
+          bank:"master",
+          order:10
+        },
+        {
+          name:"Unlock suffixe",
+          id:"StringLiteral_12297",
+          bank:"string_literals"
+        },
+        {
+          name:"Unlock suffixe",
+          id:"StringLiteral_12298",
+          bank:"string_literals"
+        },
+        {
+          name:"Unlock suffixe",
+          id:"StringLiteral_12300",
+          bank:"string_literals"
+        },
+        {
+          name:"Unlock skill get",
+          id:"costume_upgrade_item_detail_costume_skillget",
+          bank:"menu",
+          order:13,
+          params:[
+            "Next skill level desc"
+          ]
+        },
+        {
+          name:"Unlock skill upgrade",
+          id:"costume_upgrade_item_detail_costume_skillup",
+          bank:"menu",
+          order:14,
+          params:[
+            "Next skill level desc"
+          ]
+        }
+      ] satisfies TextType[];
+    }
+    else if(c == 2 || c == 3)
+    {
+    }
+    else if(c == 4)
+    {
+      return [
+        {
+          name:"Unlock costume color reward",
+          id:"cos_reward_"+c.toString().padStart(4, '0'),
+          bank:"master",
+          order:20
+        },
+        {
+          name:"Unlock costume color explain",
+          id:"costume_upgrade_item_detail_costume_color",
+          bank:"menu",
+          order:21,
+          params:[
+            "Costume color name",
+            "Costume name"
+          ]
+        },
+        {
+          name:"Unlock costume color name",
+          id:"cos_"+id4+"_01",
+          bank:"master",
+          order:22
+        },
+      ] satisfies TextType[];
+    }
+    else if(c == 5)
+    {
+      return [
+        {
+          name:"Unlock stat reward",
+          id:"cos_reward_"+c.toString().padStart(4, '0'),
+          bank:"master",
+          order:50
+        },
+        {
+          name:"Unlock stat up",
+          id:"costume_upgrade_item_detail_diva_status_up",
+          bank:"menu",
+          order:51,
+          params:[
+            "Diva short name",
+            "Stat name",
+            "Stat value"
+          ]
+        },
+        {
+          name:"Unlock stat up title",
+          id:"costume_upgrade_item_detail_diva_status_up_title",
+          bank:"menu",
+          order:52
+        },
+        {
+          name:"Unlock stat name",
+          id:"cos_reward_status_"+(c_.PIBLLGLCJEO[0]).toString().padStart(4, '0'),
+          bank:"master",
+          order:53
+        },
+      ] satisfies TextType[];
+    }
+    else if(c == 6)
+    {
+      return [
+        {
+          name:"Unlock support plate reward",
+          id:"cos_reward_"+c.toString().padStart(4, '0'),
+          bank:"master",
+          order:60
+        },
+        {
+          name:"Unlock support plate attribut name",
+          id:"cos_subplate_attr_"+(c_.PIBLLGLCJEO[0]).toString().padStart(4, '0'),
+          bank:"master",
+          order:61
+        },
+        {
+          name:"Unlock support plate status name",
+          id:"cos_subplate_status_"+(c_.PIBLLGLCJEO[0]).toString().padStart(4, '0'),
+          bank:"master",
+          order:62
+        },
+        {
+          name:"Unlock support plate explain",
+          id:"costume_upgrade_item_detail_sub_plate",
+          bank:"menu",
+          order:63,
+          params:[
+            "Attribute name + Status name"
+          ]
+        },
+      ] satisfies TextType[];
+    }
+    return [] satisfies TextType[];
+  }
+).flat().filter((c, idx, self) => self.findIndex(c_ => c_.id == c.id) == idx).sort((a:TextType, b:TextType) => (a?.order || 0) - (b?.order || 0)) satisfies TextType[];
+const db_data = pageData;
+const dataCond = costumeInfo.data.BJGNGNPHCBA.filter((c) => c.INDDJNMPONH != 0 && c.KBOLNIBLIND != 0).flatMap((c_) => 
+  {
+    const condList = db_data.database.costume.FDNBEPCEHBH.get(c_.KBOLNIBLIND || 0);
+    if(!condList)
+      return [] satisfies TextType[]
+    return condList.NKNBKLHCAFD.filter((d) => d.INDDJNMPONH != 0).map((d) => {
+      if(d.INDDJNMPONH == 1)
+      {
+        return [{
+          name:"Unlock condition costume level",
+          id:"cos_unlock_"+(d.INDDJNMPONH).toString().padStart(4, '0'),
+          bank:"master",
+          params:[
+            "Level to have",
+            "Number of required costume",
+            "Current costume at level"
+          ],
+          order:10
+        }] satisfies TextType[];
+      }
+      else if(d.INDDJNMPONH == 2)
+      {
+        return [{
+          name:"Unlock condition item consume",
+          id:"cos_unlock_"+(d.INDDJNMPONH || 0).toString().padStart(4, '0'),
+          bank:"master",
+          params:[
+            "Items",
+            "Number of items"
+          ],
+          order:20
+        }] satisfies TextType[];
+      }
+      else if(d.INDDJNMPONH == 3)
+      {
+        return [{
+          name:"Unlock condition affection level",
+          id:"cos_unlock_"+(d.INDDJNMPONH).toString().padStart(4, '0'),
+          bank:"master",
+          params:[
+            "Affection target",
+            "Current diva affection",
+            "Diva name"
+          ],
+          order:30
+        }] satisfies TextType[];
+      }
+      return [] satisfies TextType[];
+    }).flat();
+  }
+).filter((c, idx, self) => self.findIndex(c_ => c_.id == c.id) == idx).sort((a, b) => (a.order || 0) - (b.order || 0)) satisfies TextType[]; 
+
+---
+<StarlightPage frontmatter={{title:cosName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'0px', right:'0'}}><div style={{position:'relative'}}><CostumeImage pageData={pageData} type={CostumeImageType.Costume} id={cosId} /><span style={{position:'absolute', maxWidth:'40%', right:'0', bottom:'0', backgroundColor:'#FFBBBBAA', borderRadius:'50%'}}><CostumeImage type={CostumeImageType.Costume} color={1} id={cosId} pageData={pageData} /></span></div></div></div>
+
+<h2>Basic Infos</h2>
+
+<ul>
+  <li>Id : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].JPIDIENBGKH`} indexes={[cosIdx]} /></li>
+  <li>Diva : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].AHHJLDLAPAN`} indexes={[cosIdx]} /> <DivaLink pageData={pageData} divaId={pageData.database.costume.CDENCMNHNGA[cosIdx].AHHJLDLAPAN} /></li>
+  <li>Diva costume id : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].DAJGPBLEEOB`} indexes={[cosIdx]} /></li>
+  <li>Has special effect (wind and glow) : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].EGLDFPILJLG`} indexes={[cosIdx]} /></li>
+  <li>Added in version : <GameVersion version={version1} pageData={pageData} /></li>
+  <li>Deco added in version : <GameVersion version={version2} pageData={pageData} /></li>
+</ul>
+
+<h2>Upgrade</h2>
+
+<CostumeUpgradeTable pageData={pageData} id={cosId} />
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={[...data, ...data_unlock, ...dataCond].map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+
+<h2>Icons</h2>
+
+<Tabs syncKey="costumeIcon">
+  <TabItem label="Costume">
+    <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.Costume} />
+  </TabItem>
+  <TabItem label="S size">
+    <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.SSize} />
+  </TabItem>
+  <TabItem label="M size">
+    <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.MSize} />
+  </TabItem>
+  <TabItem label="L size">
+    <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.LSize} />
+  </TabItem>
+  <TabItem label="PS">
+    <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.Ps} />
+  </TabItem>
+</Tabs>
+
+
+</StarlightPage>

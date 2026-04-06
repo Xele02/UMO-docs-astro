@@ -1,0 +1,59 @@
+---
+import { MedalsList, pageDataMedalsListSpec } from './Component.tsx'
+import { _HCFJGDFMHOJDbSchemaPartial } from '@data/json/database/medal/medal.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("medal", "CDENCMNHNGA[].PLALNIIBLOF")
+    .addDatabaseDeepPick("medal", "CDENCMNHNGA[].PPFNGGCBJKC"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataMedalsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataMedalsListSpec)
+    .addFlag("MedalsFilterList"))
+type PageDataMedalsFilterList = PageDataSpecBuilderInfer<typeof pageDataMedalsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataMedalsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.medal.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PLALNIIBLOF == 2 && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["medal"])
+    .then(b => b.addSlugData("medal"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const res = {
+            database:{
+                medal:{
+                    CDENCMNHNGA:data.database?.medal?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _HCFJGDFMHOJDbSchemaPartial.pick({PPFNGGCBJKC:true}).parse(s)) || undefined;
+                    }),
+                }
+            },
+            language:{
+                master:{
+                    jp:Object.fromEntries(Object.entries(data.language?.master?.jp || {}).filter(([k, _]) => k.startsWith("mdl_nm_")))
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.medal.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <MedalsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <MedalsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

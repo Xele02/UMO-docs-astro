@@ -1,0 +1,11 @@
+---
+export interface Props {
+    attr:number, 
+    status:number
+}
+
+const attr = ["Star", "Love", "Life"];
+const status = ["Soul", "Voice", "Charm"];
+const text =  attr[Astro.props.attr-1]+"/"+status[Astro.props.status - 1];
+---
+{text}

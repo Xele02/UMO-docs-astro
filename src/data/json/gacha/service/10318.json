@@ -1,0 +1,30 @@
+[
+    {
+        "id":429712,
+        "productType":2,
+        "buy_limit":0,
+        "closed_at":1656428400,
+        "item_set_name_for_api":[ "normal_lot_1_0318_0" ],
+        "label":1031801,
+        "name":"UMO_product_429712_name",
+        "original_name":"UMO_product_429712_name_jp",
+        "opened_at":1650596400,
+        "price_by_currency": { "1001": 2 },
+        "description":
+        {
+            "banner_id":10001,
+            "bg_id":"gc=10001",
+            "day_count":0,
+            "desc":"UMO_product_429712_desc_desc",
+            "disable_carousel":1,
+            "free_badge_mess":"",
+            "free_texture_id":0,
+            "group_id":10318,
+            "name":"UMO_product_429712_desc_name",
+            "original_name":"UMO_product_429712_desc_name_jp",
+            "open_time":1650596400,
+            "sale_button_visible":0,
+            "ver":2
+        }
+    }
+]

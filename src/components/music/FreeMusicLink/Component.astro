@@ -1,0 +1,31 @@
+---
+import { getUrl } from '@components/route_helpers_client';
+import { FreeMusicTooltipRegister } from './Component';
+import { FreeMusicLinkType, FreeMusicTooltipType, type FreeMusicLinkCompProps } from './helpers_client';
+import DateDisplay from '@components/date/DateDisplay';
+import { getMusicName } from '../helpers_client';
+import FreeMusicImage from '@components/music/FreeMusicImage/Component'
+
+export interface Props extends FreeMusicLinkCompProps {}
+
+const {id, pageData, type=FreeMusicLinkType.Text, tooltipType=FreeMusicTooltipType.Text} = Astro.props;
+---
+<FreeMusicTooltipRegister client:load />
+<a href={getUrl("free-music", id, pageData)} class={tooltipType != FreeMusicTooltipType.None ? "tooltipTarget":""}
+        data-pr-position="top"
+        data-pr-at="center top-6"
+        data-pr-my="center bottom"
+        data-tooltip-type="FreeMusicTooltip"
+        data-tooltip-id={id}
+        data-tooltip-inner-type={tooltipType.toString()} >{(() => {
+            switch(type)
+            {
+                case FreeMusicLinkType.Image:
+                    return <FreeMusicImage id={id} pageData={pageData} />
+                case FreeMusicLinkType.TextDateId:
+                    return <>{id.toString()} (<DateDisplay date={pageData.fb.version.MFLNKKKEGJH.find(v => v.OFMGALJGDAO == pageData.database.music.GEAANLPDJBP[id - 1].IJEKNCDIIAE)?.IBDFJIDNDJH || 0} client:load />)</>;
+                default:
+                case FreeMusicLinkType.Text:
+                    return getMusicName(pageData.database.music.GEAANLPDJBP[id - 1].DLAEJOBELBH, pageData);
+            }
+        })()}</a>

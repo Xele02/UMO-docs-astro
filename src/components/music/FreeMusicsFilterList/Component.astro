@@ -1,0 +1,74 @@
+---
+import { FreeMusicsList, pageDataFreeMusicsListSpec } from './Component.tsx'
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValid = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("music", "GEAANLPDJBP[].PPEGAKEIEGM")
+    .addDatabaseDeepPick("music", "GEAANLPDJBP[].GHBPLHBNMBK"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValid>
+export const _pageDataValid2 = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("music", "EPMMNEFADAP[].JNCPEGJGHOG"))
+//type PageDataValid2 = PageDataSpecBuilderInfer<typeof pageDataValid2>//DeepMergeArray<[PageDataDatabaseDeepPick<"music", "EPMMNEFADAP[].JNCPEGJGHOG">]>
+export const pageDataFreeMusicsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValid)
+    .addBuilder(_pageDataValid2)
+    .addFlag("FreeMusicsFilterList")
+    .addBuilder(pageDataFreeMusicsListSpec))
+type PageDataFreeMusicsFilterList = PageDataSpecBuilderInfer<typeof pageDataFreeMusicsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataFreeMusicsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.music.GEAANLPDJBP[]">
+
+const isValid = (musicData:Valid) =>
+{
+    return musicData && musicData.PPEGAKEIEGM == 2 && (!Astro.props.ids || Astro.props.ids.includes(musicData.GHBPLHBNMBK));
+}
+
+//type Valid2 = DeepType<PageDataValid2, "database.music.EPMMNEFADAP[]">
+
+/*const isMusicValid = (musicData:Valid2) =>
+{
+    return musicData && musicData.JNCPEGJGHOG != 0;
+}*/
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["music"])
+    .then(b => b.addSlugData("free-music"))
+    .then(async b => {
+        const data = b.build();
+        if(!hydrate)
+            return data;
+        const musicList = [...new Set(data.database?.music?.GEAANLPDJBP?.filter(c => c && isValid(c)).map(c => c?.DLAEJOBELBH))]
+        const filterFreeMusicSchema = musicDbSchema.shape.GEAANLPDJBP.element.pick({DLAEJOBELBH:true, GHBPLHBNMBK:true});
+        const filterMusicSchema = musicDbSchema.shape.EPMMNEFADAP.element.pick({KNMGEEFGDNI:true, DLAEJOBELBH:true});
+        return {
+            database:{
+                music:{
+                    GEAANLPDJBP:data.database?.music?.GEAANLPDJBP?.map((s) => {
+                        const v1 = filterFreeMusicSchema.parse(s);
+                        return (s && isValid(s) && v1) || undefined;
+                    }),
+                    EPMMNEFADAP:data.database?.music?.EPMMNEFADAP?.map((s) => {
+                        if(!musicList.includes(s?.DLAEJOBELBH))
+                            return undefined;
+                        const v1 = filterMusicSchema.parse(s);
+                        return (s && isMusicValid(s) && v1) || undefined;
+                    }),
+                }
+            }
+        }
+    })*/
+const musicList = filteredPageData.database.music.GEAANLPDJBP.filter(c => isValid(c)).map(d => d.GHBPLHBNMBK);
+
+---
+{hydrate && <FreeMusicsList ids={musicList} pageData={filteredPageData} client:if={hydrate} />}
+{!hydrate && <FreeMusicsList ids={musicList} pageData={filteredPageData} />}

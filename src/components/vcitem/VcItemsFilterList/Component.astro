@@ -1,0 +1,51 @@
+---
+import { pageDataVcItemsListSpec, VcItemsList } from './Component.tsx'
+import { _EBGPAPPHBAHDbSchemaPartial } from '@data/json/database/vc_item/vc_item.schema';
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("vc_item", "CDENCMNHNGA[].PPFNGGCBJKC"))
+export const pageDataVcItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataVcItemsListSpec)
+    .addFlag("VcItemsFilterList"))
+type PageDataVcItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataVcItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataVcItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+type Valid = DeepType<PageDataValid, "database.vc_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const filteredPageData = Astro.props.pageData/*await new PageDataBuilder(Astro.props.pageData || {}).addDatabaseData(["vc_item"])
+    .then(b => b.addSlugData("vcitem"))
+    .then(async b => {
+        const data = b.build();
+        const res = {
+            database:{
+                vc_item:{
+                    CDENCMNHNGA:data.database?.vc_item?.CDENCMNHNGA?.map((s) => {
+                        return (s && isValid(s) && _EBGPAPPHBAHDbSchemaPartial.pick({PPFNGGCBJKC:true, OPFGFINHFCE:true}).parse(s)) || undefined;
+                    }),
+                }
+            }
+        }
+        return res;
+    })*/
+const list = filteredPageData.database.vc_item.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+const hydrate = Astro.props.hydrate || false;
+---
+{hydrate && <VcItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <VcItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

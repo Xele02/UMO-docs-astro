@@ -1,0 +1,11 @@
+---
+import EventTicketLink, { EventTicketTooltipRegister } from "./Component";
+import type { EventTicketLinkCompProps } from "./helpers_client";
+
+export interface Props extends EventTicketLinkCompProps {
+    
+}
+
+---
+<EventTicketTooltipRegister client:load />
+<EventTicketLink {...Astro.props} />

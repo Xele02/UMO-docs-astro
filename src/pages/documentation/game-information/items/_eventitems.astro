@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import EventItemsFilterList, { pageDataEventItemsFilterListSpec } from "@components/eventitem/EventItemsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataEventItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.event_item.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<EventItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

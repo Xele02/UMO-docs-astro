@@ -1,0 +1,117 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import ValkyrieImage from '@components/valkyrie/ValkyrieImage/Component';
+import { getCollection } from 'astro:content';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import { ErrorDisplay } from '@components/PageContext';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import { ValkyrieImageType } from '@components/valkyrie/ValkyrieImage/helpers_client';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+export async function getStaticPaths() {
+  const valks = await getCollection('valkyries_db');
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["valkyrie"].build())//.addSlugData("valkyrie")
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addFb(["valkyrie"])
+    .addDatabase(["valkyrie"])
+    .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return valks.filter(s => s.data.PPEGAKEIEGM == 2).map(s =>
+    ({
+      params:{id:getSlugParam("valkyrie", s.data.GPPEFLKGGGJ, pageData)},
+      props:{id:s.data.GPPEFLKGGGJ, pageData:pageData2}
+    })
+  )
+}
+
+const { id, pageData } = Astro.props;
+const valkId = id;
+const valkIdx = valkId - 1;
+const id2 = valkId.toString().padStart(2, '0');
+const id4 = valkId.toString().padStart(4, '0');
+
+const valkName = pageData.language.master.jp["vn_"+id4];
+const ogImage = Astro.site+"/data/images/valkyries/"+id2+"_01_portrait.png";
+const version1 = pageData.fb.valkyrie.HLBFAIIOKBI[valkIdx].OFMGALJGDAO;
+const version2 = pageData.fb.valkyrie.HLBFAIIOKBI[valkIdx].GBJKMHDILHH;
+
+const textsData = [
+    {
+        name:"Name",
+        id:"vn_"+id4,
+        bank:"master"
+    },
+    {
+        name:"Description",
+        id:"v_dsc_"+id4,
+        bank:"master"
+    },
+    {
+        name:"Pilot",
+        id:"v_pn_"+id4,
+        bank:"master"
+    },
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+
+---
+
+<StarlightPage frontmatter={{title:valkName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-140px', right:'-50px', width:'40%'}}><ValkyrieImage id={valkId} /></div></div>
+
+
+<h2>Basic Infos</h2>
+
+<ul>
+  <li>Id : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].GPPEFLKGGGJ"} indexes={[valkIdx]} /></li>
+  <li>Serie : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].AIHCEGFANAM"} indexes={[valkIdx]} /></li>
+  <li>Pilot : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].PFGJJLGLPAC"} indexes={[valkIdx]} /></li>
+  <li>Model : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].DAJGPBLEEOB"} indexes={[valkIdx]} /></li>
+  <li>Added in version : <GameVersion pageData={pageData} version={version1} /></li>
+  <li>Deco added in version : <GameVersion pageData={pageData} version={version2} /></li>
+</ul>
+
+<h2>Battle Infos</h2>
+
+<ul>
+  <li>Attack : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].KINFGHHNFCF"} indexes={[valkIdx]} /></li>
+  <li>Hit : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].NONBCCLGBAO"} indexes={[valkIdx]} /></li>
+  <li>Skill : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].BMIJDLBGFNP"} indexes={[valkIdx]} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+
+<LanguageTabs>
+  {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+
+<h2>Icons</h2>
+
+<Tabs syncKey="valkIcon">
+  <TabItem label="Icon">
+    <ValkyrieImage type={ValkyrieImageType.Icon} id={valkId} />
+  </TabItem>
+  <TabItem label="Portrait">
+    <ValkyrieImage type={ValkyrieImageType.Portrait} id={valkId} />
+  </TabItem>
+</Tabs>
+
+
+</StarlightPage>

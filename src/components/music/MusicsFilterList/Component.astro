@@ -1,0 +1,45 @@
+---
+import type { PageDataDatabase } from '@components/database/helpers_client';
+import { MusicsList, pageDataMusicListSpec } from './Component.tsx'
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("music", "EPMMNEFADAP[].JNCPEGJGHOG")
+    .addDatabaseDeepPick("music", "EPMMNEFADAP[].DLAEJOBELBH"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataMusicsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataMusicListSpec)
+    .addFlag("MusicsFilterList"))
+type PageDataMusicsFilterList = PageDataSpecBuilderInfer<typeof pageDataMusicsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataMusicsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.music.EPMMNEFADAP[]">
+
+const isValid = (musicData:Valid) =>
+{
+    return musicData && musicData.JNCPEGJGHOG != 0 && (!Astro.props.ids || Astro.props.ids.includes(musicData.DLAEJOBELBH));
+}
+
+const musicList = Astro.props.pageData.database.music.EPMMNEFADAP.filter(c => isValid(c)).map(d => d.DLAEJOBELBH);
+const hydrate = Astro.props.hydrate || false;
+let filteredPageData:PageDataSpecBuilderInfer<typeof pageDataMusicListSpec> = Astro.props.pageData;
+if(hydrate)
+{
+    const pageDataMusicListSpec2 = new PageDataSpecBuilder()
+        .addBuilder(pageDataMusicListSpec)
+        .addArrayFilter("database.music.EPMMNEFADAP",  (data:DeepType<PageDataDatabase<["music"]>, "database.music.EPMMNEFADAP[]">, _:number) => musicList.includes(data.DLAEJOBELBH))
+    filteredPageData = pageDataMusicListSpec2.filter(filteredPageData);
+}
+---
+{hydrate && <MusicsList ids={musicList} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <MusicsList ids={musicList} pageData={filteredPageData} />}

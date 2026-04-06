@@ -1,0 +1,104 @@
+---
+import { AdventureLink, pageDataAdventureLinkSpec } from "@components/adventure/AdventureLink";
+import DatabaseValue from "@components/database/DatabaseValue/Component";
+import EventBanner from "@components/event/EventBanner.astro";
+import { ErrorDisplay } from "@components/PageContext";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl, slugSpecBuilder } from "@components/route_helpers_client";
+import { UniqueTooltip } from "@components/tooltip/Tooltip";
+
+const pageDataSpec = new PageDataSpecBuilder()
+  .addDatabase(["system", "event_story", "adventure"])
+  .addBuilder(slugSpecBuilder["scene"])
+  .addBuilder(pageDataAdventureLinkSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())/*.addDatabaseData(["system", "adventure", "event_story"])
+    .then(b => b.addSlugData("scene"))*/
+    .then(b => b.build());
+
+---
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<p>Adventures in the game are the scene where character talk to each others. They are used in the tutorial, in events intro/outro and in some cards episodes.</p>
+
+<h2>List of adventures</h2>
+
+<h3>Tutorial</h3>
+
+<ul>
+<li><AdventureLink id={1} pageData={pageData} content="Adventure 1" /> : Start of the tutorial, then go in the <code>RhythmAdjust</code> scene.</li>
+<li><AdventureLink id={2} pageData={pageData} content="Adventure 2" /> : After the first song. Move to the tuto gacha after.</li>
+<li><AdventureLink id={3} pageData={pageData} content="Adventure 3" /> : After the gacha and plate setup. Start the second song after and go to adventure 4 after.</li>
+<li><AdventureLink id={4} pageData={pageData} content="Adventure 4" /> : After the second song. Follow to adventure 5.</li>
+<li><AdventureLink id={5} pageData={pageData} content="Adventure 5" /> : Player setup. Go to <code>DivaSelect</code> scene after.</li>
+<li><AdventureLink id={6} pageData={pageData} content="Adventure 6" /> : After the diva select. End the tutorial.</li>
+</ul>
+
+<p>Others adventure :</p>
+
+<ul>
+<li>Valkyrie upgrade unlock : From db value <DatabaseValue pageData={pageData} database_name="system" path=`OHJFBLFELNK[]` indexes={["valkyrietuneup_first_adv_id"]} /> : Adventure <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[(pageData.database.system.OHJFBLFELNK.get("valkyrietuneup_first_adv_id") || 0) - 1].KKPPFAHFOJI || 0}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[((pageData.database.system.OHJFBLFELNK.get("valkyrietuneup_first_adv_id") || 0) - 1)]} /></AdventureLink>.</li>
+<li>First VOP : Should read "first_adv_id" from db System which is not set, fallback on the <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[87].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path=`CDENCMNHNGA[].KKPPFAHFOJI` indexes={[87]} /></AdventureLink>.</li>
+<li>RareBreak Adventure : From db value <DatabaseValue pageData={pageData} database_name="system" path=`OHJFBLFELNK[]` indexes={["rare_break_adv_id"]} /> : Adventure <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[(pageData.database.system.OHJFBLFELNK.get("rare_break_adv_id") || 0) - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[((pageData.database.system.OHJFBLFELNK.get("rare_break_adv_id") || 0) - 1)]} /></AdventureLink>.</li>
+<li>Deco room unlock : From db value <DatabaseValue pageData={pageData} database_name="system" path=`OHJFBLFELNK[]` indexes={["decolturemode_first_adv_id"]} /> : Adventure <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[(pageData.database.system.OHJFBLFELNK.get("decolturemode_first_adv_id") || 0) - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[((pageData.database.system.OHJFBLFELNK.get("decolturemode_first_adv_id") || 0) - 1)]} /></AdventureLink>.</li>
+</ul>
+
+<h3>Events</h3>
+
+<p>When an event is live, the first adventure to play is in the member <code>GFIBLLLHMPD_AdventureId</code>, <code>CAKEOPLJDAF</code>, or <code>BAEPGOAMBDK("adv_id", 0)</code> call of the <code>IKDICBBFBMI_EventBase</code> class depending of the event.</p>
+
+<p>A full list of past events adventures can be seen from the settings menu.</p>
+
+<section class="row">
+{pageData.database.event_story.ILEJEJKNOBN.map((story) => {
+    const parts = pageData.database.event_story.JPIGOBGOMON.filter((part) => part.OAFJONPIFGM == story.OAFJONPIFGM && (part.JDJNNJEJDAJ.startsWith("JFEDIMKFDNH") || part.JDJNNJEJDAJ.startsWith("OEDCONLFLHD") || part.JDJNNJEJDAJ.startsWith("DCDEBCIMEMM")));
+    if(!parts || parts.length == 0)
+        return null;
+    return <article class=" margin-bottom--lg">
+      <strong>{/*story.PPFNGGCBJKC_Id*/} Event {story.OAFJONPIFGM}</strong>
+      <EventBanner id={story.OAFJONPIFGM} />
+      <ul>
+        {parts.map(p => <li> {/*p.LOHMKCPKBON*/} <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[p.LOHMKCPKBON - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[(p.LOHMKCPKBON - 1)]} /></AdventureLink></li>)}
+      </ul>
+    </article>;
+})}
+</section>
+
+<h3>Cards</h3>
+
+<p>For cards that unlock an episode adventure. Event id in Story Scene DB is 1000000 + <code>SceneId</code>.</p>
+
+<section class="row">
+{pageData.database.event_story.ILEJEJKNOBN.filter((story) => story.OAFJONPIFGM && story.OAFJONPIFGM > 1000000).map((story) => {
+    const parts = pageData.database.event_story.JPIGOBGOMON.filter((part) => part.OAFJONPIFGM == story.OAFJONPIFGM && part.JDJNNJEJDAJ.startsWith("MOPAEGFEGCB"));
+    if(!parts || parts.length == 0)
+        return null;
+    return <article class=" margin-bottom--lg">
+      <a href={getUrl("scene", (story.OAFJONPIFGM)%1000000, pageData)}><strong>Card {(story.OAFJONPIFGM)%1000000}</strong></a>
+      <EventBanner id={story.OAFJONPIFGM} />
+      <ul>
+        {parts.map(p => <li> {/*p.LOHMKCPKBON*/} <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[p.LOHMKCPKBON - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={"CDENCMNHNGA[].KKPPFAHFOJI"} indexes={[(p.LOHMKCPKBON - 1)]} /></AdventureLink></li>)}
+      </ul>
+    </article>;
+})}
+</section>
+
+<h3>Other Events</h3>
+
+
+<section class="row">
+{pageData.database.event_story.ILEJEJKNOBN.filter((story) => story.OAFJONPIFGM && (story.OAFJONPIFGM < 1000000 || story.OAFJONPIFGM == 1000000)).map((story) => {
+    const parts = pageData.database.event_story.JPIGOBGOMON.filter((part) => part.OAFJONPIFGM == story.OAFJONPIFGM && part.JDJNNJEJDAJ.startsWith("MOPAEGFEGCB"));
+    if(!parts || parts.length == 0)
+        return null;
+    return <article class=" margin-bottom--lg">
+        <strong>{story.PPFNGGCBJKC} {story.OAFJONPIFGM}</strong>
+        <EventBanner id={story.OAFJONPIFGM} />
+        <ul>
+          {parts.map(p => <li> {/*p[1].LOHMKCPKBON*/} <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[p.LOHMKCPKBON - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[(p.LOHMKCPKBON - 1)]} /></AdventureLink></li>)}
+        </ul>
+      </article>;
+})}
+</section>

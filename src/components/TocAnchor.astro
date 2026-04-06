@@ -1,0 +1,12 @@
+---
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro'
+import type { TocItem, TocLevel } from './TocAnchor_helpers_client';
+
+export type Props = {
+    data:TocItem
+};
+
+const {data} = Astro.props;
+
+---
+<AnchorHeading id={data.slug} level={data.depth as TocLevel}><slot>{data.text}</slot></AnchorHeading>

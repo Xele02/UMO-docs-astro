@@ -1,0 +1,36 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { ErrorDisplay } from '@components/PageContext';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getUrl, removeHtmlTags } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+
+const pageData = await new PageDataBuilder().addDatabaseData(["sns"])
+    .then(b => b.addLanguageData(["master"]))
+    .then(b => b.build());
+const {id : roomId} = Astro.props.props;
+
+const roomName = removeHtmlTags(pageData.database.sns.NPKPBDIDBBG[roomId].OPFGFINHFCE);
+
+const talkList = pageData.database.sns.CDENCMNHNGA.filter(t => t != undefined).filter(t => t.PPEGAKEIEGM == 2 && t.MALFHCHNEFN == roomId).map(t => {
+    const talkName = pageData.language.master.jp["sns_nm_"+t.AIPLIEMLHGC.toString().padStart(4, '0')];
+    const s_name = t.AJIDLAGFPGM +" - "+talkName;
+    const url = getUrl("sns_talk", t.AIPLIEMLHGC, pageData);
+    return {
+        name:s_name, id:t.AIPLIEMLHGC, url:url
+    }
+});
+---
+<StarlightPage frontmatter={{title:roomName}}>
+
+<ErrorDisplay client:load />
+<UniqueTooltip client:only="react" />
+
+<section class="row">
+{talkList.map(r => (
+    <article class="col col--5 margin-bottom--lg">
+    <a href={r.url}>{r.name}</a>
+    </article>
+))}
+</section>
+</StarlightPage>

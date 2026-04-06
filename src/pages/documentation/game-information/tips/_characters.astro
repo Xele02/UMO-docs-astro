@@ -1,0 +1,30 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl, slugSpecBuilder } from "@components/route_helpers_client";
+
+
+const pageData = await new PageDataBuilder().addDatabaseData(["tips"])
+    //.then(b => b.addSlugData("tips"))
+    .then(b => b.addSpec(slugSpecBuilder["tips"].build()))
+    .then(b => b.build());
+
+const leftImgList = [...new Set(pageData.database.tips.CDENCMNHNGA.map(c => c.GGHHHIIENAF))];
+const rightImgList = [...new Set(pageData.database.tips.CDENCMNHNGA.map(c => c.NLPDDGADNFP))];
+
+const list = leftImgList.map(c => [c, 0, Math.floor(c/100000)]).concat(rightImgList.map(c2 => [c2, 1, Math.floor(c2/100000)]))
+    .concat([[602007, 0, 6], [801008, 0, 8], [1101006, 0, 11], [1101007, 0, 11], [1601005, 0, 16],
+        [602000, 1, 6], [799006, 1, 7], [799007, 1, 7], [1201005, 1, 12], [1601005, 1, 16], [2301000, 1, 23], [2901000, 1, 29]])
+    .sort((a, b) => a[2] == b[2] ? (a[1]*10000000+a[0]) - (b[1]*10000000+b[0]) : a[2] - b[2]);
+---
+<section class="row">
+{list.map(c => (
+    <article class="col col--3 margin-bottom--lg">
+        <img src={"/data/images/tips/charas/"+(c[1]==1?"r":"l")+c[0].toString().padStart(7, '0')+".png"} />
+        {pageData.database.tips.CDENCMNHNGA.filter(d => c[1] == 1 ? d.NLPDDGADNFP == c[0] : d.GGHHHIIENAF == c[0]).map((d, idx) => (
+            <Fragment>{!!idx && " - "}<a href={getUrl("tips", d.PPFNGGCBJKC || 0, pageData)}>{d.PPFNGGCBJKC}</a></Fragment>
+        ))}
+    </article>
+))}
+</section>
+
+</section>

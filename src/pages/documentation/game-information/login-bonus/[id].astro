@@ -1,0 +1,138 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import LanguageLink from '@components/language/LanguageLink';
+import TranslatedString from '@components/language/TranslatedString/Component';
+import ItemLink from '@components/item/ItemLink/Component';
+import { pageDataItemLinkSpec } from '@components/item/ItemLink/helpers_client';
+import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
+import { getItemId } from '@components/item/herlper_client';
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["login-bonus"].build())
+    .then(b => b.build());
+
+    const pageDataSpec = new PageDataSpecBuilder()
+        .addDatabase(["login_bonuses"])
+        .addLanguage(["string_literals"])
+        .addBuilder(pageDataItemLinkSpec)
+    const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.login_bonuses.map(s =>
+    ({
+      params:{id:getSlugParam("login-bonus", s.id, pageData)},
+      props:{id:s.id, pageData:pageData2}
+    })
+  )
+}
+
+const {id, pageData} = Astro.props;
+
+const idx = pageData.database.login_bonuses.findIndex(d => d.id == id) || 0;
+const loginData = pageData.database.login_bonuses[idx];
+const title = pageData.language.string_literals.jp[loginData.name] || loginData.name;
+const bg_id = parseInt(loginData.name_for_apis.split("_bg_")[1])
+
+const textsData = [
+  {
+    name:"Name",
+    id:loginData.name,
+    bank:"string_literals"
+  },
+  {
+    name:"Description",
+    id:loginData.description,
+    bank:"string_literals"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray
+
+
+---
+<StarlightPage frontmatter={{title:title}}>
+<UniqueTooltip client:only="react" />
+
+{loginData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
+{loginData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+
+<h2>Basic infos</h2>
+
+<ul>
+    <li>Id : <DatabaseValue database_name="login_bonuses" path=`[].id` indexes={[idx]} pageData={pageData} /></li>
+    <li>API name : <DatabaseValue database_name="login_bonuses" path=`[].name_for_apis` indexes={[idx]} pageData={pageData} /></li>
+    <li>Start date : <DatabaseValue database_name="login_bonuses" path=`[].opened_at` indexes={[idx]} display_type="date" pageData={pageData} /></li>
+    <li>End date : <DatabaseValue database_name="login_bonuses" path=`[].closed_at` indexes={[idx]} display_type="date" pageData={pageData} /></li>
+    <li>Reset date : <DatabaseValue database_name="login_bonuses" path=`[].reset_at` indexes={[idx]} display_type="date" pageData={pageData} /></li>
+    <li>Max days : <DatabaseValue database_name="login_bonuses" path=`[].max_count` indexes={[idx]} pageData={pageData} /></li>
+    <li>Max period : <DatabaseValue database_name="login_bonuses" path=`[].max_period` indexes={[idx]} pageData={pageData} /></li>
+    <li>Repeat on count : <DatabaseValue database_name="login_bonuses" path=`[].repeat_with_count` indexes={[idx]} pageData={pageData} /></li>
+    <li>Repeat on period : <DatabaseValue database_name="login_bonuses" path=`[].repeat_with_period` indexes={[idx]} pageData={pageData} /></li>
+</ul>
+
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+<h3>Rewards</h3>
+
+
+<LanguageTabs>
+    {(context:any) => (
+        <table>
+            <tr><th>Day</th><th>Text</th><th>Item</th></tr>
+            {
+                loginData.prizes?.map((c, idx_c) => (
+                    <tr>
+                        <td><DatabaseValue database_name="login_bonuses" path={`[].prizes[].required_count`} indexes={[idx, idx_c]} pageData={pageData} /></td>
+                        <td><LanguageLink bank="string_literals" language={context.language} id={c.inventory_message} /><br />
+                        <TranslatedString bank="string_literals" language={context.language} id={c.inventory_message} pageData={pageData} /></td>
+                        <td>
+                            {c.items.map((it, idx_it) => (
+                                <div class="inline_item_image">
+                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].type`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
+                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].name`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
+                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].value`} indexes={[idx, idx_c, idx_it]} pageData={pageData} /><br />
+                                <ItemLink id={getItemId(it.type, it.name, it.value)} pageData={pageData} type={ItemLinkType.Image} />
+                                x<DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].count`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
+                                </div>
+                            ))}
+                        </td>
+                    </tr>
+                ))
+            }
+        </table>
+    )}
+</LanguageTabs>
+
+
+<h2>Images</h2>
+<Tabs>
+{bg_id > 0 && (
+<TabItem label="Background">
+<img src={"/data/images/login-bonus/bgs/"+bg_id.toString().padStart(2, '0')+".jpg"} />
+</TabItem>
+)}
+{loginData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/general/"+loginData.home_banner_image+".png"} /></TabItem> : ""}
+</Tabs>
+
+
+{ loginData.refs ? (
+<h2>Refs</h2>
+<Tabs>
+{loginData.refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>
+) :"" }
+
+</StarlightPage>

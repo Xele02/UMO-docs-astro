@@ -1,0 +1,64 @@
+---
+import { getCostumeInfo, pageDataGetCostumeInfoSpec, type CosInfoId } from './helpers_client';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro'
+import CostumeUpgradeTableRowConds, { pageDataCostumeUpgradeTableRowCondsSpec } from './CostumeUpgradeTableRowConds.astro';
+import CostumeUpgradeTableRowUnlock, { pageDataCostumeUpgradeTableRowUnlockSpec, type CostumeUpgradeTableRowUnlockSlotDataDatabase, type CostumeUpgradeTableRowUnlockSlotDataItem, type CostumeUpgradeTableRowUnlockSlotDataStat, type CostumeUpgradeTableRowUnlockSlotDataSupplate } from './CostumeUpgradeTableRowUnlock.astro';
+import CostumeStatBonus from './CostumeStatBonus.astro';
+import CostumeSupportPlate from './CostumeSupportPlate.astro';
+import ItemName from '@components/item/ItemName.astro';
+import type { FBKPFMKPMAFDbSchema } from '@data/json/database/costume/costume.schema';
+import type { DeepKeyOf, DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const pageDataCostumeUpgradeTableRowSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("costume", "MBLNIECELNK")
+    .addDatabaseDeepPick("costume", "AKKDOIJNMBH")
+    .addBuilder(pageDataGetCostumeInfoSpec)
+    .addDatabaseDeepPick("costume", "CDENCMNHNGA[].AGBPBDODKBK")
+    .addBuilder(pageDataCostumeUpgradeTableRowCondsSpec)
+    .addBuilder(pageDataCostumeUpgradeTableRowUnlockSpec)
+    .addFlag("CostumeUpgradeTableRow"))
+
+type PageDataCostumeUpgradeTableRow = PageDataSpecBuilderInfer<typeof pageDataCostumeUpgradeTableRowSpec>
+
+export type Props = (CosInfoId & {
+    level:FBKPFMKPMAFDbSchema,
+    idx:number,
+    pageData:PageDataCostumeUpgradeTableRow
+})
+
+const cosInfo = getCostumeInfo(Astro.props, Astro.props.pageData);
+if(!cosInfo)
+    throw new Error("Unknown costume")
+const data = Astro.props.pageData;
+const idx = Astro.props.idx;
+
+const basePathPoints:DeepKeyOf<DeepType<PageDataCostumeUpgradeTableRow, "database.costume">> = "MBLNIECELNK[][]";//+(cosInfo?.data.AGBPBDODKBK)+"/"+idx.toString();
+const baseCostPoints:DeepKeyOf<DeepType<PageDataCostumeUpgradeTableRow, "database.costume">> = "AKKDOIJNMBH[][]";// = "AKKDOIJNMBH/"+(cosInfo?.data.AGBPBDODKBK)+"/"+idx.toString();
+const unlockPoints = data.database.costume.MBLNIECELNK.get(cosInfo.data.AGBPBDODKBK);
+const unlockCost = data.database.costume.AKKDOIJNMBH.get(cosInfo.data.AGBPBDODKBK);
+if(!unlockPoints || !unlockCost)
+    throw new Error("Error finding upgrade")
+const indexes = [cosInfo.data.AGBPBDODKBK, idx];
+---
+<tr>
+    <td>{Number(Astro.props.idx) + 1}</td>
+    <td><CostumeUpgradeTableRowUnlock cosId={cosInfo.id} {...Astro.props}>
+        {(context:CostumeUpgradeTableRowUnlockSlotDataDatabase) => (<DatabaseValue pageData={Astro.props.pageData} database_name="costume" {...context} />)}
+        <frag slot="stat">
+            {(context:CostumeUpgradeTableRowUnlockSlotDataStat) => (<CostumeStatBonus {...context} />)}
+        </frag>
+        <frag slot="supplate">
+            {(context:CostumeUpgradeTableRowUnlockSlotDataSupplate) => (<CostumeSupportPlate {...context} />)}
+        </frag>
+        <frag slot="item">
+            {(context:CostumeUpgradeTableRowUnlockSlotDataItem) => (<ItemName {...context} pageData={Astro.props.pageData} />)}
+        </frag>
+    </CostumeUpgradeTableRowUnlock></td>
+    <td><CostumeUpgradeTableRowConds condIdx={Astro.props.level.KBOLNIBLIND} {...Astro.props} /></td>
+    <td><DatabaseValue pageData={Astro.props.pageData} database_name="costume" path={basePathPoints} indexes={indexes} /></td>
+    <td><DatabaseValue pageData={Astro.props.pageData} database_name="costume" path={baseCostPoints} indexes={indexes} /> 
+        ({(unlockCost[idx]) * (unlockPoints[idx])})
+    </td>
+</tr>

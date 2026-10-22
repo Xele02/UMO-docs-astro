@@ -145,3 +145,16 @@
   .mde__quickType { justify-content: flex-start; gap: 8px; }
   .mde__bundleTooltip { left: 0; transform: none; }
 }
+
+/* Shared frame for compact and detailed result views. */
+.mde__resultsPanel { min-width: 0; }
+.mde__viewSwitch { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.mde__viewSwitch h3 { margin: 0; }
+.mde__viewSwitch p { margin: 4px 0 0; }
+.mde__viewSwitch button { flex: 0 0 auto; }
+.mde__detailView { display: block; margin-top: 10px; }
+.mde__quickType { justify-content: flex-start; }
+.mde__bundleTile { min-height: 42px; }
+@media (max-width: 600px) {
+  .mde__viewSwitch { align-items: flex-start; flex-direction: column; }
+}

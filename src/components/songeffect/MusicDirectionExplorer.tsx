@@ -307,6 +307,7 @@ export default function MusicDirectionExplorer({
   const [selectedCategory, setSelectedCategory] = useState<string>("m_cameraClipList");
   const [showRaw, setShowRaw] = useState(false);
   const [showCompositionEditor, setShowCompositionEditor] = useState(false);
+  const [showCompactOverview, setShowCompactOverview] = useState(true);
 
   const rawEntries = (data[selectedCategory] as DirectionAssetEntry[] | undefined) ?? [];
   const displayEntries = useMemo(() => normalizeEntries(rawEntries, selectedCategory, simpleFormat), [rawEntries, selectedCategory, simpleFormat]);
@@ -370,7 +371,7 @@ export default function MusicDirectionExplorer({
   }
 
   return (
-    <section className="mde not-content">
+    <section className="not-content mde">
       <header className="mde__header">
         <h2>{title}</h2>
         <p>Inspect rules and simulate resource selection using the supplied JSON object.</p>
@@ -423,26 +424,25 @@ export default function MusicDirectionExplorer({
           </div>)}
         </div>}
       </section>
-      <section className="mde__panel mde__quickOverview" aria-label="Compact asset selection overview">
-        <div className="mde__topline">
-          <div><h3>Quick selection overview</h3><p className="mde__muted">Green = selected · Red = not selected. Hover or focus a bundle to inspect its rules.</p></div>
-          <span className="mde__pill">{CATEGORIES.reduce((sum, category) => sum + (((data[category.key] as DirectionAssetEntry[] | undefined) ?? []).length), 0)} bundles</span>
+      <section className="mde__panel mde__resultsPanel" aria-label="Asset selection results">
+        <div className="mde__viewSwitch">
+          <div><h3>{showCompactOverview ? "Quick selection overview" : "Detailed rules"}</h3><p className="mde__muted">{showCompactOverview ? "Green = selected · Red = not selected. Hover or focus a bundle to inspect its rules." : "Detailed evaluation of rules and final selection."}</p></div>
+          <button type="button" aria-pressed={!showCompactOverview} onClick={() => setShowCompactOverview(value => !value)}>{showCompactOverview ? "Show detailed view" : "Show compact view"}</button>
         </div>
+        {showCompactOverview && <div className="mde__quickOverview" aria-label="Compact asset selection overview">
         <div className="mde__quickRows">
           {compactOverview.map(category => {
             const count = category.groups.reduce((sum, group) => sum + group.items.length, 0);
             return <div className="mde__quickRow" key={category.key}>
-              <div className="mde__quickType"><strong>{category.label}</strong><span>{count}</span></div>
+              <div className="mde__quickType"><strong>{category.label}</strong></div>
               <div className="mde__quickGroups">
                 {count === 0 ? <span className="mde__quickEmpty">No bundles</span> : category.groups.map(group => <div className="mde__quickGroup" key={group.id}>
-                  <span className="mde__quickGroupLabel">{simpleFormat ? "Dir" : "Group"} {group.id}</span>
                   <div className="mde__bundleTiles">
                     {group.items.map(item => {
                       const rules = item.evaluation?.groups ?? [];
                       const tooltipId = `mde-bundle-${category.key}-${group.id}-${item.index}`;
                       return <div className={`mde__bundleTile ${item.selected ? "is-selected" : "is-not-selected"}`} key={`${item.index}-${val(item.entry.m_bundleId)}`} tabIndex={0} aria-describedby={tooltipId}>
                         <span className="mde__bundleId">{val(item.entry.m_bundleId ?? item.entry.bundleId ?? item.index)}</span>
-                        <span className="mde__bundleState">{item.selected ? "Selected" : "Not selected"}</span>
                         <div className="mde__bundleTooltip" id={tooltipId} role="tooltip">
                           <strong>Bundle {val(item.entry.m_bundleId ?? item.entry.bundleId ?? item.index)}</strong>
                           <p className={item.valid ? "is-ok-text" : "is-no-text"}>{category.key === "m_mikeReplaceTargetList" ? (item.valid ? "Mike replacement conditions match" : "Mike replacement conditions do not match") : item.valid ? "Rules: at least one direction group is valid" : "Rules: no valid direction group"}</p>
@@ -450,7 +450,7 @@ export default function MusicDirectionExplorer({
                             <div className="mde__tooltipGroupHead"><b>Direction group {ruleGroup.id}</b><span className={ruleGroup.valid ? "is-ok-text" : "is-no-text"}>{ruleGroup.valid ? "Valid" : "Invalid"}</span></div>
                             {ruleGroup.rules.map(result => <div className="mde__tooltipRule" key={result.index}>
                               <b>Rule {result.index + 1}</b> — {result.evaluated ? (result.matched ? "Matches" : "Does not match") : "Skipped (group already invalid)"}
-                              <div className="mde__tooltipConditions">{ruleConditionStatuses(result.rule, settings).map(condition => <span key={condition.label} className={condition.matched ? "is-ok-text" : "is-no-text"}>{condition.label}: {condition.value}</span>)}</div>
+                              <div className="mde__tooltipConditions">{ruleConditionStatuses(result.rule, settings).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={condition.matched ? "is-ok-text" : "is-no-text"}>{condition.label}: {condition.value}</span>)}</div>
                             </div>)}
                           </div>)}
                           {category.key === "m_mikeReplaceTargetList" && <p className="mde__muted">Conditions are combined with AND.</p>}
@@ -464,10 +464,9 @@ export default function MusicDirectionExplorer({
             </div>;
           })}
         </div>
-      </section>
+        </div>}
 
-      <div className="mde__layout">
-        <section className="mde__panel">
+      {!showCompactOverview && <div className="mde__layout mde__detailView">
           <div className="mde__assetPicker">
             <label htmlFor="mde-asset-type">Asset type</label>
             <select id="mde-asset-type" value={selectedCategory} onChange={event => { setSelectedCategory(event.currentTarget.value); setShowRaw(false); }}>
@@ -519,8 +518,8 @@ export default function MusicDirectionExplorer({
                       return <div className="mde__rule" key={ruleIndex}>
                         <div><strong>Condition {ruleIndex + 1}</strong>
                           <div className="mde__conditionList">
-                            <span className={`mde__condition ${(n(rule.divaId) < 1 || settings.some(setting => n(rule.divaId) === setting.divaId)) ? "is-ok" : "is-no"}`}><span>Diva</span> {val(rule.divaId)}</span>
-                            <span className={`mde__condition ${(n(rule.costumeModelId) < 1 || settings.some(setting => n(rule.costumeModelId) === setting.costumeModelId)) ? "is-ok" : "is-no"}`}><span>Costume</span> {val(rule.costumeModelId)}</span>
+                            {n(rule.divaId) !== 0 && <span className={`mde__condition ${(n(rule.divaId) < 1 || settings.some(setting => n(rule.divaId) === setting.divaId)) ? "is-ok" : "is-no"}`}><span>Diva</span> {val(rule.divaId)}</span>}
+                            {n(rule.costumeModelId) !== 0 && <span className={`mde__condition ${(n(rule.costumeModelId) < 1 || settings.some(setting => n(rule.costumeModelId) === setting.costumeModelId)) ? "is-ok" : "is-no"}`}><span>Costume</span> {val(rule.costumeModelId)}</span>}
                           </div></div>
                         <span className={`mde__pill ${ok ? "is-ok" : "is-no"}`}>{ok ? "Matches a diva" : "Does not match"}</span>
                       </div>;
@@ -544,7 +543,7 @@ export default function MusicDirectionExplorer({
                       {group.rules.map(result => <div className="mde__rule" key={result.index}>
                         <div><strong>Rule {result.index + 1}</strong>
                           <div className="mde__conditionList">
-                            {ruleConditionStatuses(result.rule, settings).map(condition => <span key={condition.label} className={`mde__condition ${condition.matched ? "is-ok" : "is-no"}`} title={`${condition.label} ${condition.value}: ${condition.matched ? "condition matches the setup" : "condition does not match the setup"}`}><span>{condition.label}</span> {condition.value}</span>)}
+                            {ruleConditionStatuses(result.rule, settings).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={`mde__condition ${condition.matched ? "is-ok" : "is-no"}`} title={`${condition.label} ${condition.value}: ${condition.matched ? "condition matches the setup" : "condition does not match the setup"}`}><span>{condition.label}</span> {condition.value}</span>)}
                           </div></div>
                         <span className={`mde__pill ${!result.evaluated ? "is-warn" : result.matched ? "is-ok" : "is-no"}`}>
                           {!result.evaluated ? "Not evaluated (group already invalid)" : result.matched ? "Matches" : "Does not match"}
@@ -569,8 +568,8 @@ export default function MusicDirectionExplorer({
             </button>
           </div>
           {showRaw && <pre className="mde__raw">{JSON.stringify(rawEntries, null, 2)}</pre>}
-        </section>
-      </div>
+      </div>}
+      </section>
     </section>
   );
 }

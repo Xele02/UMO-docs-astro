@@ -362,8 +362,16 @@ export default function MusicDirectionExplorer({
   function updatePosition(index: number, positionId: number) {
     if (simpleFormat) return;
     setSettings(previous => {
-      if (previous.some((setting, i) => i !== index && setting.positionId === positionId)) return previous;
-      return previous.map((setting, i) => i === index ? { ...setting, positionId } : setting);
+      const currentPosition = previous[index]?.positionId;
+      if (currentPosition === undefined || currentPosition === positionId) return previous;
+      const occupantIndex = previous.findIndex((setting, i) => i !== index && setting.positionId === positionId);
+
+      // Positions stay unique: selecting an occupied position swaps the two divas.
+      return previous.map((setting, i) => {
+        if (i === index) return { ...setting, positionId };
+        if (i === occupantIndex) return { ...setting, positionId: currentPosition };
+        return setting;
+      });
     });
   }
   function removeSetting(index: number) {
@@ -418,7 +426,7 @@ export default function MusicDirectionExplorer({
             <div className="mde__fields">
               <label className="mde__field"><span>Diva ID</span><input type="number" value={setting.divaId} onChange={event => updateSetting(index, "divaId", Number(event.currentTarget.value))} /></label>
               <label className="mde__field"><span>Costume ID</span><input type="number" value={setting.costumeModelId} onChange={event => updateSetting(index, "costumeModelId", Number(event.currentTarget.value))} /></label>
-              {simpleFormat ? <label className="mde__field"><span>Position</span><input type="number" value={1} readOnly disabled /></label> : <label className="mde__field"><span>Position (1–5)</span><select value={setting.positionId} onChange={event => updatePosition(index, Number(event.currentTarget.value))}>{[1, 2, 3, 4, 5].map(position => <option key={position} value={position} disabled={settings.some((other, otherIndex) => otherIndex !== index && other.positionId === position)}>Position {position}</option>)}</select></label>}
+              {simpleFormat ? <label className="mde__field"><span>Position</span><input type="number" value={1} readOnly disabled /></label> : <label className="mde__field"><span>Position (1–5)</span><select value={setting.positionId} onChange={event => updatePosition(index, Number(event.currentTarget.value))}>{[1, 2, 3, 4, 5].map(position => <option key={position} value={position}>Position {position}</option>)}</select></label>}
               <label className="mde__field"><span>Direction group ID</span><input type="number" value={setting.groupId} onChange={event => updateSetting(index, "groupId", Number(event.currentTarget.value))} /></label>
             </div>
           </div>)}

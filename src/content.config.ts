@@ -13,11 +13,11 @@ import { valkyrieDbSchema } from '@data/json/database/valkyrie/valkyrie.schema';
 import { musicDbSchema } from '@data/json/database/music/music.schema';
 import { snsDbSchema } from '@data/json/database/sns/sns.schema';
 import { databaseContentEntries, databaseContentPath, gachaList } from '@components/database/helpers_client';
-import { data_link_type_schema, type DataLinkSchema, type DataType } from '@components/data_link/helpers_client';
-import { getFbData } from '@components/database/helpers_server';
-import type { DivaFbSchema } from '@data/json/database/diva/diva.fb.schema';
-import type { CostumeFbSchema } from '@data/json/database/costume/costume.fb.schema';
-import type { ValkyrieFbSchema } from '@data/json/database/valkyrie/valkyrie.fb.schema';
+//import { data_link_type_schema, type DataLinkSchema, type DataType } from '@components/data_link/helpers_client';
+//import { getFbData } from '@components/database/helpers_server';
+//import type { DivaFbSchema } from '@data/json/database/diva/diva.fb.schema';
+//import type { CostumeFbSchema } from '@data/json/database/costume/costume.fb.schema';
+//import type { ValkyrieFbSchema } from '@data/json/database/valkyrie/valkyrie.fb.schema';
 
 export function dbLoader(db_name: string, path:string):Loader
 {
@@ -31,7 +31,7 @@ export function dbLoader(db_name: string, path:string):Loader
 	})
 }
 
-export const data_link_loader:Loader =
+/*export const data_link_loader:Loader =
 {
 	name:'data_link_loader',
 	load:async(context) => {
@@ -74,7 +74,7 @@ export const data_link_loader:Loader =
 
 	},
 	schema:data_link_type_schema
-}
+}*/
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),

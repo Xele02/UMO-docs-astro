@@ -81,7 +81,7 @@ export async function getFbData<T extends FbEntries>(fb_name:T):Promise<FbData[T
 {
     const module = await import(`../../data/json/database/${fb_name}/${fb_name}.fb.json`);
     const parsed = schemaInfos.fb[fb_name].default.parse(module)
-    return parsed;
+    return parsed as Promise<FbData[T]>;
 }
 
 // export async function addFbData(pageData:PageData, fb_list:FbEntries[])

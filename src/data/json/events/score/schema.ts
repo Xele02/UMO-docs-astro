@@ -19,7 +19,7 @@ export const eventScoreSchema = z.object({
         save_idx:z.number().default(-1),
         extream_open:z.number().default(-1),
         ranking_support:z.number().default(-1),
-        free_music:z.preprocess((t:any) => t.split(","), z.array(z.coerce.number())).default("-1"),
+        free_music:z.preprocess((t:any) => t.split(","), z.array(z.coerce.number())).default([]),
         key_prefix:z.string().default("--"),
         ranking_threshold:z.array(z.number()).default([-1])
     }),
@@ -49,8 +49,8 @@ export const eventScoreSchema = z.object({
         rewards:z.array(z.object({
             item_id:z.number().default(-1),
             number:z.number().default(-1)
-        })).default([{}])
-    })).default([{}]),
+        })).default([])
+    })).default([]),
     players_results:z.array(z.object({
         rank:z.number(),
         score:z.number()

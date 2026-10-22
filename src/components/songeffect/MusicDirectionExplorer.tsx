@@ -249,14 +249,22 @@ function mikeEntryMatches(entry: DirectionAssetEntry, setting: ConditionSetting)
 }
 
 
-function ruleConditionStatuses(rule: DirectionRule, settings: ConditionSetting[]) {
+function ruleConditionStatuses(rule: DirectionRule, settings: ConditionSetting[], simple = false) {
   const diva = n(rule.divaId);
   const costume = n(rule.costumeModelId);
   const valkyrie = n(rule.valkyrieId);
   const pilot = n(rule.pilotId);
   const position = n(rule.positionId);
+  // For MusicDirectionParamList, a negative diva ID with no explicit position
+  // is a team-wide exclusion. Do not mark it green merely because another diva
+  // (different from the excluded ID) exists in the team.
+  const divaMatched = diva === 0 || (!simple && diva < 0 && position === 0
+    ? !settings.some(setting => setting.divaId === Math.abs(diva))
+    : settings.some(setting => diva < 0
+      ? (diva === setting.divaId || Math.abs(diva) !== setting.divaId)
+      : diva === setting.divaId));
   return [
-    { label: "Diva", value: val(rule.divaId), matched: diva === 0 || settings.some(setting => diva < 0 ? (diva === setting.divaId || Math.abs(diva) !== setting.divaId) : diva === setting.divaId) },
+    { label: "Diva", value: val(rule.divaId), matched: divaMatched },
     { label: "Costume", value: val(rule.costumeModelId), matched: costume <= 0 || settings.some(setting => costume === setting.costumeModelId) },
     { label: "Valkyrie", value: val(rule.valkyrieId), matched: valkyrie <= 0 || settings.some(setting => valkyrie === setting.valkyrieId) },
     { label: "Pilot", value: val(rule.pilotId), matched: pilot <= 0 || settings.some(setting => pilot === setting.pilotId) },
@@ -458,7 +466,7 @@ export default function MusicDirectionExplorer({
                             <div className="mde__tooltipGroupHead"><b>Direction group {ruleGroup.id}</b><span className={ruleGroup.valid ? "is-ok-text" : "is-no-text"}>{ruleGroup.valid ? "Valid" : "Invalid"}</span></div>
                             {ruleGroup.rules.map(result => <div className="mde__tooltipRule" key={result.index}>
                               <b>Rule {result.index + 1}</b> — {result.evaluated ? (result.matched ? "Matches" : "Does not match") : "Skipped (group already invalid)"}
-                              <div className="mde__tooltipConditions">{ruleConditionStatuses(result.rule, settings).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={condition.matched ? "is-ok-text" : "is-no-text"}>{condition.label}: {condition.value}</span>)}</div>
+                              <div className="mde__tooltipConditions">{ruleConditionStatuses(result.rule, settings, simpleFormat).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={condition.matched ? "is-ok-text" : "is-no-text"}>{condition.label}: {condition.value}</span>)}</div>
                             </div>)}
                           </div>)}
                           {category.key === "m_mikeReplaceTargetList" && <p className="mde__muted">Conditions are combined with AND.</p>}
@@ -551,7 +559,7 @@ export default function MusicDirectionExplorer({
                       {group.rules.map(result => <div className="mde__rule" key={result.index}>
                         <div><strong>Rule {result.index + 1}</strong>
                           <div className="mde__conditionList">
-                            {ruleConditionStatuses(result.rule, settings).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={`mde__condition ${condition.matched ? "is-ok" : "is-no"}`} title={`${condition.label} ${condition.value}: ${condition.matched ? "condition matches the setup" : "condition does not match the setup"}`}><span>{condition.label}</span> {condition.value}</span>)}
+                            {ruleConditionStatuses(result.rule, settings, simpleFormat).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={`mde__condition ${condition.matched ? "is-ok" : "is-no"}`} title={`${condition.label} ${condition.value}: ${condition.matched ? "condition matches the setup" : "condition does not match the setup"}`}><span>{condition.label}</span> {condition.value}</span>)}
                           </div></div>
                         <span className={`mde__pill ${!result.evaluated ? "is-warn" : result.matched ? "is-ok" : "is-no"}`}>
                           {!result.evaluated ? "Not evaluated (group already invalid)" : result.matched ? "Matches" : "Does not match"}

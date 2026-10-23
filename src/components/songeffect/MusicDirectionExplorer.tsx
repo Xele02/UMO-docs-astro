@@ -356,16 +356,32 @@ export default function MusicDirectionExplorer({
       if (simpleFormat || previous.length >= effectiveMaxDivas) return previous;
       const usedPositions = new Set(previous.map(setting => setting.positionId));
       const nextPosition = [1, 2, 3, 4, 5].find(position => !usedPositions.has(position)) ?? previous.length + 1;
+      const usedDivaIds = new Set(previous.map(setting => setting.divaId));
+      const nextDivaId = Array.from({ length: 9 }, (_, i) => i + 1).find(divaId => !usedDivaIds.has(divaId)) ?? 1;
       const sharedValkyrieId = previous[0]?.valkyrieId ?? 0;
       const sharedPilotId = previous[0]?.pilotId ?? 0;
       return [...previous, {
-        divaId: 0, costumeModelId: 0, valkyrieId: sharedValkyrieId,
+        divaId: nextDivaId, costumeModelId: 0, valkyrieId: sharedValkyrieId,
         pilotId: sharedPilotId, positionId: nextPosition, groupId: 0,
       }];
     });
   }
   function updateSharedPair(key: "valkyrieId" | "pilotId", value: number) {
     setSettings(previous => previous.map(setting => ({ ...setting, [key]: value })));
+  }
+  function updateDivaId(index: number, divaId: number) {
+    setSettings(previous => {
+      const currentDivaId = previous[index]?.divaId;
+      if (currentDivaId === undefined || currentDivaId === divaId) return previous;
+      const occupantIndex = previous.findIndex((setting, i) => i !== index && setting.divaId === divaId);
+
+      // Diva IDs stay unique: selecting an occupied ID swaps the two divas' IDs.
+      return previous.map((setting, i) => {
+        if (i === index) return { ...setting, divaId };
+        if (i === occupantIndex) return { ...setting, divaId: currentDivaId };
+        return setting;
+      });
+    });
   }
   function updatePosition(index: number, positionId: number) {
     if (simpleFormat) return;
@@ -432,7 +448,7 @@ export default function MusicDirectionExplorer({
           {settings.map((setting, index) => <div className="mde__setting" key={index}>
             <div className="mde__topline"><strong>{simpleFormat ? "Diva setup" : `Diva ${index + 1}`}</strong>{!simpleFormat && <button type="button" onClick={() => removeSetting(index)} disabled={settings.length === 1}>Remove</button>}</div>
             <div className="mde__fields">
-              <label className="mde__field"><span>Diva ID</span><input type="number" value={setting.divaId} onChange={event => updateSetting(index, "divaId", Number(event.currentTarget.value))} /></label>
+              <label className="mde__field"><span>Diva ID (1–9)</span><select value={setting.divaId} onChange={event => updateDivaId(index, Number(event.currentTarget.value))}>{Array.from({ length: 9 }, (_, i) => i + 1).map(divaId => <option key={divaId} value={divaId}>Diva {divaId}</option>)}</select></label>
               <label className="mde__field"><span>Costume ID</span><input type="number" value={setting.costumeModelId} onChange={event => updateSetting(index, "costumeModelId", Number(event.currentTarget.value))} /></label>
               {simpleFormat ? <label className="mde__field"><span>Position</span><input type="number" value={1} readOnly disabled /></label> : <label className="mde__field"><span>Position (1–5)</span><select value={setting.positionId} onChange={event => updatePosition(index, Number(event.currentTarget.value))}>{[1, 2, 3, 4, 5].map(position => <option key={position} value={position}>Position {position}</option>)}</select></label>}
               <label className="mde__field"><span>Direction group ID</span><input type="number" value={setting.groupId} onChange={event => updateSetting(index, "groupId", Number(event.currentTarget.value))} /></label>

@@ -160,3 +160,14 @@
 }
 
 .mde__diagnosticNote { display: block; flex-basis: 100%; margin-top: 4px; color: var(--sl-color-gray-2, #64748b); font-size: 0.75rem; line-height: 1.35; }
+
+/* Rule-driven setup suggestions */
+.mde__suggestedSetups { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--sl-color-hairline, var(--sl-color-gray-5)); }
+.mde__suggestedSetups h4 { margin: 0; font-size: 1rem; }
+.mde__presetList { display: grid; gap: .75rem; }
+.mde__preset { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(12rem, 2fr) auto; align-items: center; gap: .75rem; padding: .8rem; border: 1px solid var(--sl-color-hairline, var(--sl-color-gray-5)); border-radius: .65rem; }
+.mde__presetInfo, .mde__presetDivas { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.mde__presetInfo > span, .mde__presetDivas > span { font-size: .85rem; }
+.mde__presetInfo > span { color: var(--sl-color-gray, #666); }
+.mde__preset button { white-space: nowrap; }
+@media (max-width: 700px) { .mde__preset { grid-template-columns: 1fr; } .mde__preset button { justify-self: start; } }

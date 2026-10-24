@@ -249,55 +249,26 @@ function mikeEntryMatches(entry: DirectionAssetEntry, setting: ConditionSetting)
 }
 
 
-type DiagnosticAssignment = { setting?: ConditionSetting; reason?: string };
-
-/** Diagnostic-only allocation: a diva is used at most once within one direction group.
- * This does not change the actual C#-compatible validity/selection result.
- */
-function diagnoseDirectionGroup(rules: RuleResult[], settings: ConditionSetting[], simple = false): Map<number, DiagnosticAssignment> {
-  const assignments = new Map<number, DiagnosticAssignment>();
-  const used = new Set<number>();
-  const coreMatches = (rule: DirectionRule, setting: ConditionSetting) => {
-    const diva = n(rule.divaId), costume = n(rule.costumeModelId), position = n(rule.positionId);
-    const divaOk = diva === 0 || (diva < 0 ? (diva === setting.divaId || Math.abs(diva) !== setting.divaId) : diva === setting.divaId);
-    return divaOk && (costume <= 0 || costume === setting.costumeModelId) && (position < 1 || position === setting.positionId);
-  };
-  // Reserve exact matches first so a later partial diagnostic cannot steal a diva
-  // already satisfying a rule in this same direction group.
-  for (const result of rules) {
-    if (!result.evaluated || !result.matched) continue;
-    const found = settings.find(setting => !used.has(setting.divaId) && coreMatches(result.rule, setting) && ruleMatchesSetting(result.rule, setting));
-    if (found) { assignments.set(result.index, { setting: found, reason: "Exact match" }); used.add(found.divaId); }
-    else assignments.set(result.index, { reason: "Rule matches, but its diva is already assigned to another rule in this direction group" });
-  }
-  for (const result of rules) {
-    if (assignments.has(result.index)) continue;
-    const rule = result.rule;
-    const candidates = settings.filter(setting => !used.has(setting.divaId)).map(setting => {
-      const diva = n(rule.divaId), costume = n(rule.costumeModelId), position = n(rule.positionId);
-      const checks = [diva === 0 || (diva < 0 ? (diva === setting.divaId || Math.abs(diva) !== setting.divaId) : diva === setting.divaId), costume <= 0 || costume === setting.costumeModelId, position < 1 || position === setting.positionId];
-      return { setting, score: checks.filter(Boolean).length, checks };
-    }).sort((a,b) => b.score - a.score);
-    if (candidates.length) {
-      const best = candidates[0]; assignments.set(result.index, { setting: best.setting, reason: `Closest match (${best.score}/3 conditions)` }); used.add(best.setting.divaId);
-    } else assignments.set(result.index, { reason: "No unused diva available in this direction group" });
-  }
-  return assignments;
-}
-
-function ruleConditionStatuses(rule: DirectionRule, settings: ConditionSetting[], simple = false, assignedSetting?: ConditionSetting) {
-  const diva = n(rule.divaId), costume = n(rule.costumeModelId), valkyrie = n(rule.valkyrieId), pilot = n(rule.pilotId), position = n(rule.positionId);
-  // Diva/costume/position are compared against one assigned diva; Valkyrie and Pilot remain independent.
-  const relevantSettings = assignedSetting ? [assignedSetting] : settings;
+function ruleConditionStatuses(rule: DirectionRule, settings: ConditionSetting[], simple = false) {
+  const diva = n(rule.divaId);
+  const costume = n(rule.costumeModelId);
+  const valkyrie = n(rule.valkyrieId);
+  const pilot = n(rule.pilotId);
+  const position = n(rule.positionId);
+  // For MusicDirectionParamList, a negative diva ID with no explicit position
+  // is a team-wide exclusion. Do not mark it green merely because another diva
+  // (different from the excluded ID) exists in the team.
   const divaMatched = diva === 0 || (!simple && diva < 0 && position === 0
     ? !settings.some(setting => setting.divaId === Math.abs(diva))
-    : relevantSettings.some(setting => diva < 0 ? (diva === setting.divaId || Math.abs(diva) !== setting.divaId) : diva === setting.divaId));
+    : settings.some(setting => diva < 0
+      ? (diva === setting.divaId || Math.abs(diva) !== setting.divaId)
+      : diva === setting.divaId));
   return [
     { label: "Diva", value: val(rule.divaId), matched: divaMatched },
-    { label: "Costume", value: val(rule.costumeModelId), matched: costume <= 0 || relevantSettings.some(setting => costume === setting.costumeModelId) },
+    { label: "Costume", value: val(rule.costumeModelId), matched: costume <= 0 || settings.some(setting => costume === setting.costumeModelId) },
     { label: "Valkyrie", value: val(rule.valkyrieId), matched: valkyrie <= 0 || settings.some(setting => valkyrie === setting.valkyrieId) },
     { label: "Pilot", value: val(rule.pilotId), matched: pilot <= 0 || settings.some(setting => pilot === setting.pilotId) },
-    { label: "Position", value: val(rule.positionId), matched: position < 1 || relevantSettings.some(setting => position === setting.positionId) },
+    { label: "Position", value: val(rule.positionId), matched: position < 1 || settings.some(setting => position === setting.positionId) },
   ];
 }
 
@@ -309,6 +280,92 @@ function groupByResourceGroup(items: EvaluatedEntry[]): { id: number; items: Eva
     groups.get(id)!.push(item);
   });
   return [...groups.entries()].map(([id, groupedItems]) => ({ id, items: groupedItems }));
+}
+
+type SuggestedSetup = {
+  id: number;
+  settings: ConditionSetting[];
+  bundleKeys: string[];
+  newlyCovered: number;
+};
+
+function getActivatedBundleKeys(data: MusicDirectionJson, settings: ConditionSetting[], simple: boolean): string[] {
+  const keys: string[] = [];
+  for (const category of CATEGORIES) {
+    const raw = (data[category.key] as DirectionAssetEntry[] | undefined) ?? [];
+    const entries = normalizeEntries(raw, category.key, simple);
+    if (category.key === "m_mikeReplaceTargetList") {
+      entries.forEach((entry, index) => {
+        if (settings.some(setting => mikeEntryMatches(entry, setting))) keys.push(`${category.key}:${index}`);
+      });
+    } else {
+      evaluateCategory(entries, settings, simple).forEach(item => {
+        if (item.selected) keys.push(`${category.key}:${item.index}`);
+      });
+    }
+  }
+  return keys;
+}
+
+/** Build practical rule-driven candidates, then greedily order them by new bundle coverage. */
+function suggestSetups(data: MusicDirectionJson, slotCount: number, simple: boolean): SuggestedSetup[] {
+  const count = simple ? 1 : slotCount;
+  const base: ConditionSetting[] = Array.from({ length: count }, (_, index) => ({
+    ...DEFAULT_SETTING, divaId: index + 1, positionId: simple ? 1 : index + 1,
+  }));
+  const candidates = new Map<string, ConditionSetting[]>();
+  const addCandidate = (candidate: ConditionSetting[]) => {
+    const normalized = candidate.map((setting, index) => ({
+      ...setting, positionId: simple ? 1 : setting.positionId,
+      valkyrieId: candidate[0]?.valkyrieId ?? 0, pilotId: candidate[0]?.pilotId ?? 0,
+    }));
+    const key = JSON.stringify(normalized.map(({divaId,costumeModelId,valkyrieId,pilotId,positionId,groupId}) => ({divaId,costumeModelId,valkyrieId,pilotId,positionId,groupId})));
+    candidates.set(key, normalized);
+  };
+  addCandidate(base);
+  for (const category of CATEGORIES) {
+    if (category.key === "m_mikeReplaceTargetList") continue;
+    const entries = normalizeEntries((data[category.key] as DirectionAssetEntry[] | undefined) ?? [], category.key, simple);
+    for (const entry of entries) {
+      for (const rule of entry.m_specialDirectionDataList ?? []) {
+        for (let slot = 0; slot < count; slot++) {
+          const candidate = base.map(setting => ({ ...setting }));
+          const diva = n(rule.divaId);
+          if (diva > 0) {
+            const occupant = candidate.findIndex((setting, i) => i !== slot && setting.divaId === diva);
+            if (occupant >= 0) candidate[occupant].divaId = candidate[slot].divaId;
+            candidate[slot].divaId = diva;
+          }
+          if (n(rule.costumeModelId) > 0) candidate[slot].costumeModelId = n(rule.costumeModelId);
+          if (!simple && n(rule.positionId) >= 1) {
+            const position = n(rule.positionId);
+            const occupant = candidate.findIndex((setting, i) => i !== slot && setting.positionId === position);
+            if (occupant >= 0) candidate[occupant].positionId = candidate[slot].positionId;
+            candidate[slot].positionId = position;
+          }
+          if (n(rule.valkyrieId) > 0) candidate.forEach(setting => { setting.valkyrieId = n(rule.valkyrieId); });
+          if (n(rule.pilotId) > 0) candidate.forEach(setting => { setting.pilotId = n(rule.pilotId); });
+          addCandidate(candidate);
+        }
+      }
+    }
+  }
+  const remaining = [...candidates.values()].map(settings => ({ settings, keys: getActivatedBundleKeys(data, settings, simple) }));
+  const covered = new Set<string>();
+  const selected: SuggestedSetup[] = [];
+  while (remaining.length && selected.length < 8) {
+    let bestIndex = -1;
+    let bestNew: string[] = [];
+    for (let i = 0; i < remaining.length; i++) {
+      const fresh = remaining[i].keys.filter(key => !covered.has(key));
+      if (fresh.length > bestNew.length) { bestIndex = i; bestNew = fresh; }
+    }
+    if (bestIndex < 0 || bestNew.length === 0) break;
+    const best = remaining.splice(bestIndex, 1)[0];
+    bestNew.forEach(key => covered.add(key));
+    selected.push({ id: selected.length + 1, settings: best.settings, bundleKeys: best.keys, newlyCovered: bestNew.length });
+  }
+  return selected;
 }
 
 export type MusicDirectionExplorerProps = {
@@ -345,6 +402,7 @@ export default function MusicDirectionExplorer({
   const [showRaw, setShowRaw] = useState(false);
   const [showCompositionEditor, setShowCompositionEditor] = useState(false);
   const [showCompactOverview, setShowCompactOverview] = useState(true);
+  const suggestedSetups = useMemo(() => suggestSetups(data, effectiveMaxDivas, simpleFormat), [data, effectiveMaxDivas, simpleFormat]);
 
   const rawEntries = (data[selectedCategory] as DirectionAssetEntry[] | undefined) ?? [];
   const displayEntries = useMemo(() => normalizeEntries(rawEntries, selectedCategory, simpleFormat), [rawEntries, selectedCategory, simpleFormat]);
@@ -466,6 +524,16 @@ export default function MusicDirectionExplorer({
             <span className="mde__muted">One pair for the whole composition</span>
           </div>
         </div>
+        <div className="mde__suggestedSetups">
+          <div className="mde__topline"><div><h4>Suggested setups</h4><p className="mde__muted">Greedy coverage: the first setup activates the most bundles; each following setup prioritizes bundles not covered by earlier suggestions.</p></div></div>
+          {suggestedSetups.length === 0 ? <p className="mde__muted">No activating setup could be inferred from the rules in this JSON.</p> : <div className="mde__presetList">
+            {suggestedSetups.map((preset, index) => <article className="mde__preset" key={preset.id}>
+              <div className="mde__presetInfo"><strong>{`Sample Team #${index + 1}`}</strong><span>{preset.bundleKeys.length} activated bundle{preset.bundleKeys.length === 1 ? "" : "s"}</span><span className="mde__muted">+{preset.newlyCovered} newly covered</span></div>
+              <div className="mde__presetDivas">{preset.settings.map(setting => <span key={`${setting.divaId}-${setting.positionId}`}>Pos. {setting.positionId}: Diva {setting.divaId} · Costume {setting.costumeModelId}</span>)}</div>
+              <button type="button" onClick={() => { setSettings(preset.settings.map(setting => ({ ...setting }))); setShowCompositionEditor(true); }}>Apply setup</button>
+            </article>)}
+          </div>}
+        </div>
         {showCompositionEditor && <div className="mde__editor">
           <div className="mde__topline"><p className="mde__muted">{simpleFormat ? "MusicDirectionParam uses exactly one diva setup at position 1, with one shared Valkyrie/Pilot pair." : `Up to ${maxDivas} divas. Each diva has one costume and a unique position from 1 to 5. Valkyrie/Pilot is shared by the whole composition.`}</p><div className="mde__actions">{!simpleFormat && <button type="button" onClick={addSetting} disabled={settings.length >= effectiveMaxDivas}>＋ Add a diva ({settings.length}/{effectiveMaxDivas})</button>}<button type="button" onClick={() => setSettings([{ ...DEFAULT_SETTING, positionId: 1 }])}>Reset</button></div></div>
           <div className="mde__sharedPairEditor">
@@ -507,13 +575,13 @@ export default function MusicDirectionExplorer({
                         <div className="mde__bundleTooltip" id={tooltipId} role="tooltip">
                           <strong>Bundle {val(item.entry.m_bundleId ?? item.entry.bundleId ?? item.index)}</strong>
                           <p className={item.valid ? "is-ok-text" : "is-no-text"}>{category.key === "m_mikeReplaceTargetList" ? (item.valid ? "Mike replacement conditions match" : "Mike replacement conditions do not match") : item.valid ? "Rules: at least one direction group is valid" : "Rules: no valid direction group"}</p>
-                          {rules.length === 0 && category.key !== "m_mikeReplaceTargetList" ? <p>No rules available.</p> : rules.map(ruleGroup => { const diagnostic = diagnoseDirectionGroup(ruleGroup.rules, settings, simpleFormat); return <div className="mde__tooltipGroup" key={ruleGroup.id}>
+                          {rules.length === 0 && category.key !== "m_mikeReplaceTargetList" ? <p>No rules available.</p> : rules.map(ruleGroup => <div className="mde__tooltipGroup" key={ruleGroup.id}>
                             <div className="mde__tooltipGroupHead"><b>Direction group {ruleGroup.id}</b><span className={ruleGroup.valid ? "is-ok-text" : "is-no-text"}>{ruleGroup.valid ? "Valid" : "Invalid"}</span></div>
                             {ruleGroup.rules.map(result => <div className="mde__tooltipRule" key={result.index}>
                               <b>Rule {result.index + 1}</b> — {result.evaluated ? (result.matched ? "Matches" : "Does not match") : "Skipped (group already invalid)"}
-                              <div className="mde__tooltipConditions">{ruleConditionStatuses(result.rule, settings, simpleFormat, diagnostic.get(result.index)?.setting).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={condition.matched ? "is-ok-text" : "is-no-text"}>{condition.label}: {condition.value}</span>)}{diagnostic.get(result.index)?.setting && <small className="mde__diagnosticNote">Compared with Diva {diagnostic.get(result.index)!.setting!.divaId} · {diagnostic.get(result.index)!.reason}</small>}</div>
+                              <div className="mde__tooltipConditions">{ruleConditionStatuses(result.rule, settings, simpleFormat).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={condition.matched ? "is-ok-text" : "is-no-text"}>{condition.label}: {condition.value}</span>)}</div>
                             </div>)}
-                          </div>})}
+                          </div>)}
                           {category.key === "m_mikeReplaceTargetList" && <p className="mde__muted">Conditions are combined with AND.</p>}
                           {category.key !== "m_mikeReplaceTargetList" && <p className="mde__muted">{item.selected ? "This bundle is selected by the current setup." : item.valid ? "Rules match, but another bundle wins this group." : "Inspect the red conditions to see what does not match."}</p>}
                         </div>
@@ -598,20 +666,19 @@ export default function MusicDirectionExplorer({
                     </span>
                   </div>
                   {(item.evaluation.groups.length === 0) ? <p className="mde__muted">No rules: CheckFulfill returns null.</p> :
-                    item.evaluation.groups.map(group => { const diagnostic = diagnoseDirectionGroup(group.rules, settings, simpleFormat); return <section className={`mde__group ${group.valid ? "is-valid" : "is-invalid"}`} key={group.id}>
+                    item.evaluation.groups.map(group => <section className={`mde__group ${group.valid ? "is-valid" : "is-invalid"}`} key={group.id}>
                       <div className="mde__entryHead"><strong>Direction group {group.id}</strong>
                         <span className={`mde__pill ${group.valid ? "is-ok" : "is-no"}`}>{group.valid ? "Group valid" : "Group invalid"}</span></div>
-                      {group.rules.map((result, _i) => <div className="mde__rule" key={result.index}>
+                      {group.rules.map(result => <div className="mde__rule" key={result.index}>
                         <div><strong>Rule {result.index + 1}</strong>
                           <div className="mde__conditionList">
-                            {ruleConditionStatuses(result.rule, settings, simpleFormat, diagnostic.get(result.index)?.setting).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={`mde__condition ${condition.matched ? "is-ok" : "is-no"}`} title={`${condition.label} ${condition.value}: ${condition.matched ? "condition matches the setup" : "condition does not match the setup"}`}><span>{condition.label}</span> {condition.value}</span>)}
+                            {ruleConditionStatuses(result.rule, settings, simpleFormat).filter(condition => n(condition.value) !== 0).map(condition => <span key={condition.label} className={`mde__condition ${condition.matched ? "is-ok" : "is-no"}`} title={`${condition.label} ${condition.value}: ${condition.matched ? "condition matches the setup" : "condition does not match the setup"}`}><span>{condition.label}</span> {condition.value}</span>)}
                           </div></div>
-                        {diagnostic.get(result.index)?.setting && <p className="mde__diagnosticNote">Compared with Diva {diagnostic.get(result.index)!.setting!.divaId} · {diagnostic.get(result.index)!.reason}</p>}
                         <span className={`mde__pill ${!result.evaluated ? "is-warn" : result.matched ? "is-ok" : "is-no"}`}>
                           {!result.evaluated ? "Not evaluated (group already invalid)" : result.matched ? "Matches" : "Does not match"}
                         </span>
                       </div>)}
-                    </section>})}
+                    </section>)}
                   <div className="mde__selection">
                     <div className="mde__entryHead"><strong>Final selection</strong>
                       <span className={`mde__pill ${item.selected ? "is-ok" : "is-no"}`}>{item.selected ? "Selected" : "Not selected"}</span></div>

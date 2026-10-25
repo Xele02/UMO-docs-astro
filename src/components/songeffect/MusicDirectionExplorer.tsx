@@ -1,5 +1,13 @@
 import React, { useMemo, useState } from "react";
 import "./MusicDirectionExplorer.css";
+import DivaLink from "@components/diva/DivaLink/Component";
+import { DivaLinkType, pageDataDivaLinkSpec } from "@components/diva/DivaLink/helpers_client";
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from "@components/pagedatabuilder/helpers_client";
+import { CostumeLink } from "@components/costume/CostumeLink/Component";
+import { ValkyrieLink } from "@components/valkyrie/ValkyrieLink/Component";
+import { pageDataValkyrieLinkSpec, ValkyrieLinkType } from "@components/valkyrie/ValkyrieLink/helpers_client";
+import { CostumeLinkType, pageDataCostumeLinkSpec } from "@components/costume/CostumeLink/helpers_client";
+import { CostumeImageType } from "@components/costume/CostumeImage/helpers_client";
 
 export type DirectionRule = {
   divaId?: number | string;
@@ -368,6 +376,13 @@ function suggestSetups(data: MusicDirectionJson, slotCount: number, simple: bool
   return selected;
 }
 
+export const pageDataMusicDirectionSpec = new PageDataSpecBuilder()
+  .addBuilder(pageDataDivaLinkSpec)
+  .addBuilder(pageDataCostumeLinkSpec)
+  .addBuilder(pageDataValkyrieLinkSpec)
+  .addFlag("MusicDirectionExplorerFlag")
+type PageDataMusicDirection = PageDataSpecBuilderInfer<typeof pageDataMusicDirectionSpec>
+
 export type MusicDirectionExplorerProps = {
   /** Maximum number of divas in the composition. Supported values: 1, 2, 3, or 5. Defaults to 5. */
   maxDivas?: 1 | 2 | 3 | 5;
@@ -377,6 +392,7 @@ export type MusicDirectionExplorerProps = {
   initialSettings?: ConditionSetting[];
   /** Optional heading displayed above the explorer. */
   title?: string;
+  pageData: PageDataMusicDirection;
 };
 
 export default function MusicDirectionExplorer({
@@ -384,6 +400,7 @@ export default function MusicDirectionExplorer({
   initialSettings,
   maxDivas = 5,
   title = "Music Direction — JSON Explorer",
+  pageData,
 }: MusicDirectionExplorerProps) {
   const simpleFormat = useMemo(() => isSimpleParam(data), [data]);
   const effectiveMaxDivas = simpleFormat ? 1 : maxDivas;
@@ -515,12 +532,12 @@ export default function MusicDirectionExplorer({
         <div className="mde__compositionSummary">
           {[...settings].sort((a, b) => a.positionId - b.positionId).map((setting, index) => <div className="mde__compositionSlot" key={`${setting.positionId}-${index}`}>
             <strong>{simpleFormat ? "Diva setup · Position 1" : `Position ${setting.positionId}`}</strong>
-            <span>Diva {setting.divaId} · Costume {setting.costumeModelId}</span>
+            <span>Diva {setting.divaId} · Costume {setting.costumeModelId}<div className="inline_item_image3">{setting.divaId != 0 ? <DivaLink divaId={setting.divaId} type={DivaLinkType.Image} pageData={pageData}/> : ""}{setting.divaId != 0 && setting.costumeModelId != 0 ? <CostumeLink pageData={pageData} divaId={setting.divaId} divaCosId={setting.costumeModelId} type={CostumeLinkType.Image} innerType={CostumeImageType.Item} /> : ""}</div></span>
             <span className="mde__muted">Direction group {setting.groupId}</span>
           </div>)}
           <div className="mde__compositionSlot mde__sharedPairSummary">
             <strong>Shared Valkyrie / Pilot</strong>
-            <span>Valkyrie {settings[0]?.valkyrieId ?? 0} · Pilot {settings[0]?.pilotId ?? 0}</span>
+            <span>Valkyrie {settings[0]?.valkyrieId ?? 0} · Pilot {settings[0]?.pilotId ?? 0}{settings[0]?.valkyrieId != 0 ? <ValkyrieLink pageData={pageData} id={settings[0]?.valkyrieId} type={ValkyrieLinkType.Image} /> : ""}</span>
             <span className="mde__muted">One pair for the whole composition</span>
           </div>
         </div>
@@ -530,7 +547,7 @@ export default function MusicDirectionExplorer({
             {suggestedSetups.map((preset, index) => <article className="mde__preset" key={preset.id}>
               <div className="mde__presetInfo"><strong>{`Sample Team #${index + 1}`}</strong><span>{preset.bundleKeys.length} activated bundle{preset.bundleKeys.length === 1 ? "" : "s"}</span><span className="mde__muted">+{preset.newlyCovered} newly covered</span></div>
               <div className="mde__presetDivas">{preset.settings.map(setting => <span key={`${setting.divaId}-${setting.positionId}`}>Pos. {setting.positionId}: Diva {setting.divaId} · Costume {setting.costumeModelId}</span>)}</div>
-              <button type="button" onClick={() => { setSettings(preset.settings.map(setting => ({ ...setting }))); setShowCompositionEditor(true); }}>Apply setup</button>
+              <button type="button" onClick={() => { setSettings(preset.settings.map(setting => ({ ...setting }))); }}>Apply setup</button>
             </article>)}
           </div>}
         </div>

@@ -1,0 +1,71 @@
+{
+  "id": 38021,
+  "name": {
+    "jp": "Walkure"
+  },
+  "description": {
+    "jp": "Walkure"
+  },
+  "type": "campaign",
+  "opened_at": 1518102000,
+  "closed_at": 1518965999,
+  "inventory_message": {
+    "jp": "激情のワルキューレ 公開記念ログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-02-08T15-01-47_961616051342422017_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 770,
+  "bg_id": "055"
+}

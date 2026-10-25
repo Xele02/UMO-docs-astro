@@ -1,10 +1,11 @@
+import type { StringIdOrTranslation } from "@components/helpers_client";
 import type { PageDataLanguageSingle } from "@components/language/helpers_client";
 import type { Banks, Languages } from "@components/PageContext";
 
 export interface TranslatedTextTableRowPropsNoLang<T extends Banks>
 {
     name:string;
-    id:string;
+    id:StringIdOrTranslation;
     bank:T;
     params?:string[]
 }

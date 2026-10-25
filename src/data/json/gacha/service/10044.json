@@ -1,0 +1,33 @@
+[
+    {
+        "id":429006,
+        "productType":2,
+        "buy_limit":0,
+        "closed_at":1501718400,
+        "item_set_name_for_api":[ "normal_lot_1_0044_0" ],
+        "label":1004401,
+        "name":"サービスガチャ44",
+        "original_name":"サービスガチャ44",
+        "opened_at":1502290800,
+        "price_by_currency": { "1001": 2 },
+        "description":
+        {
+            "banner_id":10044,
+            "bg_id":"gc=10044",
+            "day_count":0,
+            "desc":"UMO_product_429712_desc_desc",
+            "disable_carousel":1,
+            "free_badge_mess":"",
+            "free_texture_id":0,
+            "group_id":10044,
+            "name":"UMO_product_429712_desc_name",
+            "original_name":"UMO_product_429712_desc_name_jp",
+            "open_time":-1,
+            "sale_button_visible":0,
+            "ver":2
+        },
+        "status":2,
+        "refs":["2018-04-26T15-02-46_989520164034002944_1.jpg"],
+        "product_image":"10001"
+    }
+]

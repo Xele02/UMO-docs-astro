@@ -15,7 +15,7 @@ const list = pageData.database.tips.CDENCMNHNGA.filter(c => c.PPEGAKEIEGM == 2).
 })).sort((a, b) => a.startDate == b.startDate ? (a.id) - (b.id) : (a.startDate) - (b.startDate))
 
 ---
-<ul>
+<ul class="markdown-ul">
 {list.map(c => (<li><a href={getUrl("tips", c.id, pageData)}>
     {c.startDate != 0 && c.endDate != 0 && (<Fragment><DateDisplay date={c.startDate} client:load /> - <DateDisplay date={c.endDate} client:load /> - </Fragment>)}
     {c.title}

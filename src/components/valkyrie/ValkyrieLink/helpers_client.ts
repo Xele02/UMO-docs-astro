@@ -1,6 +1,11 @@
 import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from "@components/pagedatabuilder/helpers_client"
 import { slugSpecBuilder } from "@components/route_helpers_client"
 
+export enum ValkyrieLinkType {
+    Text,
+    Image
+}
+
 export const pageDataValkyrieLinkSpec = new PageDataSpecBuilder()
     .addBuilder(slugSpecBuilder["valkyrie"])
     .addLanguage({master:["en"]})
@@ -10,4 +15,5 @@ type PageDataValkyrieLink = PageDataSpecBuilderInfer<typeof pageDataValkyrieLink
 export interface ValkyrieLinkCompProps {
     id:number, 
     pageData:PageDataValkyrieLink
+    type?:ValkyrieLinkType
 }

@@ -21,7 +21,7 @@ const conds = unlockData && unlockData.NKNBKLHCAFD.filter(c => c != undefined).m
 
 ---
 {(!conds || Astro.props.condIdx == 0) && "None"}
-{conds && Astro.props.condIdx != 0 && (<ul>
+{conds && Astro.props.condIdx != 0 && (<ul class="markdown-ul">
 {conds.map(c => {
     return (<CostumeUpgradeTableRowCond {...c} {...Astro.props} >
         {(context:any) => (<DatabaseValue pageData={Astro.props.pageData} database_name="costume" path={context.path} indexes={context.indexes} />)}

@@ -1,0 +1,78 @@
+{
+  "id": 38045,
+  "name": {
+    "jp": "Medals Login bonus"
+  },
+  "description": {
+    "jp": "Medals Login bonus"
+  },
+  "type": "campaign",
+  "opened_at": 1537542000,
+  "closed_at": 1538405999,
+  "inventory_message": {
+    "jp": "__星座メダル応援ログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 170009,
+          "count": 500
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 170009,
+          "count": 500
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 170009,
+          "count": 1000
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 170009,
+          "count": 1000
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 170009,
+          "count": 2000
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-09-21T15-01-31_1043153257005105152_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "67"
+}

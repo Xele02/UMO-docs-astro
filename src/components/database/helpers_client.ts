@@ -7,12 +7,14 @@ import { eventCollectionSchema, eventCollectionSchemaPartial, type EventCollecti
 import { eventMissionSchema, type EventMissionSchema } from "@data/json/events/mission/schema";
 import { eventPresentCampaignSchema, type EventPresentCampaignSchema } from "@data/json/events/present_campaign/schema";
 import { eventQuestSchema, type EventQuestSchema } from "@data/json/events/quest/schema";
+import { eventRaidSchema, type EventRaidSchema } from "@data/json/events/raid/schema";
+import { eventRaidLobbySchema, type EventRaidLobbySchema } from "@data/json/events/raid_lobby/schema";
 import { eventScoreSchema, type EventScoreSchema } from "@data/json/events/score/schema";
 import { eventSpSchema, type EventSpSchema } from "@data/json/events/sp/schema";
-import { loginBonusSchema, type LoginBonusSchema } from "@data/json/login-bonus/schema";
+import { loginBonusSchemaSimple, type LoginBonusSchemaSimple } from "@data/json/login-bonus/schema";
 
-export const databaseContentEntries = ["event_scores", "login_bonuses", "event_collections", "event_quests", "event_battles", "event_missions", "event_sps", "event_april_fools", "event_box_gachas", "event_present_campaigns"] as const;
-export const databaseContentPath = ["src/data/json/events/score", "src/data/json/login-bonus", "src/data/json/events/collection", "src/data/json/events/quest", "src/data/json/events/battle", "src/data/json/events/mission", "src/data/json/events/sp", "src/data/json/events/april_fool", "src/data/json/events/box_gacha", "src/data/json/events/present_campaign"];
+export const databaseContentEntries = ["event_scores", "login_bonuses", "event_collections", "event_quests", "event_battles", "event_missions", "event_sps", "event_april_fools", "event_box_gachas", "event_present_campaigns", "event_raids", "event_raid_lobbys"] as const;
+export const databaseContentPath = ["src/data/json/events/score", "src/data/json/login-bonus", "src/data/json/events/collection", "src/data/json/events/quest", "src/data/json/events/battle", "src/data/json/events/mission", "src/data/json/events/sp", "src/data/json/events/april_fool", "src/data/json/events/box_gacha", "src/data/json/events/present_campaign", "src/data/json/events/raid", "src/data/json/events/raid_lobby"];
 export type DatabaseContentEntries = typeof databaseContentEntries[number];
 export const databaseContentSchema = {
     event_scores:{
@@ -20,8 +22,8 @@ export const databaseContentSchema = {
         partial:eventScoreSchema.optional()
     },
     login_bonuses:{
-        default:loginBonusSchema,
-        partial:loginBonusSchema.optional(),
+        default:loginBonusSchemaSimple,
+        partial:loginBonusSchemaSimple.optional(),
     },
     event_collections:{
         default:eventCollectionSchema,
@@ -54,11 +56,19 @@ export const databaseContentSchema = {
     event_present_campaigns:{
         default:eventPresentCampaignSchema,
         partial:eventPresentCampaignSchema.optional()
+    },
+    event_raids:{
+        default:eventRaidSchema,
+        partial:eventRaidSchema.optional()
+    },
+    event_raid_lobbys:{
+        default:eventRaidLobbySchema,
+        partial:eventRaidLobbySchema.optional()
     }
 }
 export interface DatabaseContentSchema {
     event_scores:EventScoreSchema[],
-    login_bonuses:LoginBonusSchema[],
+    login_bonuses:LoginBonusSchemaSimple[],
     event_collections:EventCollectionSchema[],
     event_quests:EventQuestSchema[],
     event_battles:EventBattleSchema[],
@@ -67,9 +77,11 @@ export interface DatabaseContentSchema {
     event_april_fools:EventAprilFoolSchema[],
     event_box_gachas:EventBoxGachaSchema[],
     event_present_campaigns:EventPresentCampaignSchema[],
+    event_raids:EventRaidSchema[],
+    event_raid_lobbys:EventRaidLobbySchema[],
 }
 
-export const gachaList = ["debut", "decal", "service",/*"special1", */"special2"];
+export const gachaList = ["debut", "decal", "service", "special1", "special2", "stepup"] as const;
 
 export const databaseEntriesAll = [...databaseEntries, ...databaseContentEntries] as const;
 export type DatabaseEntriesAll = DatabaseEntries | DatabaseContentEntries;

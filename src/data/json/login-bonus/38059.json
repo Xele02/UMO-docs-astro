@@ -1,0 +1,29 @@
+{
+  "id": 38059,
+  "name": {
+    "jp": "Roid birthday"
+  },
+  "description": {
+    "jp": "Roid birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1546095600,
+  "closed_at": 1546181999,
+  "inventory_message": {
+    "jp": "__ロイドのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2018-12-29T15-04-25_1079030382039715845_1.jpg"],
+  "status": 2,
+  "home_banner_image": 785,
+  "bg_id": "14"
+}

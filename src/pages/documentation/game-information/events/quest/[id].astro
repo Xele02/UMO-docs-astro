@@ -137,6 +137,7 @@ const infosTableSettings = [
 
 {eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
 
 <TocAnchor data={findToc(toc, "basic_infos")} />
 
@@ -146,38 +147,38 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "int_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.int_params && eventData.int_params.entries().map(([k, v]) => <li>{k} : {v}</li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "string_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.string_params && eventData.string_params.entries().map(([k, v]) => <li>{k} : {v}</li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "ADPFKHEMNBL")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.ADPFKHEMNBL.map((v) => <li>Id : {v.id}, v1:{v.v1}, v2:{v.v2}</li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "skip_choices")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.MBHDIJJEOFL.map((v) => <li>Id : {v.id}, Type:{v.type}, Value:{v.value}, Spurt:{v.spurt}</li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "missions")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.quests.sort((a, b) => (a.order) - (b.order )).map(c => {
   return (<li>{c.link_quest_id ? <span class="next_icon">⤷</span> : ""} {c.enabled != 2 ? "[Disabled] ":""}{c.desc}<br/>
       {c.opened_at ? <frag>Start : <DateDisplay date={c.opened_at} client:load type={DateDisplayType.Full} /></frag>: ""}
       {c.close_at ? <frag>End : <DateDisplay date={c.close_at} client:load type={DateDisplayType.Full} /></frag>: ""}
     <details>
     <summary>More...</summary>
-    <ul>
+    <ul class="markdown-ul">
       <li>Enabled : {c.enabled}</li>
       <li>LMPPENOILPF : {c.LMPPENOILPF}</li>
       <li>id : {c.id}</li>
@@ -205,12 +206,12 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "cards")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.cards.map(c => {
   return (<li>{c.enabled != 2 ? "[Disabled] ":""}{c.desc}<br />{c.desc2}
     <details>
     <summary>More...</summary>
-    <ul>
+    <ul class="markdown-ul">
       <li>Enabled : {c.enabled}</li>
       <li>id : {c.id}</li>
       <li>Category : {c.category}</li>
@@ -241,7 +242,7 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "ranking_rewards")} />
 
-{eventData.rewards ? <EventRankingRewards database="event_quests" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="item_group" /> : ""}
+{eventData.rewards ? <EventRankingRewards database="event_quests" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="item_group" data_name="rewards" /> : ""}
 
 <TocAnchor data={findToc(toc, "bonus")} />
 
@@ -291,6 +292,8 @@ const infosTableSettings = [
 {eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 {eventData.music_image ? <TabItem label="Music CD"><img src={"/data/images/event/jackets/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 {eventData.background && eventData.background > 0 ? <TabItem label="Background"><img src={"/data/images/backgrounds/events/"+eventData.background+".jpg"} /></TabItem> : ""}
+<TabItem label="Quest icon"><img src={"/data/images/quests/icons/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
+<TabItem label="Quest text"><img src={"/data/images/quests/fonts/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
 </Tabs>
 
 {eventData.refs ? (
@@ -302,7 +305,7 @@ const infosTableSettings = [
 
 {eventData.sources_url ? (
 <TocAnchor data={findToc(toc, "sources")} />
-<ul>
+<ul class="markdown-ul">
   {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
 </ul>
 ) : ""}

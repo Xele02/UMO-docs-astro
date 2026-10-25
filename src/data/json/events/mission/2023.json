@@ -2670,5 +2670,17 @@
     "event_prologue_achv_key": "event_prologue_achv_m0_d1_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m0_d1_20",
     "total_reward_feature_option": "vc,scene_3,scene_4"
-  }
+  },
+  "status":2,
+  "refs":[
+  ],
+  "media_banner":2023,
+  "media_title":2023,
+  "home_pickup_image":2023,
+  "home_banner_image":2023,
+  "banner":2023,
+  "music_image":2023,
+  "background":2023,
+  "sources_url":["https://utamacross.miraheze.org/wiki/Soar!_Super_Dimension_Fortress_Macross#tabber-Event_Rerun"],
+  "comments":"Selecting level 3 missions will result with players taking extra damage from poorly timed and missed notes during the duration of the entire song."
 }

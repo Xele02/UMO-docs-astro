@@ -1,34 +1,33 @@
 {
-    "id":38010,
-    "name":"Freyja birthday",
-    "description":"Freyja birthday",
-    "name_for_apis":"campaign_0001_bg_707",
-    "opened_at":1509634800,
-    "closed_at":1509721199,
-    "reset_at":1509634800,
-    "max_count":1,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 38010,
+  "name": {
+    "jp": "Freyja birthday"
+  },
+  "description": {
+    "jp": "Freyja birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1509634800,
+  "closed_at": 1509721199,
+  "inventory_message": {
+    "jp": "__フレイアのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":25,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
+          "item_id": 10000,
+          "count": 25
         }
-    ],
-    "status":2,
-    "home_banner_image":761,
-    "refs":["2017-11-02T15-09-11_926103902503649281_1.jpg",
-        "2017-11-02T15-09-11_926103902503649281_2.jpg",
-        "2017-11-02T15-32-31_926109775888244736_1.jpg"
-    ]
+      ]
+    }
+  ],
+  "refs": [
+    "2017-11-02T15-09-11_926103902503649281_1.jpg",
+    "2017-11-02T15-09-11_926103902503649281_2.jpg",
+    "2017-11-02T15-32-31_926109775888244736_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 761,
+  "bg_id": "707"
 }

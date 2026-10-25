@@ -1,1 +1,26 @@
-{}
+
+{
+    "CDENCMNHNGA" : [
+        {
+            "PPFNGGCBJKC" : "1",
+            "EKLIPGELKCL" : "1",
+            "JBGEEPFKIGG" : "1",
+            "EILKGEADKGH" : "0",
+            "DOOGFEGEKLG" : "9999"
+        },
+        {
+            "PPFNGGCBJKC" : "2",
+            "EKLIPGELKCL" : "1",
+            "JBGEEPFKIGG" : "1",
+            "EILKGEADKGH" : "1",
+            "DOOGFEGEKLG" : "9999"
+        },
+        {
+            "PPFNGGCBJKC" : "3",
+            "EKLIPGELKCL" : "1",
+            "JBGEEPFKIGG" : "3",
+            "EILKGEADKGH" : "1",
+            "DOOGFEGEKLG" : "9999"
+        }
+    ]
+}

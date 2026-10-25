@@ -1,5 +1,6 @@
 import { navigate } from "astro:transitions/client";
-import { Dropdown } from "primereact/dropdown";
+//import { Dropdown } from "primereact/dropdown";
+import { Dropdown } from "@components/ui/dropdown/dropdown.tsx";
 
 export default function VersionDropDown({versionList}:{versionList:{id:number, name:string, url:string, date:number}[]})
 {

@@ -1,0 +1,111 @@
+{
+  "settings": {
+    "id": 10007,
+    "name": "Happy birthday ～美雲～",
+    "ranking_name": "ランキング",
+    "name_for_api": "april_fool_10007",
+    "ranking_start": -1,
+    "ranking_end": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
+    "ranking_reward_scene": 40001,
+    "month_odd": 0,
+    "day_group": 2,
+    "save_idx": 2,
+    "has_activate_item": 0,
+    "display_home_mission_announce": 0,
+    "home_announce_image_id": 0,
+    "BMKDEHFGHFG": 0,
+    "home_announce_clear_type": 0,
+    "key_prefix": "event_april_m0_d2_",
+    "NJKIMJAFCPC": "ev_april_quest_key_",
+    "extream_open": 1,
+    "ranking_support": 0,
+    "free_music": "",
+    "ranking_threshold": [
+      1,
+      100,
+      1000
+    ]
+  },
+  "quests": [
+    {
+      "desc": "美雲をセンターにしてイベント楽曲\n「いけないボーダーライン」を1回プレイする",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": 1,
+      "type": 1,
+      "target_music_type": 5,
+      "target_music_condition_id": 372,
+      "target_difficulty_type": 0,
+      "target_unit_type": 9,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 3,
+      "target_clear_type": 24,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "next_music": 0,
+      "item_id": 200003,
+      "item_count": 1,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 1,
+      "opened_at": 0,
+      "close_at": 0
+    }
+  ],
+  "event_music": [
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music": 372,
+      "step": 0,
+      "enemy_c_skill": 0,
+      "enemy_l_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    }
+  ],
+  "ADPFKHEMNBL": [
+    {
+      "id": 1,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 2,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 3,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 4,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 5,
+      "v1": 30,
+      "v2": 50
+    }
+  ],
+  "int_params": {
+    "replace_vf_id": 0,
+    "replace_diva_id": 1,
+    "replace_costume_id": 0,
+    "hide_prism_mode": 1,
+    "pickup_enable_rank": 6,
+    "jacket_ribbon_type": 4
+  },
+  "string_params": {},
+  "refs":["2018-08-16T15-14-22_1030110527718998016_1.jpg"]
+}

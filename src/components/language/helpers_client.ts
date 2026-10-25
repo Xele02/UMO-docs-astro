@@ -1,3 +1,4 @@
+import type { StringIdOrTranslation } from "@components/helpers_client";
 import type { Languages, LanguageText } from "@components/PageContext";
 import { languages, reportError, type Banks } from "@components/PageContext";
 
@@ -45,7 +46,7 @@ export type PageDataLanguageInput = {
     [L in Languages]:{
       [F in 'true'|'false']:{
         bank:B
-        id:string
+        id:StringIdOrTranslation
         language:L
         fallbackToJp:F extends 'true' ? true : false
         pageData:PageDataLanguageTranslation<B, L, F extends 'true' ? true : false>
@@ -67,7 +68,30 @@ export function getTranslatedString<T extends PageDataLanguageInput>(props:T):st
   type LanguageKey = typeof props.language;
   const {bank, id, language, fallbackToJp, pageData} = props;
 
-  const languageData = getBankLanguageData(pageData as PageDataLanguageSingle<BankKey, LanguageKey>, bank, language);
+  let id_str = "";
+  let is_db = true;
+  if(typeof(id) == "object")
+  {
+    if("bank" in id)
+    {
+      id_str = id.id;
+    }
+    else
+    {
+      id_str = id[language] || "";
+      if(id_str != "")
+        return id_str;
+      is_db = false;
+    }
+  }
+  else
+  {
+    id_str = id;
+    if(id_str == "___MISSINGTEXT___")
+      return id_str;
+  }
+
+  const languageData = is_db ? getBankLanguageData(pageData as PageDataLanguageSingle<BankKey, LanguageKey>, bank, language) : {} as LanguageText;
 
   if(languageData == undefined)
   {
@@ -75,8 +99,8 @@ export function getTranslatedString<T extends PageDataLanguageInput>(props:T):st
     return "";
   }
 
-  if(id in languageData && languageData[id] != "")
-      return languageData[id];
+  if(id_str in languageData && languageData[id_str] != "")
+      return languageData[id_str];
   if(fallbackToJp)
   {
     return getTranslatedString({...props, language:"jp", fallbackToJp:false, pageData:pageData as PageDataLanguageSingle<T["bank"],"jp"> });

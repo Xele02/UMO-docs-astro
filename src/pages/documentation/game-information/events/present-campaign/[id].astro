@@ -88,6 +88,7 @@ const infosTableSettings = [
 
 {eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
 
 <TocAnchor data={findToc(toc, "basic_infos")} />
 
@@ -97,7 +98,7 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "int_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_present_campaigns" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
@@ -150,7 +151,7 @@ const infosTableSettings = [
 
 {eventData.sources_url ? (
 <TocAnchor data={findToc(toc, "sources")} />
-<ul>
+<ul class="markdown-ul">
   {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
 </ul>
 ) : ""}

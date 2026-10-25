@@ -1,0 +1,73 @@
+{
+  "id": 38062,
+  "name": {
+    "jp": "New year 2"
+  },
+  "description": {
+    "jp": "New year 2"
+  },
+  "type": "campaign",
+  "opened_at": 1547218800,
+  "closed_at": 1548601199,
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 190001,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 190001,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 190001,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-01-11T15-05-16_1083741640882180099_1.jpg"],
+  "status": 2,
+  "bg_id": "76"
+}

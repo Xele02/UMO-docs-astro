@@ -1,0 +1,31 @@
+{
+  "id": 38032,
+  "name": {
+    "jp": "Ranka birthday"
+  },
+  "description": {
+    "jp": "Ranka birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1524927600,
+  "closed_at": 1525013999,
+  "inventory_message": {
+    "jp": "__ランカのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-04-28T22-23-25_990355833056772096_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 775,
+  "bg_id": "720"
+}

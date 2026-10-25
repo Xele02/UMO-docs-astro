@@ -1,0 +1,29 @@
+{
+  "id": 38061,
+  "name": {
+    "jp": "Arad birthday"
+  },
+  "description": {
+    "jp": "Arad birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1547046000,
+  "closed_at": 1547132399,
+  "inventory_message": {
+    "jp": "__アラドのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-01-09T21-57-14_1083120538883518465_1.jpg"],
+  "status": 2,
+  "home_banner_image": 0,
+  "bg_id": "16"
+}

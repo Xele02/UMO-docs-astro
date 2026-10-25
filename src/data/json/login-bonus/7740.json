@@ -1,106 +1,78 @@
 {
-    "id":7740,
-    "name":"UMO_login_7740_name",
-    "description":"UMO_login_7740_desc",
-    "name_for_apis":"regular_0002",
-    "opened_at":1509462000,
-    "closed_at":32528605560,
-    "reset_at":1509462000,
-    "max_count":7,
-    "max_period":null,
-    "repeat_with_count":true,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 7740,
+  "name": {
+    "bank": "string_literals",
+    "id": "UMO_login_7740_name"
+  },
+  "description": {
+    "bank": "string_literals",
+    "id": "UMO_login_7740_desc"
+  },
+  "type": "regular",
+  "opened_at": 1509462000,
+  "closed_at": 32528605560,
+  "inventory_message": {
+    "bank": "string_literals",
+    "id": "UMO_login_7740_prize1_msg"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"UMO_login_7740_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":20,
-                    "name":"grow_item",
-                    "type":0,
-                    "value":2
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"UMO_login_7740_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":3000,
-                    "name":"uc_item",
-                    "type":0,
-                    "value":1
-                }
-            ],
-            "required_count":2
-        },
-        {
-            "inventory_message":"UMO_login_7740_prize2_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":10,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":3
-        },
-        {
-            "inventory_message":"UMO_login_7740_prize2_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":20,
-                    "name":"compo",
-                    "type":0,
-                    "value":2
-                }
-            ],
-            "required_count":4
-        },
-        {
-            "inventory_message":"UMO_login_7740_prize2_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"energy_item",
-                    "type":0,
-                    "value":1
-                }
-            ],
-            "required_count":5
-        },
-        {
-            "inventory_message":"UMO_login_7740_prize2_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":10,
-                    "name":"compo",
-                    "type":0,
-                    "value":3
-                }
-            ],
-            "required_count":6
-        },
-        {
-            "inventory_message":"UMO_login_7740_prize2_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":10,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":7
+          "item_id": 70002,
+          "count": 20
         }
-    ]
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 30001,
+          "count": 3000
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 130002,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 130003,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "status": 0,
+  "repeat_with_count": 7
 }

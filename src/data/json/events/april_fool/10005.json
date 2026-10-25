@@ -1,0 +1,153 @@
+{
+  "settings": {
+    "id": 10005,
+    "name": "Macross7 Lucky Seven7",
+    "ranking_name": "---",
+    "name_for_api": "april_fool_10005",
+    "ranking_start": -1,
+    "ranking_end": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
+    "ranking_reward_scene": 40001,
+    "month_odd": 1,
+    "day_group": 1,
+    "save_idx": 5,
+    "has_activate_item": 0,
+    "display_home_mission_announce": 0,
+    "home_announce_image_id": 0,
+    "BMKDEHFGHFG": 0,
+    "home_announce_clear_type": 0,
+    "key_prefix": "event_april_m1_d1_",
+    "NJKIMJAFCPC": "ev_april_quest_key_",
+    "extream_open": 1,
+    "ranking_support": 0,
+    "free_music": "",
+    "ranking_threshold": [
+      1,
+      100,
+      1000
+    ]
+  },
+  "quests": [
+    {
+      "desc": "【デイリー】マクロス7の楽曲をクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": -1,
+      "target_music_condition_id": -1,
+      "target_difficulty_type": 0,
+      "target_unit_type": 9,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 4,
+      "target_clear_type": 24,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170007,
+      "item_count": 707,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 1,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "マクロス7の楽曲を\n難易度HARD以上をフルコンボでクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": -1,
+      "target_music_condition_id": -1,
+      "target_difficulty_type": 0,
+      "target_unit_type": 9,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 4,
+      "target_clear_type": 24,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170007,
+      "item_count": 707,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 1,
+      "opened_at": 0,
+      "close_at": 0
+    },
+    {
+      "desc": "バサラをセンターにして楽曲をクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": -1,
+      "target_music_condition_id": -1,
+      "target_difficulty_type": 0,
+      "target_unit_type": 9,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 4,
+      "target_clear_type": 24,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170007,
+      "item_count": -1,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": 1,
+      "opened_at": 0,
+      "close_at": 0
+    }
+  ],
+  "event_music": [],
+  "ADPFKHEMNBL": [
+    {
+      "id": 1,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 2,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 3,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 4,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 5,
+      "v1": 30,
+      "v2": 50
+    }
+  ],
+  "int_params": {
+    "replace_vf_id": 0,
+    "replace_diva_id": 1,
+    "replace_costume_id": 0,
+    "hide_prism_mode": 1,
+    "pickup_enable_rank": 6,
+    "jacket_ribbon_type": 4
+  },
+  "string_params": {},
+  "status":2,
+  "home_banner_image":10005,
+  "refs":["2018-07-01T00-17-40_1013215022464393217_3.jpg"]
+}

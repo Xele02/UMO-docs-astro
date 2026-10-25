@@ -149,6 +149,7 @@ const infosTableSettings = [
 
 {eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
 
 <TocAnchor data={findToc(toc, "basic_infos")} />
 
@@ -158,13 +159,13 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "int_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_missions" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "string_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.string_params && eventData.string_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_missions" path="[].string_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
@@ -172,13 +173,14 @@ const infosTableSettings = [
 
 <table>
     <tr>
-        <th>Id</th><th>Enabled</th><th>Free music</th><th>Serie Attr.</th><th>Bonus</th><th>Start</th><th>End</th>
+        <th>Id</th><th>Enabled</th><th>Free music</th><th>Music Attr.</th><th>Serie Attr.</th><th>Bonus</th><th>Start</th><th>End</th>
     </tr>
 {eventData.event_music.map((c, idx) => (
     <tr>
         <td><DatabaseValue database_name="event_missions" path="[].event_music[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
         <td><DatabaseValue database_name="event_missions" path="[].event_music[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
         <td><DatabaseValue database_name="event_missions" path="[].event_music[].free_music" indexes={[eventIdx, idx]} pageData={pageData} />{c.free_music != 0 ? <FreeMusicLink id={c.free_music} pageData={pageData} type={FreeMusicLinkType.Image} /> : ""}</td>
+        <td><DatabaseValue database_name="event_missions" path="[].event_music[].music_attr" indexes={[eventIdx, idx]} pageData={pageData} /></td>
         <td><DatabaseValue database_name="event_missions" path="[].event_music[].serie_attr" indexes={[eventIdx, idx]} pageData={pageData} /></td>
         <td><DatabaseValue database_name="event_missions" path="[].event_music[].bonus" indexes={[eventIdx, idx]} pageData={pageData} /></td>
         <td>{c.opent_at != 0 ? <DatabaseValue database_name="event_missions" path="[].event_music[].opent_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /> : ""}</td>
@@ -192,13 +194,13 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "ADPFKHEMNBL")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.ADPFKHEMNBL.map((_, idx) => <li>Id : <DatabaseValue database_name="event_missions" path="[].ADPFKHEMNBL[].id" indexes={[eventIdx, idx]} pageData={pageData} />, v1:<DatabaseValue database_name="event_missions" path="[].ADPFKHEMNBL[].v1" indexes={[eventIdx, idx]} pageData={pageData} />, v2:<DatabaseValue database_name="event_missions" path="[].ADPFKHEMNBL[].v2" indexes={[eventIdx, idx]} pageData={pageData} /></li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "skip_choices")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.MBHDIJJEOFL.map((_, idx) => <li>Id : <DatabaseValue database_name="event_missions" path="[].MBHDIJJEOFL[].id" indexes={[eventIdx, idx]} pageData={pageData} />, Type:<DatabaseValue database_name="event_missions" path="[].MBHDIJJEOFL[].type" indexes={[eventIdx, idx]} pageData={pageData} />, Value:<DatabaseValue database_name="event_missions" path="[].MBHDIJJEOFL[].value" indexes={[eventIdx, idx]} pageData={pageData} />, Spurt:<DatabaseValue database_name="event_missions" path="[].MBHDIJJEOFL[].spurt" indexes={[eventIdx, idx]} pageData={pageData} /></li>)}
 </ul>
 
@@ -301,7 +303,7 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "ranking_rewards")} />
 
-{eventData.rewards ? <EventRankingRewards database="event_missions" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="item_group" /> : ""}
+{eventData.rewards && eventData.rewards.length > 0 ? <EventRankingRewards database="event_missions" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="item_group" data_name="rewards" /> : ""}
 
 <TocAnchor data={findToc(toc, "bonus")} />
 
@@ -368,6 +370,8 @@ const infosTableSettings = [
 {eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 {eventData.music_image ? <TabItem label="Music CD"><img src={"/data/images/event/jackets/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 {eventData.background && eventData.background > 0 ? <TabItem label="Background"><img src={"/data/images/backgrounds/events/"+eventData.background+".jpg"} /></TabItem> : ""}
+<TabItem label="Quest icon"><img src={"/data/images/quests/icons/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
+<TabItem label="Quest text"><img src={"/data/images/quests/fonts/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
 </Tabs>
 
 {eventData.refs ? (
@@ -379,7 +383,7 @@ const infosTableSettings = [
 
 {eventData.sources_url ? (
 <TocAnchor data={findToc(toc, "sources")} />
-<ul>
+<ul class="markdown-ul">
   {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
 </ul>
 ) : ""}

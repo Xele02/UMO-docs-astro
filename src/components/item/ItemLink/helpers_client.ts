@@ -17,6 +17,10 @@ import { pageDataVcItemLinkSpec } from "@components/vcitem/VcItemLink/helpers_cl
 import type { ItemLinkType } from "./helpers_client2"
 import { slugSpecBuilder } from "@components/route_helpers_client"
 import { pageDataSnsTalkLinkSpec } from "@components/sns/SnsTalkLink"
+import { pageDataCostumeLinkSpec } from "@components/costume/CostumeLink/helpers_client"
+import { pageDataPresentItemLinkSpec } from "@components/presentitem/PresentItemLink/helpers_client"
+import { pageDataMvTicketLinkSpec } from "@components/mvticket/MvTicketLink/helpers_client"
+import { pageDataRaidItemLinkSpec } from "@components/raiditem/RaidItemLink/helpers_client"
 
 const builder2 = new PageDataSpecBuilder()
     .addBuilder(pageDataGrowItemLinkSpec)
@@ -28,6 +32,8 @@ const builder2 = new PageDataSpecBuilder()
     .addBuilder(pageDataEnergyItemLinkSpec)
     .addBuilder(pageDataMedalLinkSpec)
     .addBuilder(pageDataSpItemLinkSpec)
+    .addBuilder(pageDataPresentItemLinkSpec)
+    .addBuilder(pageDataMvTicketLinkSpec)
 export const pageDataItemLinkSpec = new PageDataSpecBuilder()
     //.addSlug("items")
     .addBuilder(slugSpecBuilder["items"])
@@ -38,6 +44,8 @@ export const pageDataItemLinkSpec = new PageDataSpecBuilder()
     .addBuilder(pageDataVcItemLinkSpec)
     .addBuilder(pageDataUcItemLinkSpec)
     .addBuilder(pageDataSnsTalkLinkSpec)
+    .addBuilder(pageDataCostumeLinkSpec)
+    .addBuilder(pageDataRaidItemLinkSpec)
     .addBuilder(builder2)
     .addFlag("ItemLink")
 type PageDataItemLink = PageDataSpecBuilderInfer<typeof pageDataItemLinkSpec>

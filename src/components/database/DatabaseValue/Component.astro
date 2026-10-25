@@ -7,6 +7,8 @@ import { DateDisplayType } from '@components/date/helpers_client';
 export interface Props<T extends DatabaseEntriesAll = "diva"> extends DatabaseValueCompProps<T> {}
 
 const data = getDatabaseValueData(Astro.props);
+
+const valueConverted = (!(data.value instanceof Date) && (Astro.props.display_type == "date" || Astro.props.display_type == "datefull" )) ? typeof(data.value) == "string" ? new Date(parseInt(data.value) * 1000) : data.value : data.value;
 ---
 <code class="tooltipTarget"
         data-pr-position="top"
@@ -14,4 +16,12 @@ const data = getDatabaseValueData(Astro.props);
         data-pr-my="center bottom"
         data-tooltip-type="TooltipSimpleText"
         data-tooltip-value={"database://"+Astro.props.database_name+"/"+data.path}
-        style={{ cursor: 'pointer' }}>{data.value instanceof Date ? <DateDisplay date={data.value} client:load type={Astro.props.display_type == "datefull" ? DateDisplayType.Full : DateDisplayType.Days } /> : data.value}</code>
+        style={{ cursor: 'pointer' }}>
+{
+        Astro.props.missing_value && Astro.props.missing_value == data.value
+                ? <span style={{color:"red"}}>Missing Value</span>
+                : valueConverted instanceof Date 
+                        ? <DateDisplay date={valueConverted} client:load type={Astro.props.display_type == "datefull" ? DateDisplayType.Full : DateDisplayType.Days } /> 
+                        : valueConverted
+}
+</code>

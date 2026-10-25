@@ -1,0 +1,412 @@
+{
+  "settings": {
+    "id": 8008,
+    "id2": 7002,
+    "name": "---",
+    "name_for_api": "",
+    "desc": "",
+    "ranking_start": -1,
+    "ranking_end": -1,
+    "FCNKIKOOFKE": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
+    "item_type": 2,
+    "month_odd": 1,
+    "day_group": 1,
+    "save_idx": 0,
+    "ranking_support": 0,
+    "lb": "",
+    "use_start_end": 0,
+    "start": 0,
+    "end": 0,
+    "key_prefix": "event_box_gacha_total_m1_d1_",
+    "start_adventure_id": 0,
+    "end_adventure_id": 0,
+    "help_ids": [
+      0,
+      0,
+      0
+    ]
+  },
+  "boxes": [
+    {
+      "id": 1,
+      "mver": -1,
+      "enabled": 2,
+      "link": 0,
+      "next": 2,
+      "name": "---",
+      "item_id": 190007,
+      "cost": -1,
+      "open_at": -1,
+      "close_at": -1
+    },
+    {
+      "id": 2,
+      "mver": -1,
+      "enabled": 2,
+      "link": 1,
+      "next": 3,
+      "name": "---",
+      "item_id": 190007,
+      "cost": -1,
+      "open_at": -1,
+      "close_at": -1
+    }
+  ],
+  "prize": [
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 1,
+      "item_id": 40794,
+      "value": 1,
+      "num": 2
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70026,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70025,
+      "value": 1,
+      "num": 2
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200003,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200018,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200008,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200009,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200010,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200011,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200012,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200013,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200014,
+      "value": 1,
+      "num": 1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 200017,
+      "value": 1,
+      "num": 1
+    },
+
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70001,
+      "value": 30,
+      "num": -22
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70002,
+      "value": 15,
+      "num": -14
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70003,
+      "value": 5,
+      "num": -12
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70016,
+      "value": 10,
+      "num": -6
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70017,
+      "value": 6,
+      "num": -7
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70018,
+      "value": 3,
+      "num": -10
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70019,
+      "value": 10,
+      "num": -9
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70020,
+      "value": 6,
+      "num": -8
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70021,
+      "value": 3,
+      "num": -7
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70022,
+      "value": 10,
+      "num": -5
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70023,
+      "value": 6,
+      "num": -9
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 70024,
+      "value": 3,
+      "num": -11
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 130004,
+      "value": 3,
+      "num": -16
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 130005,
+      "value": 2,
+      "num": -13
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 130006,
+      "value": 1,
+      "num": -19
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 130001,
+      "value": 10,
+      "num": -18
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 130002,
+      "value": 6,
+      "num": -14
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 130003,
+      "value": 3,
+      "num": -20
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 160001,
+      "value": 1,
+      "num": -8
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 1,
+      "is_sp": 0,
+      "item_id": 30001,
+      "value": 10000,
+      "num": -2
+    },
+
+
+
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 2,
+      "is_sp": 1,
+      "item_id": 40794,
+      "value": 1,
+      "num": -2
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 2,
+      "is_sp": 0,
+      "item_id": 130004,
+      "value": 15,
+      "num": 5
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 2,
+      "is_sp": 0,
+      "item_id": 130005,
+      "value": 10,
+      "num": 5
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 2,
+      "is_sp": 0,
+      "item_id": 130006,
+      "value": 5,
+      "num": 5
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "box_id": 2,
+      "is_sp": 0,
+      "item_id": 130003,
+      "value": 10,
+      "num": 5
+    }
+  ],
+  "mission_text": [
+  ],
+  "int_params": {},
+  "string_params": {},
+  "refs":["2018-08-02T12-22-18_1024993792867225600_1.jpg"]
+}

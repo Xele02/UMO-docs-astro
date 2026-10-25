@@ -1,9 +1,12 @@
 
 
 import { Fragment, useMemo, useState } from 'react';
-import { Dropdown } from 'primereact/dropdown';
-import { SelectButton } from 'primereact/selectbutton';
-import "primereact/resources/themes/lara-light-cyan/theme.css";
+import { Dropdown } from '@components/ui/dropdown/dropdown.tsx';
+//import { Dropdown } from 'primereact/dropdown';
+import { SelectButton } from '@components/ui/selectbutton/selectbutton.tsx'
+//import { SelectButton } from 'primereact/selectbutton';
+
+//import "primereact/resources/themes/lara-light-cyan/theme.css";
 
 
 interface ContentListDisplay {
@@ -203,7 +206,8 @@ export const FilteredList = ({content_list, filter_infos, sort_infos, groupBy_in
     )}</>);
 }
 
-import { Paginator, type PaginatorPageChangeEvent } from 'primereact/paginator';
+//import { Paginator, type PaginatorPageChangeEvent } from 'primereact/paginator';
+import { Paginator, type PaginatorPageChangeEvent } from '@components/ui/paginator/paginator'
 import clsx from 'clsx';
 import styles from '@styles/styles.module.css';
 import SceneImage from './scene/SceneImage/Component';

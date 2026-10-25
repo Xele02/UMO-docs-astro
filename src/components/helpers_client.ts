@@ -1,3 +1,5 @@
+import { z } from "astro/zod";
+import { languageObjZod, type Languages } from "./PageContext";
 
 type BuildTuple<
   N extends number,
@@ -559,4 +561,27 @@ export function deepFreeze<T>(obj: T): T {
         }
     });
     return Object.freeze(obj);
+}
+
+export const stringIdOrTranslation = z.object({
+    bank:z.string(),
+    id:z.string()
+}).or(languageObjZod).or(z.string()).default("___MISSINGTEXT___");
+
+export type StringIdOrTranslation = z.infer<typeof stringIdOrTranslation>;
+
+export function getStringValue(data:StringIdOrTranslation, pageData:any, language:Languages = "jp"):string
+{
+  if(typeof(data) === "object")
+  {
+    if("bank" in data)
+    {
+      return pageData.language[data.bank][language][data.id];
+    }
+    else 
+    {
+      return data[language] || "";
+    }
+  }
+  return "";
 }

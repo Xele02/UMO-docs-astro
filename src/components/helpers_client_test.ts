@@ -26,7 +26,9 @@ type Test = {
       }[]
     }>
     h:number[][],
-    z:boolean
+    z:boolean,
+    ornull:{a:number} | {b:string} | null
+    ornull2:{a:number} | {b:string} | null
 }
 
 const testDataMap:DeepType<Test, "g"> = new Map();
@@ -50,7 +52,9 @@ const testData:Test = {
     }],
     g:testDataMap,
     h:[[2, 8, 6], [4, 5]],
-    z:true
+    z:true,
+    ornull:{a:7},
+    ornull2:null
 }
 
 type TTTT2 = {
@@ -94,6 +98,8 @@ const TTTT_test:TTTT = {a:{b:{c:2}}, d:{e:2}, f:[{g:1, h:2}, {g:4, h:5}], g:map}
 //type TTT = DeepMergeUnion<TTTT2>
 type TT2 = DeepMerge<TTTT3[0], TTTT3[1]>
 type TT = DeepPick<Test, "f[]">
+type TT8 = DeepPick<Test, "ornull">
+type TT9 = DeepPick<Test, "ornull2">
 
 type TestT<T> = T extends object ? T : never
 

@@ -4,7 +4,7 @@ import LanguageTabs from '@components/language/LanguageTabs.astro';
 import { getMusicImageUrl, MusicImageType, pageDataMusicImageSpec } from '@components/music/MusicImage/helpers_client';
 import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
 import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
-import { getCollection } from 'astro:content';
+import { getCollection, getLiveCollection } from 'astro:content';
 import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
 import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
 import DatabaseValue from '@components/database/DatabaseValue/Component';
@@ -15,6 +15,8 @@ import { getMusicName, pageDataGetMusicNameSpec } from '@components/music/helper
 import FreeMusicLink from '@components/music/FreeMusicLink/Component.astro';
 import { FreeMusicLinkType, FreeMusicTooltipType, pageDataFreeMusicLinkSpec } from '@components/music/FreeMusicLink/helpers_client';
 import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import MusicDirectionExplorer, { pageDataMusicDirectionSpec, type MusicDirectionJson } from '@components/songeffect/MusicDirectionExplorer';
+import { getLiveEntry } from 'astro:content';
 
 
 export async function getStaticPaths() {
@@ -27,6 +29,7 @@ export async function getStaticPaths() {
     .addBuilder(pageDataGetMusicNameSpec)
     .addBuilder(pageDataMusicImageSpec)
     .addBuilder(pageDataFreeMusicLinkSpec)
+    .addBuilder(pageDataMusicDirectionSpec);
   const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
 
   return musics.map(s =>
@@ -41,11 +44,26 @@ const { id:musicId, pageData } = Astro.props;
 const musicIdx = musicId - 1;
 //const id4 = musicId.toString().padStart(4, '0');
 
-const text_id = pageData.database.music.EPMMNEFADAP[musicIdx].KNMGEEFGDNI;
+const music_data = pageData.database.music.EPMMNEFADAP[musicIdx];
+const text_id = music_data.KNMGEEFGDNI;
 const text_id4 = text_id.toString().padStart(4, '0');
 
 const musicName = getMusicName(musicId, pageData);
 const freeMusicList = pageData.database.music.GEAANLPDJBP.filter(f => f != undefined).filter(f => f.DLAEJOBELBH == musicId).map(f => f.GHBPLHBNMBK);
+
+const { entry, error } = await getLiveEntry("single_song_effect", music_data.KKPAHLMJKIH.toString().padStart(4, '0')+".data");
+const musicData = error || !entry ? null : entry.data.json_data as MusicDirectionJson;
+
+let musicDataMulti = null;
+for(let varI = 2; varI <= 5; varI++)
+{
+    const { entry, error } = await getLiveEntry("multiple_song_effect", music_data.KKPAHLMJKIH.toString().padStart(4, '0')+"_"+varI.toString()+".data");
+    musicDataMulti = error || !entry ? null : entry.data.json_data as MusicDirectionJson;
+    if(musicDataMulti)
+        break;
+}
+
+const pageDataFiltered = pageDataMusicDirectionSpec.filter(pageData);
 
 const textsData = [
     {
@@ -95,7 +113,7 @@ const ogImage = Astro.site + getMusicImageUrl({id:musicId, pageData:pageData, ty
 
 <h2>Basic Infos</h2>
 
-<ul>
+<ul class="markdown-ul">
     <li>Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].DLAEJOBELBH`} indexes={[musicIdx]} pageData={pageData} /></li>
     <li>Jacket Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].JNCPEGJGHOG`} indexes={[musicIdx]} pageData={pageData} /></li>
     <li>Cd Id : <DatabaseValue database_name="music" path={`EPMMNEFADAP[].NNHOBFBCIIJ`} indexes={[musicIdx]} pageData={pageData} /></li>
@@ -135,8 +153,31 @@ const ogImage = Astro.site + getMusicImageUrl({id:musicId, pageData:pageData, ty
 
 <h2>Free musics</h2>
 
-<ul>
+<ul class="markdown-ul">
 {freeMusicList.map(f => <li><FreeMusicLink id={f} pageData={pageData} tooltipType={FreeMusicTooltipType.None} type={FreeMusicLinkType.TextDateId} /></li>)}
 </ul>
+
+<h2>Special Effects</h2>
+
+{
+musicData ? (
+<MusicDirectionExplorer
+  client:load
+  data={musicData}
+  title="One Diva"
+  maxDivas={1}
+  pageData={pageDataFiltered}
+/> ) : ""
+}
+
+{
+musicDataMulti ? (
+<MusicDirectionExplorer
+  client:load
+  data={musicDataMulti}
+  title="Multiple Diva"
+  pageData={pageDataFiltered}
+/> ) : ""
+}
 
 </StarlightPage>

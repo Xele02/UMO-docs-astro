@@ -196,6 +196,7 @@ export const eventSpSchema = z.object({
     comments:z.string().optional(),
     media_banner:z.number().optional(),
     media_title:z.number().optional(),
+    banner:z.number().optional(),
     home_pickup_image:z.number().optional(),
     home_banner_image:z.number().optional(),
     background:z.number().default(-1),

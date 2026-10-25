@@ -1,6 +1,7 @@
 export enum ValkyrieImageType {
     Icon,
-    Portrait
+    Portrait,
+    Deco
 }
 
 export interface ValkyrieImageProps
@@ -26,9 +27,10 @@ export function getValkyrieImageData(props:ValkyrieImageProps) : ValkyrieImageDa
     const formId = props.form ?? 1;
     const imgList = {
         [ValkyrieImageType.Icon]:       "##ID##_##FORM##_icon.png",
-        [ValkyrieImageType.Portrait]:   "##ID##_##FORM##_portrait.png"
+        [ValkyrieImageType.Portrait]:   "##ID##_##FORM##_portrait.png",
+        [ValkyrieImageType.Deco]:   "##IDDECO##.png",
     };
-    const imgName = imgList[type].replace("##ID##", valkId.toString().padStart(2, '0')).replace("##FORM##", formId.toString().padStart(2, '0'));
-    const imgSrc = "/data/images/valkyries/" + imgName;
+    const imgName = imgList[type].replace("##ID##", valkId.toString().padStart(2, '0')).replace("##FORM##", formId.toString().padStart(2, '0')).replace("##IDDECO##", (400000 + valkId).toString());
+    const imgSrc = (props.type == ValkyrieImageType.Deco ? "/data/images/items/deco_valk/" :  "/data/images/valkyries/") + imgName;
     return {imgSrc:imgSrc}
 }

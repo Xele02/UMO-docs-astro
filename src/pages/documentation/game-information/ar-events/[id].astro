@@ -98,7 +98,7 @@ export const MarkerImages:{[k:string]:string[]} = {
 
 <h2>Informations</h2>
 
-<ul>
+<ul class="markdown-ul">
 <li>Start date : <DatabaseValue pageData={pageData} database_name="ar_event" path={`m_eventList[].campaign.startTime`} indexes={[eventIdx]} display_type="date" /></li>
 <li>End date : <DatabaseValue pageData={pageData} database_name="ar_event" path={`m_eventList[].campaign.endTime`} indexes={[eventIdx]} display_type="date" /></li>
 <li>Id : <DatabaseValue pageData={pageData} database_name="ar_event" path={"m_eventList[].campaign.eventId"} indexes={[eventIdx]} /></li>
@@ -117,7 +117,7 @@ export const MarkerImages:{[k:string]:string[]} = {
     return (
 <Fragment>
 <h3>{data.enable == 2 && data.markerId != "AR160060" ? "" : "[Disabled] "}{data.markerId}</h3>
-<ul>
+<ul class="markdown-ul">
 <li>Pattern : <DatabaseValue pageData={pageData} database_name="ar_marker" path={"m_markerList[].pattern"} indexes={[data.no - 1]} /></li>
 <li>Diva/Costume : <DatabaseValue pageData={pageData} database_name="ar_marker" path={"m_markerList[].divaId"} indexes={[data.no - 1]} /> <DivaLink pageData={pageData} divaId={data.divaId} /> / <DatabaseValue pageData={pageData} database_name="ar_marker" path={"m_markerList[].costumeId"} indexes={[data.no - 1]} /> <CostumeLink pageData={pageData} id={data.costumeId} /></li>
 <li>Position : <DatabaseValue pageData={pageData} database_name="ar_marker" path={"m_markerList[].position"} indexes={[data.no - 1]} /></li>

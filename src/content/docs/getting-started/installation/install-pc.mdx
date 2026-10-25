@@ -7,6 +7,7 @@ description: Installation instructions for running the game on PC.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
 ## Requirement
 
@@ -29,9 +30,9 @@ The original game datas. You can download them here:
 5.  Launch Unity Hub and add the Project : Open > Add Project From Disk. Browse to the Unity Directory.  
     ![image](https://github.com/Xele02/UMO/assets/2817631/78e8cfb9-2a10-42b6-8486-08f3ab31e4ce)
 6.  Click on the Unity Project line which was added to launch the editor and load the project. Accept the upgrade version popup if it is displayed.
-    :::tip 
+    <Aside type="tip">
     **Linux user** : You can convert all the movies in advance with the menu UMO > Convert all movies. This use FFMpeg and take a long time.
-    :::
+    </Aside>
 7.  Start the game using the menu UMO > Start Game.  
     ![image](https://github.com/Xele02/UMO/assets/2817631/0bb5d2d4-a51e-45e4-93a5-b64de5543614)
 8.  The game will search game data in Tools/Data or Data directory (default directories when using python script to download from game server).

@@ -179,8 +179,8 @@
       "pickup": false,
       "rewards": [
         {
-          "item_id": 130001,
-          "count": 60,
+          "item_id": 170001,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1203,7 +1203,7 @@
   ],
   "quests": [
     {
-      "desc": "【デイリー】イベントのミッションにチャレンジして楽曲をクレア",
+      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクレア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
@@ -1352,7 +1352,7 @@
       "target_unit_condition_value": 0,
       "target_clear_type": 4,
       "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1150000,
+      "target_clear_condition_value": 1300000,
       "target_clear_count": 1,
       "item_id": 170001,
       "item_count": 400,
@@ -1508,6 +1508,60 @@
       "type": 1,
       "target_music_type": 1,
       "target_music_condition_id": -1,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 6,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 1,
+      "target_clear_count": 5,
+      "item_id": 170001,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「私の彼はパイロット」\nで5回ミッションにチャレンジして楽曲をクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": -1,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 6,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 1,
+      "target_clear_count": 5,
+      "item_id": 170001,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「私の彼はパイロット (Part I)」\nで5回ミッションにチャレンジして楽曲をクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 199,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1690,12 +1744,348 @@
     }
   ],
   "event_music": [
+    {
+      "id": -1,
+      "enabled": 2,
+      "free_music": 199,
+      "music_attr": -1,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "free_music": 200,
+      "music_attr": -1,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "free_music": 201,
+      "music_attr": -1,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "free_music": 202,
+      "music_attr": -1,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "free_music": 203,
+      "music_attr": -1,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 0,
+      "close_at": 0
+    }
   ],
   "missions": [
+    {
+      "id": -1,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -5,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 2,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -6,
+      "target_clear_type": 3,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 4,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -8,
+      "target_clear_type": 22,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 1,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -9,
+      "target_clear_type": 22,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 2,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -10,
+      "target_clear_type": 22,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -13,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 60,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    },
+    {
+      "id": -14,
+      "target_clear_type": 11,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 80,
+      "OOLNFBFBONH": 0,
+      "JAFIPGKNCAA": 0,
+      "JJALDEPKCIJ": 0
+    }
   ],
   "missions_cond": [
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -1,
+      "desc": "楽曲をクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -3,
+      "desc": "フルコンボでクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -20,
+      "desc": "超歌姫モードに入ってクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -4,
+      "desc": "ライフが80％以上かつ\n超歌姫モードに入ってクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -5,
+      "desc": "スコアランクA以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -6,
+      "desc": "スコアランク\nSS以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": 7,
+      "enabled": 2,
+      "mid": -7,
+      "desc": "ライフが80％以上かつ\nスコアランク\nSS以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -8,
+      "desc": "コンボランクB[bcombo]以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -9,
+      "desc": "コンボランクA[acombo]以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -10,
+      "desc": "コンボランクS[scombo]以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": 13,
+      "enabled": 2,
+      "mid": -21,
+      "desc": "ライフを40％以上でクリア",
+      "enemy_center_skill": 0,
+      "enemy_live_skill": 0
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -13,
+      "desc": "ライフが減り続ける中で\nライフを60％以上でクリア",
+      "enemy_center_skill": -1,
+      "enemy_live_skill": -1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "mid": -14,
+      "desc": "ライフが減り続ける中で\nライフを80％以上でクリア",
+      "enemy_center_skill": -1,
+      "enemy_live_skill": -1
+    }
   ],
   "missions_set": [
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -5,
+      "mid2": -6,
+      "mid3": -7,
+      "bns1": 50,
+      "bns2": 60,
+      "bns3": 80
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -6,
+      "mid3": -7,
+      "bns1": 40,
+      "bns2": 60,
+      "bns3": 80
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -1,
+      "mid3": -1,
+      "bns1": 40,
+      "bns2": -1,
+      "bns3": -1
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -1,
+      "mid3": -4,
+      "bns1": -1,
+      "bns2": -1,
+      "bns3": 80
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -9,
+      "mid3": -10,
+      "bns1": 40,
+      "bns2": 60,
+      "bns3": 80
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -8,
+      "mid2": -9,
+      "mid3": -10,
+      "bns1": 50,
+      "bns2": 60,
+      "bns3": 80
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -13,
+      "mid3": -14,
+      "bns1": 40,
+      "bns2": 80,
+      "bns3": 100
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -21,
+      "mid2": -13,
+      "mid3": -14,
+      "bns1": 60,
+      "bns2": 80,
+      "bns3": 100
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -5,
+      "mid3": -3,
+      "bns1": 40,
+      "bns2": 60,
+      "bns3": 100
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -20,
+      "mid3": -4,
+      "bns1": 40,
+      "bns2": 60,
+      "bns3": 80
+    }
   ],
   "FHDCGHEKJLL": [
   ],
@@ -1716,7 +2106,7 @@
     "lucky_disable": -1,
     "decoration_award_coef": -1,
     "decoration_item_id": -1,
-    "gacha_box_event_id": -1,
+    "gacha_box_event_id": 0,
     "event_prologue_achv_item_id": -1,
     "event_epilogue_achv_item_id": -1,
     "new_episode_mver": -1,
@@ -1924,9 +2314,81 @@
     }
   ],
   "players_results":[
+    {"rank":124,"point":1102882},
+    {"rank":428,"point":806763},
+    {"rank":92,"point":1676297},
+    {"rank":1145,"point":552641},
+    {"rank":142,"point":969870},
+    {"rank":39,"point":1800000},
+    {"rank":4231,"point":367051},
+    {"rank":321,"point":814065},
+    {"rank":1217,"point":541314},
+    {"rank":36,"point":1814752},
+    {"rank":3667,"point":382413},
+    {"rank":2003,"point":491416},
+    {"rank":63,"point":1706663},
+    {"rank":2986,"point":411994},
+    {"rank":9,"point":2809642},
+    {"rank":438,"point":806256},
+    {"rank":2922,"point":415331},
+    {"rank":135,"point":1004842},
+    {"rank":1919,"point":495099},
+    {"rank":1922,"point":494851},
+    {"rank":987,"point":600550},
+    {"rank":998,"point":599335},
+    {"rank":1547,"point":507337},
+    {"rank":533,"point":777217},
+    {"rank":2468,"point":440842},
+    {"rank":192,"point":865555},
+    {"rank":2874,"point":419383},
+    {"rank":10481,"point":239105},
+    {"rank":105,"point":1619528},
+    {"rank":433,"point":806507},
+    {"rank":72,"point":1696900},
+    {"rank":2112,"point":479523},
+    {"rank":99,"point":1665399},
+    {"rank":583,"point":718781},
+    {"rank":12897,"point":204142},
+    {"rank":324,"point":813465},
+    {"rank":76,"point":1691418},
+    {"rank":19,"point":1938661},
+    {"rank":967,"point":602236},
+    {"rank":11811,"point":217744},
+    {"rank":50,"point":1732862},
+    {"rank":51,"point":   1732559},
+    {"rank":52,"point":   1730472},
+    {"rank":53,"point":1730270},
+    {"rank":17276,"point":166010},
+    {"rank":45779,"point":59841},
+    {"rank":16180,"point":176974},
+    {"rank":1257,"point":536144},
+    {"rank":67,"point":1702233},
+    {"rank":9744,"point":250769},
+    {"rank":1662,"point":503225},
+    {"rank":23383,"point":129870},
+    {"rank":3684,"point":381892},
+    {"rank":6863,"point":290322},
+    {"rank":32,"point":1843849},
+    {"rank":5100,"point":350441},
+    {"rank":10,"point":2311317},
+    {"rank":27752,"point":107063},
+    {"rank":5384,"point":337089},
+    {"rank":2517,"point":   437273},
+    {"rank":2518,"point":   437269},
+    {"rank":3449,"point":387819},
+    {"rank":2731,"point":426683},
+    {"rank":776,"point":626388},
+    {"rank":18523,"point":156467},
+    {"rank":498,"point":800234},
+    {"rank":24971,"point":122283},
+    {"rank":822,"point":617144},
+    {"rank":100,"point":      1665399},
+    {"rank":500,"point":      800193},
+    {"rank":1000,"point":      599169},
+    {"rank":135757,"point":      0}
   ],
   "status":2,
-  "refs":[
+  "refs":["2018-01-21T07-45-10_954983194100514817_1.jpg"
   ],
   "media_banner":2006,
   "media_title":2006,
@@ -1935,5 +2397,6 @@
   "banner":2006,
   "music_image":2006,
   "background":2006,
-  "sources_url":["https://utamacross.miraheze.org/wiki/Aim_For_It!_Miss_Macross_~The_Great_Infiltration~"]
+  "sources_url":["https://utamacross.miraheze.org/wiki/Aim_For_It!_Miss_Macross_~The_Great_Infiltration~"],
+  "comments":"Bonus event songs are no longer rotated daily. Missions that require combo thresholds now use the song's Combo Rank values for B, A, and S instead of fixed numbers."
 }

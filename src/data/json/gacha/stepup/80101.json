@@ -1,0 +1,36 @@
+[
+    {
+        "id":801010,
+        "productType":-1,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "stepup_lot_8_0101" ],
+        "name":"---",
+        "original_name":"---",
+        "closed_at":0,
+        "label":8010101,
+        "price_by_currency":{ "1001": -1 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":80101,
+            "name":"",
+            "feature":[],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":""
+        },
+        "status":2,
+        "home_banner_image":80101,
+        "home_pickup_image":80101,
+        "pickup_image":80101,
+        "product_image":80101,
+        "title_image":80101,
+        "step_image":101,
+        "refs":["https://www.youtube.com/watch?v=a64hwLBAJlU", "https://www.youtube.com/watch?v=iDJoHqRqNSc", "https://www.youtube.com/watch?v=FYQ2M3MeIYI", "https://www.youtube.com/watch?v=ihvpOtWjV6o"],
+        "comments":""
+    }
+]

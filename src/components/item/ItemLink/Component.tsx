@@ -15,6 +15,10 @@ import EventTicketLink from "@components/eventticket/EventTicketLink/Component";
 import EventGachaTicketLink from "@components/eventgachaticket/EventGachaTicketLink/Component";
 import EpisodeItemLink from "@components/episodeitem/EpisodeItemLink/Component";
 import { SnsTalkLink } from "@components/sns/SnsTalkLink";
+import { CostumeLink } from "@components/costume/CostumeLink/Component";
+import MvTicketLink from "@components/mvticket/MvTicketLink/Component";
+import PresentItemLink from "@components/presentitem/PresentItemLink/Component";
+import RaidItemLink from "@components/raiditem/RaidItemLink/Component";
     
 export default function ItemLink(props:ItemLinkCompProps)
 {
@@ -35,6 +39,8 @@ export default function ItemLink(props:ItemLinkCompProps)
                 return <SceneItemLink {...newProps} />
             else
                 return <><SceneItemLink {...newProps} /><SceneLink {...newProps} /></>
+        case 5: // costume
+            return <CostumeLink {...newProps}  />
         case 7: // GrowItem
             return <GrowItemLink {...newProps} />
         case 8:
@@ -51,12 +57,18 @@ export default function ItemLink(props:ItemLinkCompProps)
             return <SnsTalkLink talkId={innerId} {...props} />
         case 15:
             return <EnergyItemLink {...newProps} />
+        case 16:
+            return <MvTicketLink {...newProps} />
         case 17:
             return <MedalLink {...newProps} />
         case 19:
             return <EventGachaTicketLink {...newProps} />
+        case 20:
+            return <PresentItemLink {...newProps} />
         case 21:
             return <SpItemLink {...newProps} />
+        case 36:
+            return <RaidItemLink {...newProps} />
     }
     return id.toString();
 };

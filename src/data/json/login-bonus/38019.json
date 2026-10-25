@@ -1,0 +1,31 @@
+{
+  "id": 38019,
+  "name": {
+    "jp": "Gamurin birthday"
+  },
+  "description": {
+    "jp": "Gamurin birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1516114800,
+  "closed_at": 1516201199,
+  "inventory_message": {
+    "jp": "__ガムリンのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-01-16T15-14-31_953284335578132485_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 768,
+  "bg_id": "713"
+}

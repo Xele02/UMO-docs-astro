@@ -39183,5 +39183,458 @@
     "event_prologue_achv_key": "event_prologue_achv_m0_d2_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m0_d2_20",
     "total_reward_feature_option": "vc,scene_4,limitover"
-  }
+  },
+  "rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":170012,
+          "number":6000
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":170012,
+          "number":4000
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":170012,
+          "number":2500
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":170012,
+          "number":1500
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":170012,
+          "number":1000
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":170012,
+          "number":500
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[]
+    }
+  ],
+  "song_rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":60
+        },
+        {
+          "item_id":130003,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":90366,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":2
+        },
+        {
+          "item_id":41407,
+          "number":10
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":60
+        },
+        {
+          "item_id":130003,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":2
+        },
+        {
+          "item_id":41407,
+          "number":7
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":40
+        },
+        {
+          "item_id":130003,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":2
+        },
+        {
+          "item_id":41407,
+          "number":6
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":40
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":41407,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":25
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":41407,
+          "number":4
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":25
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":41407,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":15
+        },
+        {
+          "item_id":130003,
+          "number":5
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":1
+        },
+        {
+          "item_id":41407,
+          "number":2
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":41407,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":5
+        },
+        {
+          "item_id":130005,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "players_results":[
+    {"rank":13, "point":5000035},
+    {"rank":1534, "point":2086889},
+    {"rank":533, "point":2727786},
+    {"rank":1676, "point":2020466},
+    {"rank":62, "point":3929599},
+    {"rank":171, "point":3380796},
+    {"rank":60904, "point":14680},
+    {"rank":2, "point":10489581},
+    {"rank":1025, "point":2416152},
+    {"rank":3480, "point":1532351},
+    {"rank":147, "point":3480856},
+    {"rank":427, "point":2830555},
+    {"rank":207, "point":3237711},
+    {"rank":6599, "point":1183043},
+    {"rank":3958, "point":1462916},
+    {"rank":145, "point":3494435},
+    {"rank":5217, "point":1312183},
+    {"rank":1611, "point":2052799},
+    {"rank":3794, "point":1486520},
+    {"rank":6075, "point":1221481},
+    {"rank":19370, "point":505843},
+    {"rank":13377, "point":743267},
+    {"rank":575, "point":2694148},
+    {"rank":1609, "point":2053492},
+    {"rank":9322, "point":1051002},
+    {"rank":4876, "point":1361018},
+    {"rank":21588, "point":441359},
+    {"rank":8932, "point":1094024},
+    {"rank":1210, "point":2253186},
+    {"rank":21747, "point":437637},
+    {"rank":5639, "point":1263651},
+    {"rank":6319, "point":1200130},
+    {"rank":3743, "point":1495051},
+    {"rank":1349, "point":2162595},
+    {"rank":2617, "point":1715651},
+    {"rank":411, "point":2867031},
+    {"rank":17300, "point":573952},
+    {"rank":25849, "point":349091},
+    {"rank":8, "point":5806766},
+    {"rank":5329, "point":1298949},
+    {"rank":1009, "point":2432474},
+
+    {"rank":1000, "point":   2437286},
+    {"rank":3841, "point":    1479688},
+    {"rank":3842, "point":    1479135},
+    {"rank":3843, "point":    1479033}
+  ],
+  "players_song_results":[
+    {"rank":60, "point":8284080},
+    {"rank":2268, "point":5050963},
+    {"rank":138, "point":7619821},
+    {"rank":4, "point":9826219},
+    {"rank":865, "point":6040861},
+    {"rank":732, "point":6175380},
+    {"rank":96, "point":8071094},
+    {"rank":54630, "point":41},
+    {"rank":1821, "point":5282774},
+    {"rank":3, "point":9954156},
+    {"rank":20, "point":8987450},
+    {"rank":6215, "point":4098958},
+    {"rank":78, "point":8164829},
+    {"rank":198, "point":7258802},
+    {"rank":4514, "point":4400166},
+    {"rank":154, "point":7485827},
+    {"rank":400, "point":6725403},
+    {"rank":76, "point":8180469},
+    {"rank":183, "point":7319887},
+    {"rank":7455, "point":3921427},
+    {"rank":477, "point":6574798},
+    {"rank":704, "point":6203478},
+    {"rank":1151, "point":5743571},
+    {"rank":193, "point":7292945},
+    {"rank":961, "point":5950986},
+    {"rank":2622, "point":4904794},
+    {"rank":58, "point":8292134},
+    {"rank":109, "point":7913504},
+    {"rank":39, "point":8506897},
+    {"rank":8568, "point":3801603},
+    {"rank":51, "point":8322827},
+    {"rank":1041, "point":5868881},
+    {"rank":14018, "point":3292874},
+    {"rank":1053, "point":5854982},
+    {"rank":182, "point":7321922},
+    {"rank":2316, "point":5028612},
+    {"rank":6663, "point":4031694},
+    {"rank":2151, "point":5104953},
+    {"rank":395, "point":6736729},
+    {"rank":508, "point":6516897},
+    {"rank":26945, "point":2240305},
+    {"rank":3554, "point":4617703},
+    {"rank":11966, "point":3471715},
+    {"rank":2098, "point":5135287},
+    {"rank":241, "point":7094319},
+    {"rank":247, "point":7083847},
+
+    {"rank":100, "point":   8042874},
+    {"rank":500, "point":   6522140},
+    {"rank":1000, "point":   5912286},
+    {"rank":137, "point":   7622678},
+    {"rank":138, "point":   7619821},
+    {"rank":3924, "point":  4531006},
+    {"rank":3925, "point":  4530714},
+    {"rank":3926, "point":  4530561}
+  ],
+  "refs":[
+  ],
+  "status":2,
+  "media_banner":3016,
+  "media_title":3016,
+  "home_pickup_image":3016,
+  "home_banner_image":3016,
+  "banner":3016,
+  "music_image":3016,
+  "background":3016,
+  "sources_url":["https://utamacross.miraheze.org/wiki/I_Can%27t_Be_Like_Santa_Claus!"],
+  "comments":"Challenging EX-ranked rivals will alter the stats of players' units resulting with a 30% decrease in Charm and 30% increase in Voice."
 }

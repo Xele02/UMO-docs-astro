@@ -1,0 +1,80 @@
+{
+    "SAKASHO_CURRENT_DATE_TIME": 1762086784,
+    "SAKASHO_CURRENT_MASTER_REVISION": 5,
+    "name": "---",
+    "original_name": "---",
+    "steps": [
+        {
+            "step_index":0,
+            "lots":{
+                "lot_0_normal":{
+                    "count":10,
+                    "items": [
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 349
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 85
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 193
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 313
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 325
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 457
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 853
+                        }
+                    ],
+                    "probability_per_group_key": {
+                    }
+                }
+            }
+        },
+        {
+            "step_index":1,
+            "lots":{
+                "lot_1_normal":{
+                    "count":10,
+                    "items": [],
+                    "probability_per_group_key": {
+                    }
+                }
+            }
+        }
+    ]
+}

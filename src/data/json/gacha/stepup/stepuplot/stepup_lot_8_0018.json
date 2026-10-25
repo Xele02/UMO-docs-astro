@@ -1,0 +1,52 @@
+{
+    "SAKASHO_CURRENT_DATE_TIME": 1762086784,
+    "SAKASHO_CURRENT_MASTER_REVISION": 5,
+    "name": "---",
+    "original_name": "---",
+    "steps": [
+        {
+            "step_index":0,
+            "lots":{
+                "lot_0_normal":{
+                    "count":10,
+                    "items": [],
+                    "probability_per_group_key": {
+                    }
+                }
+            }
+        },
+        {
+            "step_index":1,
+            "lots":{
+                "lot_1_normal":{
+                    "count":10,
+                    "items": [],
+                    "probability_per_group_key": {
+                    }
+                }
+            }
+        },
+        {
+            "step_index":2,
+            "lots":{
+                "lot_2_normal":{
+                    "count":10,
+                    "items": [],
+                    "probability_per_group_key": {
+                    }
+                }
+            }
+        },
+        {
+            "step_index":3,
+            "lots":{
+                "lot_3_normal":{
+                    "count":10,
+                    "items": [],
+                    "probability_per_group_key": {
+                    }
+                }
+            }
+        }
+    ]
+}

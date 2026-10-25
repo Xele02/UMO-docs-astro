@@ -1,17 +1,17 @@
 {
   "settings": {
     "id": 2020,
-    "name": "【復刻】飛べ！超時空要塞マクロス",
+    "name": "旅立つ君へ ～愛は流れる～",
     "ranking_name": "",
     "name_for_api": "mission_ranking_2020",
-    "desc": "好みの楽曲でミッションをクリアしよう！",
-    "ranking_start": 1560060000,
-    "ranking_end": 1560599999,
-    "EHHFFKAFOMC": 1560599999,
-    "ranking_end2": 1560603600,
-    "reward_start": 1560607200,
-    "reward_end": 1561215599,
-    "reward_end2": 1561215599,
+    "desc": "---",
+    "ranking_start": 1552111200,
+    "ranking_end": 1552823999,
+    "EHHFFKAFOMC": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
     "inventory_end_date": 0,
     "ranking_reward_scene": 40121,
     "DPJCFLKFEPN": 40121,
@@ -37,7 +37,7 @@
       2001
     ],
     "songs": [
-      715
+      656
     ],
     "drops": [
       1052
@@ -117,8 +117,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -130,7 +130,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41052,
+          "item_id": 41615,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -156,7 +156,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 210001,
+          "item_id": 140748,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -195,8 +195,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -260,7 +260,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41052,
+          "item_id": 41615,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -338,8 +338,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -351,7 +351,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41047,
+          "item_id": 41611,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -390,8 +390,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -442,7 +442,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 210001,
+          "item_id": 140749,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -494,8 +494,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -533,7 +533,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41047,
+          "item_id": 41611,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -546,7 +546,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 210001,
+          "item_id": 140750,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -572,7 +572,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 90310,
+          "item_id": 90405,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -676,8 +676,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -715,7 +715,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41047,
+          "item_id": 41611,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -754,7 +754,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41047,
+          "item_id": 41611,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -793,8 +793,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -845,7 +845,7 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 41047,
+          "item_id": 41611,
           "count": 1,
           "reward_id": 0,
           "limit": 0
@@ -884,8 +884,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -936,8 +936,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1053,8 +1053,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1144,8 +1144,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1183,8 +1183,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1196,8 +1196,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1209,47 +1209,8 @@
       "pickup": true,
       "rewards": [
         {
-          "item_id": 170006,
-          "count": 1000,
-          "reward_id": 0,
-          "limit": 0
-        }
-      ]
-    },
-    {
-      "id": 89,
-      "point": 810000,
-      "pickup": true,
-      "rewards": [
-        {
-          "item_id": 170005,
-          "count": 2000,
-          "reward_id": 0,
-          "limit": 0
-        }
-      ]
-    },
-    {
-      "id": 90,
-      "point": 850000,
-      "pickup": true,
-      "rewards": [
-        {
-          "item_id": 170005,
-          "count": 2000,
-          "reward_id": 0,
-          "limit": 0
-        }
-      ]
-    },
-    {
-      "id": 91,
-      "point": 900000,
-      "pickup": true,
-      "rewards": [
-        {
-          "item_id": 170005,
-          "count": 2000,
+          "item_id": 170003,
+          "count": 500,
           "reward_id": 0,
           "limit": 0
         }
@@ -1261,8 +1222,8 @@
       "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 1,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 2,
       "target_music_type": 0,
       "target_music_condition_id": 0,
@@ -1274,241 +1235,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 1200,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 1,
-      "opened_at": 1560060000,
-      "close_at": 1560092399,
+      "order": -1,
+      "opened_at": -1,
+      "close_at": -1,
       "is_limited": false
     },
     {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 2,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 2,
-      "opened_at": 1560092400,
-      "close_at": 1560178799,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 3,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 3,
-      "opened_at": 1560178800,
-      "close_at": 1560265199,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 4,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 4,
-      "opened_at": 1560265200,
-      "close_at": 1560351599,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 5,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 5,
-      "opened_at": 1560351600,
-      "close_at": 1560437999,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 6,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 6,
-      "opened_at": 1560438000,
-      "close_at": 1560524399,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 2,
-      "LMPPENOILPF": 51,
-      "id": 7,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 7,
-      "opened_at": 1560524400,
-      "close_at": 1560610799,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 0,
-      "LMPPENOILPF": 51,
-      "id": 8,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 7,
-      "opened_at": 1560610800,
-      "close_at": 1560697199,
-      "is_limited": false
-    },
-    {
-      "desc": "【デイリー】イベントのミッションに\nチャレンジして楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 0,
-      "LMPPENOILPF": 51,
-      "id": 9,
-      "type": 2,
-      "target_music_type": 0,
-      "target_music_condition_id": 0,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 1,
-      "item_id": 170006,
-      "item_count": 1200,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 7,
-      "opened_at": 1560697200,
-      "close_at": 1560783599,
-      "is_limited": false
-    },
-    {
-      "desc": "イベント楽曲「マクロス」\nでミッションにチャレンジして5回楽曲をクリア",
+      "desc": "イベント楽曲「愛は流れる」\nでミッションにチャレンジして5回楽曲をクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 10,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1517,25 +1262,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 5,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 500,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 8,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nでミッションにチャレンジして10回楽曲をクリア",
+      "desc": "イベント楽曲「愛は流れる」\nでミッションにチャレンジして10回楽曲をクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 11,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1544,25 +1289,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 10,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 500,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 10,
-      "order": 10,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度HARD以上をライフ90％以上残してクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度HARD以上をライフ90％以上残してクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 12,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 3,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1571,25 +1316,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 90,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 500,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 11,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度HARD以上を超歌姫モードに入ってクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度HARD以上を超歌姫モードに入ってクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 13,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 3,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1598,25 +1343,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 0,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 500,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 12,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度HARD以上を生体フォールド波120%以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度HARD以上を生体フォールド波120%以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 14,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 3,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1625,52 +1370,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 120,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 500,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 13,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「AXIA ～ダイスキでダイキライ～」\nでミッションにチャレンジして5回楽曲をクリア",
-      "desc_balloon": "",
-      "enabled": 0,
-      "LMPPENOILPF": 0,
-      "id": 15,
-      "type": 0,
-      "target_music_type": 1,
-      "target_music_condition_id": 224,
-      "target_difficulty_type": 0,
-      "target_unit_type": 0,
-      "target_unit_condition_id": 0,
-      "target_unit_condition_value": 0,
-      "target_clear_type": 6,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "target_clear_count": 5,
-      "item_id": 170006,
-      "item_count": 500,
-      "slt": 0,
-      "slt2": 0,
-      "link_quest_id": 0,
-      "order": 12,
-      "opened_at": 1518361200,
-      "close_at": 1518695999,
-      "is_limited": false
-    },
-    {
-      "desc": "イベント楽曲「マクロス」\nをスコア70万以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nをスコア70万以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 101,
-      "id": 16,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1679,25 +1397,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 700000,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 16,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nをスコア85万以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nをスコア85万以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 103,
-      "id": 17,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1706,25 +1424,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 850000,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 16,
-      "order": 17,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nをスコア100万以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nをスコア100万以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 105,
-      "id": 18,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1733,25 +1451,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1000000,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 17,
-      "order": 18,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nをスコア115万以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nをスコア115万以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 107,
-      "id": 19,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1760,25 +1478,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1150000,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 18,
-      "order": 19,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nをスコア130万以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nをスコア130万以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 109,
-      "id": 20,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1787,25 +1505,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1300000,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 400,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 19,
-      "order": 20,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nをスコア140万以上でクリア",
+      "desc": "イベント楽曲「愛は流れる」\nをスコア140万以上でクリア",
       "desc_balloon": "",
       "enabled": 2,
-      "LMPPENOILPF": 111,
-      "id": 21,
+      "LMPPENOILPF": -1,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 0,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1814,25 +1532,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1400000,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 400,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 20,
-      "order": 21,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度EASY以上をフルコンボでクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度EASY以上をフルコンボでクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 22,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 1,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1841,25 +1559,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 4,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 22,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度NORMAL以上をフルコンボでクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度NORMAL以上をフルコンボでクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 23,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 2,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1868,25 +1586,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 4,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 22,
-      "order": 23,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度HARD以上をフルコンボでクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度HARD以上をフルコンボでクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 24,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 3,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1895,25 +1613,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 4,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 23,
-      "order": 24,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度VERY HARD以上をフルコンボでクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度VERY HARD以上をフルコンボでクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 25,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 4,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1922,25 +1640,25 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 4,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 24,
-      "order": 25,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
     },
     {
-      "desc": "イベント楽曲「マクロス」\nの難易度EXTREMEをフルコンボでクリア",
+      "desc": "イベント楽曲「愛は流れる」\nの難易度EXTREMEをフルコンボでクリア",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 26,
+      "id": -1,
       "type": 1,
       "target_music_type": 1,
-      "target_music_condition_id": 715,
+      "target_music_condition_id": 656,
       "target_difficulty_type": 5,
       "target_unit_type": 0,
       "target_unit_condition_id": 0,
@@ -1949,12 +1667,12 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 4,
       "target_clear_count": 1,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 400,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 25,
-      "order": 26,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
@@ -1964,7 +1682,7 @@
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 27,
+      "id": -1,
       "type": 1,
       "target_music_type": 0,
       "target_music_condition_id": 0,
@@ -1976,12 +1694,12 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 10,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 100,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
-      "order": 27,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
@@ -1991,7 +1709,7 @@
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 28,
+      "id": -1,
       "type": 1,
       "target_music_type": 0,
       "target_music_condition_id": 0,
@@ -2003,12 +1721,12 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 15,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 200,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 27,
-      "order": 28,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
@@ -2018,7 +1736,7 @@
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 29,
+      "id": -1,
       "type": 1,
       "target_music_type": 0,
       "target_music_condition_id": 0,
@@ -2030,12 +1748,12 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 20,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 300,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 28,
-      "order": 29,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
@@ -2045,7 +1763,7 @@
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 30,
+      "id": -1,
       "type": 1,
       "target_music_type": 0,
       "target_music_condition_id": 0,
@@ -2057,12 +1775,12 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 25,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 400,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 29,
-      "order": 30,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
@@ -2072,7 +1790,7 @@
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
-      "id": 31,
+      "id": -1,
       "type": 1,
       "target_music_type": 0,
       "target_music_condition_id": 0,
@@ -2084,12 +1802,12 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 1,
       "target_clear_count": 30,
-      "item_id": 170006,
+      "item_id": 170003,
       "item_count": 700,
       "slt": 0,
       "slt2": 0,
-      "link_quest_id": 30,
-      "order": 31,
+      "link_quest_id": -1,
+      "order": -1,
       "opened_at": 0,
       "close_at": 0,
       "is_limited": false
@@ -2099,7 +1817,7 @@
     {
       "id": 1,
       "enabled": 2,
-      "free_music": 715,
+      "free_music": 656,
       "music_attr": 0,
       "serie_attr": 0,
       "bonus": 10,
@@ -2110,11 +1828,11 @@
       "id": 2,
       "enabled": 2,
       "free_music": 0,
-      "music_attr": 3,
+      "music_attr": 2,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560060000,
-      "close_at": 1560092399
+      "opent_at": 1552111200,
+      "close_at": 1552143599
     },
     {
       "id": 3,
@@ -2123,48 +1841,48 @@
       "music_attr": 1,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560092400,
-      "close_at": 1560178799
+      "opent_at": 1552143600,
+      "close_at": 1552229999
     },
     {
       "id": 4,
       "enabled": 2,
       "free_music": 0,
-      "music_attr": 2,
+      "music_attr": 3,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560178800,
-      "close_at": 1560265199
+      "opent_at": 1552230000,
+      "close_at": 1552316399
     },
     {
       "id": 5,
       "enabled": 2,
       "free_music": 0,
-      "music_attr": 4,
+      "music_attr": 2,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560265200,
-      "close_at": 1560351599
+      "opent_at": 1552316400,
+      "close_at": 1552402799
     },
     {
       "id": 6,
       "enabled": 2,
       "free_music": 0,
-      "music_attr": 3,
+      "music_attr": 1,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560351600,
-      "close_at": 1560437999
+      "opent_at": 1552402800,
+      "close_at": 1552489199
     },
     {
       "id": 7,
       "enabled": 2,
       "free_music": 0,
-      "music_attr": 1,
+      "music_attr": 3,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560438000,
-      "close_at": 1560524399
+      "opent_at": 1552489200,
+      "close_at": 1552575599
     },
     {
       "id": 8,
@@ -2173,362 +1891,110 @@
       "music_attr": 2,
       "serie_attr": 0,
       "bonus": 10,
-      "opent_at": 1560524400,
-      "close_at": 1560599999
+      "opent_at": 1552575600,
+      "close_at": 1552661999
+    },
+    {
+      "id": 9,
+      "enabled": 2,
+      "free_music": 0,
+      "music_attr": 1,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 1552662000,
+      "close_at": 1552748399
+    },
+    {
+      "id": 10,
+      "enabled": 2,
+      "free_music": 0,
+      "music_attr": 3,
+      "serie_attr": 0,
+      "bonus": 10,
+      "opent_at": 1552748400,
+      "close_at": 1552823999
     }
   ],
   "missions": [
-    {
-      "id": 1,
-      "target_clear_type": 1,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 0,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 2,
-      "target_clear_type": 7,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 0,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 3,
-      "target_clear_type": 8,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 0,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 4,
-      "target_clear_type": 8,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 0,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 5,
-      "target_clear_type": 3,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 2,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 6,
-      "target_clear_type": 3,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 4,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 7,
-      "target_clear_type": 3,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 4,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 8,
-      "target_clear_type": 22,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 1,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 9,
-      "target_clear_type": 22,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 2,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 10,
-      "target_clear_type": 22,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 3,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 11,
-      "target_clear_type": 22,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 3,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 12,
-      "target_clear_type": 11,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 60,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 13,
-      "target_clear_type": 11,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 80,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    },
-    {
-      "id": 14,
-      "target_clear_type": 11,
-      "target_clear_condition_id": 0,
-      "target_clear_condition_value": 80,
-      "OOLNFBFBONH": 0,
-      "JAFIPGKNCAA": 0,
-      "JJALDEPKCIJ": 0
-    }
   ],
   "missions_cond": [
     {
-      "id": 1,
+      "id": -30,
       "enabled": 2,
-      "mid": 1,
-      "desc": "楽曲をクリア",
+      "mid": -30,
+      "desc": "ライフが減り続ける中超歌姫モードに突っ入とライフ８０％以上でクレア",
       "enemy_center_skill": 0,
-      "enemy_live_skill": 0
+      "enemy_live_skill": -1
     },
     {
-      "id": 2,
+      "id": -31,
       "enabled": 2,
-      "mid": 2,
-      "desc": "歌姫モードに入ってクリア",
+      "mid": -31,
+      "desc": "ライフが減り続ける中コンボランクS以上でクレア",
       "enemy_center_skill": 0,
-      "enemy_live_skill": 0
+      "enemy_live_skill": -1
     },
     {
-      "id": 3,
+      "id": -32,
       "enabled": 2,
-      "mid": 3,
-      "desc": "超歌姫モードに入ってクリア",
+      "mid": -32,
+      "desc": "ライフが減り続ける中超歌姫モードに突っ入とスコラランクSSでクレア",
       "enemy_center_skill": 0,
-      "enemy_live_skill": 0
+      "enemy_live_skill": -1
     },
     {
-      "id": 4,
+      "id": -33,
       "enabled": 2,
-      "mid": 4,
-      "desc": "ダメージ増加が起きる中\n超歌姫モードに入ってクリア",
+      "mid": -33,
+      "desc": "ライフが減り続ける中超歌姫モードに突っ入クレア",
       "enemy_center_skill": 0,
-      "enemy_live_skill": 3
-    },
-    {
-      "id": 5,
-      "enabled": 2,
-      "mid": 5,
-      "desc": "スコアランクAランク以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 6,
-      "enabled": 2,
-      "mid": 6,
-      "desc": "スコアランクSSランク以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 7,
-      "enabled": 2,
-      "mid": 7,
-      "desc": "ダメージ増加が起きる中\nスコアランクSSランク以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 3
-    },
-    {
-      "id": 8,
-      "enabled": 2,
-      "mid": 8,
-      "desc": "コンボランクB[bcombo]以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 9,
-      "enabled": 2,
-      "mid": 9,
-      "desc": "コンボランクA[acombo]以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 10,
-      "enabled": 2,
-      "mid": 10,
-      "desc": "コンボランクS[scombo]以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 11,
-      "enabled": 0,
-      "mid": 11,
-      "desc": "ダメージ増加が起きる中\nコンボランクS[scombo]以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 3
-    },
-    {
-      "id": 12,
-      "enabled": 2,
-      "mid": 12,
-      "desc": "ライフ60％以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 13,
-      "enabled": 2,
-      "mid": 13,
-      "desc": "ライフ80％以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 0
-    },
-    {
-      "id": 14,
-      "enabled": 2,
-      "mid": 14,
-      "desc": "ダメージ増加が起きる中\nライフ80％以上でクリア",
-      "enemy_center_skill": 0,
-      "enemy_live_skill": 3
+      "enemy_live_skill": -1
     }
   ],
   "missions_set": [
     {
-      "id": 1,
+      "id": -1,
       "enabled": 2,
-      "weight": 100,
-      "mid1": 1,
-      "mid2": 3,
-      "mid3": 4,
-      "bns1": 40,
-      "bns2": 60,
-      "bns3": 80
-    },
-    {
-      "id": 2,
-      "enabled": 2,
-      "weight": 100,
-      "mid1": 1,
-      "mid2": 6,
-      "mid3": 7,
-      "bns1": 40,
-      "bns2": 60,
-      "bns3": 100
-    },
-    {
-      "id": 3,
-      "enabled": 2,
-      "weight": 50,
-      "mid1": 1,
-      "mid2": 9,
-      "mid3": 10,
-      "bns1": 40,
-      "bns2": 80,
-      "bns3": 100
-    },
-    {
-      "id": 4,
-      "enabled": 2,
-      "weight": 100,
-      "mid1": 1,
-      "mid2": 13,
-      "mid3": 14,
-      "bns1": 40,
-      "bns2": 60,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -1,
+      "mid3": -30,
+      "bns1": -1,
+      "bns2": -1,
       "bns3": 125
     },
     {
-      "id": 5,
+      "id": -1,
       "enabled": 2,
-      "weight": 50,
-      "mid1": 1,
-      "mid2": 9,
-      "mid3": 11,
-      "bns1": 40,
-      "bns2": 80,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -1,
+      "mid3": -31,
+      "bns1": -1,
+      "bns2": -1,
       "bns3": 120
     },
     {
-      "id": 6,
+      "id": -1,
       "enabled": 2,
-      "weight": 100,
-      "mid1": 2,
-      "mid2": 3,
-      "mid3": 4,
-      "bns1": 50,
-      "bns2": 60,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -1,
+      "mid3": -32,
+      "bns1": -1,
+      "bns2": -1,
+      "bns3": 100
+    },
+    {
+      "id": -1,
+      "enabled": 2,
+      "weight": -1,
+      "mid1": -1,
+      "mid2": -1,
+      "mid3": -33,
+      "bns1": -1,
+      "bns2": -1,
       "bns3": 80
-    },
-    {
-      "id": 7,
-      "enabled": 2,
-      "weight": 100,
-      "mid1": 5,
-      "mid2": 6,
-      "mid3": 7,
-      "bns1": 50,
-      "bns2": 60,
-      "bns3": 100
-    },
-    {
-      "id": 8,
-      "enabled": 2,
-      "weight": 100,
-      "mid1": 12,
-      "mid2": 13,
-      "mid3": 14,
-      "bns1": 50,
-      "bns2": 60,
-      "bns3": 125
-    },
-    {
-      "id": 9,
-      "enabled": 2,
-      "weight": 50,
-      "mid1": 8,
-      "mid2": 9,
-      "mid3": 10,
-      "bns1": 60,
-      "bns2": 80,
-      "bns3": 100
-    },
-    {
-      "id": 10,
-      "enabled": 2,
-      "weight": 50,
-      "mid1": 8,
-      "mid2": 9,
-      "mid3": 11,
-      "bns1": 60,
-      "bns2": 80,
-      "bns3": 120
     }
   ],
   "FHDCGHEKJLL": [
@@ -2576,26 +2042,6 @@
     }
   ],
   "episode_bonus_info": [
-    {
-      "episode_id": 87,
-      "base_bonus": 10,
-      "gacha_ids": []
-    },
-    {
-      "episode_id": 152,
-      "base_bonus": 5,
-      "gacha_ids": []
-    },
-    {
-      "episode_id": 28,
-      "base_bonus": 5,
-      "gacha_ids": []
-    },
-    {
-      "episode_id": 153,
-      "base_bonus": 20,
-      "gacha_ids": []
-    }
   ],
   "ADPFKHEMNBL": [
     {
@@ -2648,8 +2094,8 @@
     {
       "id": 1,
       "open_at": 0,
-      "close_at": 1522249200,
-      "desc": "キャンペーン内容"
+      "close_at": -1,
+      "desc": "---"
     }
   ],
   "int_params": {
@@ -2659,7 +2105,7 @@
     "lucky_disable": 1,
     "decoration_award_coef": 100,
     "decoration_item_id": 190002,
-    "gacha_box_event_id": 8020,
+    "gacha_box_event_id": 8017,
     "event_prologue_achv_item_id": 10001,
     "event_epilogue_achv_item_id": 10001
   },
@@ -2667,5 +2113,17 @@
     "event_prologue_achv_key": "event_prologue_achv_m0_d1_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m0_d1_20",
     "total_reward_feature_option": "vc,scene_3,scene_4"
-  }
+  },
+  "status":2,
+  "refs":[
+  ],
+  "media_banner":2020,
+  "media_title":2020,
+  "home_pickup_image":2020,
+  "home_banner_image":2020,
+  "banner":2020,
+  "music_image":2020,
+  "background":2020,
+  "sources_url":["https://utamacross.miraheze.org/wiki/For_You_Who_Departed_~Love_Drifts_Away~"],
+  "comments":"Selecting level 3 missions will result with the player's life draining over the course of the entire song."
 }

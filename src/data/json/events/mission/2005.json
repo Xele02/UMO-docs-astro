@@ -2414,7 +2414,7 @@
     "lucky_disable": -1,
     "decoration_award_coef": -1,
     "decoration_item_id": -1,
-    "gacha_box_event_id": -1,
+    "gacha_box_event_id": 0,
     "event_prologue_achv_item_id": -1,
     "event_epilogue_achv_item_id": -1,
     "new_episode_mver": -1,
@@ -2718,7 +2718,8 @@
     {"rank":1000,"point":      540782},
     {"rank":861, "point":548883},
     {"rank":21641, "point":103274},
-    {"rank":50345,"point":0}
+    {"rank":255, "point":768619},
+    {"rank":80970,"point":      0}
   ],
   "status":2,
   "refs":["2017-12-09T06-14-00_939377572428660736_1.jpg",
@@ -2736,5 +2737,6 @@
   "banner":2005,
   "music_image":2005,
   "background":2005,
-  "sources_url":["https://utamacross.miraheze.org/wiki/Crossover_LIVE_(FB_Chapter)"]
+  "sources_url":["https://utamacross.miraheze.org/wiki/Crossover_LIVE_(FB_Chapter)"],
+  "comments":"Missions are randomized, but now feature 3 missions of progressively increasing difficulty rather than 3 random selections of missions entirely. Some missions may have tougher enemies appear similarly to previous events. Taking on these missions will result with a +20% boost to the mission bonus on top of its default value. Failing missions no longer penalize players, but instead just denies players from any mission bonuses. Harder missions increases the percent bonus of event points gained. Players may now use any song they have unlocked to complete the mission(s). Daily event may be selected, but are still limited to 3 plays a day. Event-focused songs in the EVENTS tab will give players an extra 10% bonus to the event points gained. The debuting event songs will be featured everyday. The other event-focused song will be cycled daily with the exception of the last day of the event. Extreme difficulty can still only be played with event-focused songs."
 }

@@ -1,109 +1,79 @@
 {
-    "id":38003,
-    "name":"1 000 000 Dld",
-    "description":"1 000 000 Dld",
-    "name_for_apis":"campaign_0001_bg_006",
-    "opened_at":1503327600,
-    "closed_at":1504537199,
-    "reset_at":1503327600,
-    "max_count":7,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 38003,
+  "name": {
+    "jp": "1 000 000 Dld"
+  },
+  "description": {
+    "jp": "1 000 000 Dld"
+  },
+  "type": "campaign",
+  "opened_at": 1503327600,
+  "closed_at": 1504537199,
+  "inventory_message": {
+    "jp": "__100万DL記念のログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"epi_item",
-                    "type":0,
-                    "value":3
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
+          "item_id": 10000,
+          "count": 50
         }
-    ],
-    "status":2,
-    "home_banner_image_":0,
-    "refs":["2017-08-21T15-01-14_899647590672683008_1.jpg", "2017-08-22T03-09-31_899830867391938560_1.jpg"]
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 80003,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2017-08-21T15-01-14_899647590672683008_1.jpg",
+    "2017-08-22T03-09-31_899830867391938560_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "006"
 }

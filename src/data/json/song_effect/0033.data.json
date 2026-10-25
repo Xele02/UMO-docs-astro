@@ -1,0 +1,205 @@
+
+{
+    "m_mikeReplaceTargetList" : [
+    ],
+    "m_stageLightingList"     : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "6",
+            "costumeModelId" : "3",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "7",
+            "costumeModelId" : "4",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "3",
+            "divaId"   : "9",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "4",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_cameraClipList"        : [
+    ],
+    "m_divaClipList"          : [
+    ],
+    "m_stagePrefabList"       : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "6",
+            "costumeModelId" : "3",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "7",
+            "costumeModelId" : "4",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "3",
+            "divaId"   : "9",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "4",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_divaPrefabList"        : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "6",
+            "costumeModelId" : "3",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "7",
+            "costumeModelId" : "4",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "3",
+            "divaId"   : "9",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_voiceChangerList"      : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "6",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "13",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "7",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "13",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "3",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "13",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "4",
+            "divaId"   : "6",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "28",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "5",
+            "divaId"   : "7",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "28",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "6",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "28",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "7",
+            "divaId"   : "6",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "55",
+            "pilotId"        : "30",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_movieList"             : [
+    ],
+    "m_stageChangerList"      : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "6",
+            "costumeModelId" : "3",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "7",
+            "costumeModelId" : "4",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_startOffsetSec"        : "1",
+    "m_psylliumOverride"      : "False",
+    "m_psylliumColor"         : "FFFFFFFF",
+    "m_mikeStandOffsetRate"   : "1"
+}

@@ -1410,9 +1410,11 @@
     {"rank":5419, "point":100285},
     {"rank":290, "point":375285},
     {"rank":407, "point":364396},
+    {"rank":98, "point":719228},
     {"rank":100, "point":    718066},
     {"rank":500, "point":    357373},
-    {"rank":1000, "point":    295354}
+    {"rank":1000, "point":    295354},
+    {"rank":159220, "point":    0}
   ],
   "status":2,
   "media_banner":1003,

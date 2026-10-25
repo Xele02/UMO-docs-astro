@@ -1450,7 +1450,8 @@
     {"rank":1140,"point":370570},
     {"rank":100, "point":   853775},
     {"rank":500, "point":   466100},
-    {"rank":1000, "point":    398795}
+    {"rank":1000, "point":    398795},
+    {"rank":234735, "point":    0}
   ],
   "status":2,
   "media_banner":1002,

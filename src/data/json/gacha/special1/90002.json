@@ -1,0 +1,35 @@
+[
+    {
+        "id":900020,
+        "productType":2,
+        "buy_limit":1,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_9_0002_0_rare4only" ],
+        "name":"---",
+        "original_name":"---",
+        "closed_at":0,
+        "label":9000201,
+        "price_by_currency":{ "1001": -1 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":90002,
+            "name":"",
+            "feature":[],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":""
+        },
+        "status":2,
+        "home_banner_image":90002,
+        "home_pickup_image":90002,
+        "pickup_image":90002,
+        "product_image":90002,
+        "title_image":90002,
+        "refs":[
+        ]
+    }
+]

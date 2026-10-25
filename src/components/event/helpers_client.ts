@@ -8,7 +8,7 @@ import { pageDataFreeMusicsFilterListSpec } from '@components/music/FreeMusicsFi
 import type { DeepKeyOf } from "@components/helpers_client"
 
 
-export const eventDatabases = ["event_scores", "event_collections", "event_quests", "event_battles", "event_missions", "event_sps", "event_april_fools", "event_box_gachas", "event_present_campaigns"] as const;
+export const eventDatabases = ["event_scores", "event_collections", "event_quests", "event_battles", "event_missions", "event_sps", "event_april_fools", "event_box_gachas", "event_present_campaigns", "event_raids", "event_raid_lobbys"] as const;
 export type EventDatabases = typeof eventDatabases[number];
 
 
@@ -85,6 +85,7 @@ export type EventRankingRewardsProps<T extends EventDatabases> = {
     pageData:PageDataEventRankingRewards & PageDataDatabase<[T]>,
     eventIdx:number
     display_type:string
+    data_name:"rewards"|"song_rewards"
 }
 
 export type EventMissionsType = {

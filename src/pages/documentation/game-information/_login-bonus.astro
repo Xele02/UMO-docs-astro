@@ -1,4 +1,5 @@
 ---
+import DatabaseValue from "@components/database/DatabaseValue/Component.astro";
 import TranslatedString from "@components/language/TranslatedString/Component";
 import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
 import { getUrl } from "@components/route_helpers_client";
@@ -19,13 +20,13 @@ const type = [
     {name:"return",title:"Return"},
 ];
 
-const typeData = type.map(c => ({...c, data:pageData.database.login_bonuses.filter(d => d.name_for_apis.startsWith(c.name)).sort((a, b) => a.id - b.id)})).filter(d => d.data.length && d.data.length > 0)
+const typeData = type.map(c => ({...c, data:pageData.database.login_bonuses.map((d, idx) => { return {...d, "idx":idx}}).filter(d => d.type == c.name).sort((a, b) => a.id - b.id)})).filter(d => d.data.length && d.data.length > 0)
 
 ---
 
 <p>Login bonuses are gift given once a day when connecting. Users get one type of item each day. There is multiple categories :</p>
 
-<ul>
+<ul class="markdown-ul">
     <li>Regular : The standard daily bonus.</li>
     <li>Continue : No idea</li>
     <li>Comeback 1 : Bonus when the user return after 28 days not playing.</li>
@@ -38,5 +39,5 @@ const typeData = type.map(c => ({...c, data:pageData.database.login_bonuses.filt
 
 {typeData.map(d => (<Fragment>
     <h2>{d.title}</h2>
-    {d.data.map(c => <div><a href={getUrl("login-bonus", c.id, pageData)}>{c.id} - <TranslatedString bank="string_literals" id={c.name} language="jp" pageData={pageData} /></a></div>)}
+    {d.data.map(c => <div><DatabaseValue database_name="login_bonuses" path=`[].opened_at` indexes={[c.idx]} display_type="datefull" pageData={pageData} />-<DatabaseValue database_name="login_bonuses" path=`[].closed_at` indexes={[c.idx]} display_type="datefull" pageData={pageData} /> <a href={getUrl("login-bonus", c.id, pageData)}>{c.id} - <TranslatedString bank="string_literals" id={c.name} language="jp" pageData={pageData} /></a></div>)}
 </Fragment>))}

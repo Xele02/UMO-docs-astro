@@ -190,5 +190,6 @@
     "media_banner":4001,
     "refs":["2017-08-05T06-07-50_893715149193846784_1.jpg", "2017-08-06T14-41-39_894206842804477953_1.jpg"],
     "home_banner_image":4001,
-    "home_pickup_image":4001
+    "home_pickup_image":4001,
+    "banner":4001
 }

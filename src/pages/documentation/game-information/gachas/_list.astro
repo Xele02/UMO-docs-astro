@@ -1,9 +1,13 @@
 ---
 import { gachaList } from "@components/database/helpers_client";
+import DateDisplay from "@components/date/DateDisplay";
 import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
 import { getUrl } from "@components/route_helpers_client";
-import type { CollectionKey } from "astro:content";
-import { getCollection } from "astro:content";
+import type { TocItem } from "@components/TocAnchor_helpers_client";
+import type { GachaSchema } from "@data/json/gacha/gacha_schemas";
+import type { LiveDataEntry } from "astro";
+import type { LiveContentConfig } from "astro:content";
+import { getLiveCollection } from "astro:content";
 
 
 
@@ -11,11 +15,33 @@ const pageData = await new PageDataBuilder().addLanguageData(["string_literals"]
     .then(b => b.build());
 
 const ids = (await Promise.all(gachaList.map(async c => {
-    const gachas = await getCollection(("gacha_"+c) as CollectionKey);
-    return gachas;
-}))).flat(1).sort((a, b) => parseInt(a.id)-parseInt(b.id));
+    const gachas = await getLiveCollection(("gacha_"+c) as keyof LiveContentConfig['collections']);
+    if(!gachas.entries)
+        return [];
+    return gachas.entries.sort((a, b) => parseInt(a.id)-parseInt(b.id));
+})));
 
 ---
-<ul>
-{ids.map(c => <li><a href={getUrl("gacha", parseInt(c.id), {})}>{c.id} - {c.data[0].description.original_name.startsWith("UMO") ? pageData.language.string_literals.jp[c.data[0].description.name] : c.data[0].description.original_name}</a></li>)}
-</ul>
+{ids.map((g, idx) => (
+    <h2>{gachaList[idx]}</h2>
+    <section class="row not-content">
+    {g.map(c => (
+        <article class="col col--3 margin-bottom--lg" style={{marginTop:'0px'}}>
+        <a href={getUrl("gacha", parseInt(c.id), {})}>
+        {
+            c.data.json_data?.[0]?.media_banner 
+                ? <img src={"/data/images/gachas/media_banner/"+c.data.json_data?.[0]?.media_banner +".jpg"} />
+                : c.data.json_data?.[0]?.media_title 
+                    ? <img src={"/data/images/media_titles/gachas/"+c.data.json_data?.[0]?.media_title +".jpg"} />
+                    : c.data.json_data?.[0]?.home_banner_image 
+                        ? <img src={"/data/images/home_banners/gachas/"+c.data.json_data?.[0].home_banner_image+".png"} /> 
+                        : ""
+        }
+        {c.data.json_data[0].opened_at > 0 ? <DateDisplay date={c.data.json_data[0].opened_at} client:load /> : ""} - {c.data.json_data[0].closed_at > 0 ? <DateDisplay date={c.data.json_data[0].closed_at} client:load /> : "" } - 
+        {c.id} - {c.data.json_data[0].description.original_name.startsWith("UMO") ? pageData.language.string_literals.jp[c.data.json_data[0].description.name] : c.data.json_data[0].description.original_name}</a>
+        </article>
+    ))
+    }
+    </section>
+    ))
+}

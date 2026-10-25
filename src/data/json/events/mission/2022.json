@@ -2643,5 +2643,17 @@
     "event_prologue_achv_key": "event_prologue_achv_m1_d1_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m1_d1_20",
     "total_reward_feature_option": "vc,scene_3,scene_4"
-  }
+  },
+  "status":2,
+  "refs":[
+  ],
+  "media_banner":2022,
+  "media_title":2022,
+  "home_pickup_image":2022,
+  "home_banner_image":2022,
+  "banner":2022,
+  "music_image":2022,
+  "background":2022,
+  "sources_url":["https://utamacross.miraheze.org/wiki/Elixir_Of_Temptation#tabber-Event_Rerun"],
+  "comments":"Selecting level 3 missions may result with increased difficulty during the Valkyrie Mode portion of songs due to the input timing criteria being much more strict."
 }

@@ -1,4 +1,4 @@
-import { Tooltip } from 'primereact/tooltip';
+//import { Tooltip } from 'primereact/tooltip';
 import type { TooltipEvent } from 'primereact/tooltip/tooltipoptions';
 import { useState, useEffect } from "react";
 import type { DOMStringMapTooltip } from './types';
@@ -63,7 +63,8 @@ export const UniqueTooltip = ({pageData}:{pageData?:any}) =>
         setTooltipTarget(data.target.dataset);
     }
 
-    return <><Tooltip key={tv} target=".tooltipTarget" onBeforeShow={onBeforeShow}><TooltipContent targetDataset={toolTipTarget} /></Tooltip></>
+    //return <><Tooltip key={tv} target=".tooltipTarget" onBeforeShow={onBeforeShow}><TooltipContent targetDataset={toolTipTarget} /></Tooltip></>
+    return <></>
 
 }
 

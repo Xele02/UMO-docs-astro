@@ -2784,5 +2784,17 @@
     "event_prologue_achv_key": "event_prologue_achv_m0_d1_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m0_d1_20",
     "total_reward_feature_option": "vc,scene_3,scene_4"
-  }
+  },
+  "status":2,
+  "refs":[
+  ],
+  "media_banner":2021,
+  "media_title":2021,
+  "home_pickup_image":2021,
+  "home_banner_image":2021,
+  "banner":2021,
+  "music_image":2021,
+  "background":2021,
+  "sources_url":["https://utamacross.miraheze.org/wiki/Wishes_That_Shine_~Let%27s_Meet_Again~"],
+  "comments":"Selecting level 3 missions may result with increased difficulty during the Valkyrie Mode portion of songs due to the input timing criteria being much more strict."
 }

@@ -1,33 +1,32 @@
 {
-    "id":38013,
-    "name":"Messer birthday",
-    "description":"Messer birthday",
-    "name_for_apis":"campaign_0001_bg_709",
-    "opened_at":1513177200,
-    "closed_at":1513263599,
-    "reset_at":1513177200,
-    "max_count":1,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 38013,
+  "name": {
+    "jp": "Messer birthday"
+  },
+  "description": {
+    "jp": "Messer birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1513177200,
+  "closed_at": 1513263599,
+  "inventory_message": {
+    "jp": "__メッサーのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":25,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
+          "item_id": 10000,
+          "count": 25
         }
-    ],
-    "status":2,
-    "home_banner_image":763,
-    "refs":["2017-12-13T15-03-23_940960345148948480_1.jpg",
-        "2017-12-13T15-08-11_940961556359135233_1.jpg"
-    ]
+      ]
+    }
+  ],
+  "refs": [
+    "2017-12-13T15-03-23_940960345148948480_1.jpg",
+    "2017-12-13T15-08-11_940961556359135233_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 763,
+  "bg_id": "709"
 }

@@ -272,7 +272,8 @@ export function generateFiles()
 {
   const dbList = ["scene", "diva", "costume", "valkyrie", "music", "sns", "system", "adventure", "event_story", "ar_event", "ar_marker",
     "event_score_a", "game", "emblem", "grow_item", "sp_item", "uc_item", "vc_item", "compo", "energy_item", "tips", "gacha_ticket", 
-    "episode", "event_weekday", "drop", "medal", "event_item", "event_ticket", "epi_item", "event_gacha_ticket"
+    "episode", "event_weekday", "drop", "medal", "event_item", "event_ticket", "epi_item", "event_gacha_ticket", "mv_ticket", "present_item",
+    "event_raid_item"
   ];
   dbList.map(c => {
     generateDbFile(c);
@@ -293,6 +294,9 @@ export function generateFiles()
     {name:"grow_item", group:"GAPIOFFIFKN"},
     {name:"tips", group:"BGECCLJCLID"},
     {name:"episode", group:"KFHCGBOADLE"},
+    {name:"mv_ticket", group:"MHNDFPBJOGK"},
+    {name:"present_item", group:"JPNGMOOGNIA"},
+    {name:"event_raid_item", group:"AGKBCKADDKJ"},
   ]
 
   const fbSchema = JSON.parse(fs.readFileSync(`${DB_PATH}/schema.json`, "utf8"));

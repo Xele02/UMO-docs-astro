@@ -17,6 +17,7 @@
       "@data/*": ["./src/data/*"],
       "@pages/*": ["./src/pages/*"],
       "@public/*": ["./public/*"]
-    }
+    },
+    "allowImportingTsExtensions":true
   }
 }

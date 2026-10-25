@@ -1,0 +1,11 @@
+---
+import MvTicketLink, { MvTicketTooltipRegister } from "./Component";
+import type { MvTicketLinkCompProps } from "./helpers_client";
+
+export interface Props extends MvTicketLinkCompProps {
+    
+}
+
+---
+<MvTicketTooltipRegister client:load />
+<MvTicketLink {...Astro.props} />

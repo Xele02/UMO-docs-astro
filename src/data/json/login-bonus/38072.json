@@ -1,0 +1,30 @@
+{
+  "id": 38072,
+  "name": {
+    "jp": "Happy White Day"
+  },
+  "description": {
+    "jp": "Happy White Day"
+  },
+  "type": "campaign",
+  "opened_at": 1552489200,
+  "closed_at": 1552575599,
+  "inventory_message": {
+    "jp": "__ホワイトデープレゼント"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2019-03-13T15-09-11_1105848286726897664_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "59"
+}

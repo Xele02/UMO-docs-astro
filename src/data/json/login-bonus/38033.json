@@ -1,0 +1,134 @@
+{
+  "id": 38033,
+  "name": {
+    "jp": "GW Login bonus"
+  },
+  "description": {
+    "jp": "GW Login bonus"
+  },
+  "type": "campaign",
+  "opened_at": 1525014000,
+  "closed_at": 1526828399,
+  "inventory_message": {
+    "jp": "__娘々ＧＷのログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 80002,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 80002,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 80002,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-04-29T15-04-34_990607781790040065_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "62"
+}

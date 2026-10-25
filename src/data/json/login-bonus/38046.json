@@ -1,0 +1,28 @@
+{
+  "id": 38046,
+  "name": {
+    "jp": "Ray birthday"
+  },
+  "description": {
+    "jp": "Ray birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1538233200,
+  "closed_at": 1538319599,
+  "inventory_message": {
+    "jp": "__レイのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2018-09-30T02-37-11_1046227429172293633_1.jpg"],
+  "status": 2,
+  "bg_id": "007"
+}

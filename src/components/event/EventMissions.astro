@@ -14,14 +14,14 @@ const { database, data, pageData, eventIdx } = Astro.props;
 ---
 
 
-<ul>
+<ul class="list-disc">
 {data.sort((a, b) => (a.order) - (b.order )).map((c, idx) => {
-  return (<li><span class="inline_item_image">{c.link_quest_id ? <span class="next_icon">⤷</span> : ""} {c.enabled != 2 ? "[Disabled] ":""}<DatabaseValue database_name={database} path="[].quests[].desc" indexes={[eventIdx, idx]} pageData={pageData} /> <ItemLink id={c.item_id} pageData={pageData} type={ItemLinkType.Image} />x<DatabaseValue database_name={database} path="[].quests[].item_count" indexes={[eventIdx, idx]} pageData={pageData} /></div><br/>
+  return (<li><span class="inline_item_image">{c.link_quest_id ? <span class="next_icon">⤷</span> : ""} {c.enabled != 2 ? "[Disabled] ":""}<DatabaseValue database_name={database} path="[].quests[].desc" indexes={[eventIdx, idx]} pageData={pageData} /> <ItemLink id={c.item_id} pageData={pageData} type={ItemLinkType.Image} />x<DatabaseValue database_name={database} path="[].quests[].item_count" indexes={[eventIdx, idx]} pageData={pageData} /></span><br/>
       {c.opened_at ? <frag>Start : <DatabaseValue database_name={database} path="[].quests[].opened_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></frag>: ""}
       {c.close_at ? <frag>End : <DatabaseValue database_name={database} path="[].quests[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></frag>: ""}
     <details>
     <summary>More...</summary>
-    <ul>
+    <ul class="markdown-ul">
       {c.desc_balloon ? <li>Desc balloon : <DatabaseValue database_name={database} path="[].quests[].desc_balloon" indexes={[eventIdx, idx]} pageData={pageData} /></li> : ""}
       <li>Enabled : <DatabaseValue database_name={database} path="[].quests[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></li>
       <li>LMPPENOILPF : <DatabaseValue database_name={database} path="[].quests[].LMPPENOILPF" indexes={[eventIdx, idx]} pageData={pageData} /></li>

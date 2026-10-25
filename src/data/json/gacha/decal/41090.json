@@ -1,0 +1,73 @@
+[
+    {
+        "id":410900,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_4_1090_0_assured" ],
+        "name":"---",
+        "original_name":"---",
+        "closed_at":0,
+        "label":4109001,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":41090,
+            "name":"",
+            "feature":[229, 230],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":""
+        },
+        "status":2,
+        "home_banner_image":41090,
+        "home_pickup_image":41090,
+        "pickup_image":41090,
+        "product_image":41090,
+        "title_image":41090,
+        "refs":["2018-08-12T15-49-55_1028669920899289090_1.jpg"
+        ]
+    },
+    {
+        "id":410901,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ 
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_0_assured",
+            "normal_lot_4_1090_1_rare4only"
+        ],
+        "name":"",
+        "original_name":"",
+        "closed_at":0,
+        "label":4109002,
+        "price_by_currency":{ "1001": 500 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":41090,
+            "name":"",
+            "feature":[229, 230],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":""
+        },
+        "refs":[],
+        "status":2
+    }
+]

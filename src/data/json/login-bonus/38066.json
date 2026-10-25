@@ -1,0 +1,29 @@
+{
+  "id": 38066,
+  "name": {
+    "jp": "Mirage birthday"
+  },
+  "description": {
+    "jp": "Mirage birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1549810800,
+  "closed_at": 1549897199,
+  "inventory_message": {
+    "jp": "__ミラージュのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-02-10T15-03-51_1094612918358818816_1.jpg"],
+  "status": 2,
+  "home_banner_image": 789,
+  "bg_id": "19"
+}

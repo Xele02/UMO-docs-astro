@@ -1,5 +1,5 @@
 import { databaseEntries, schemaInfos, type DatabaseData, type DatabaseEntries, type FbData, type FbEntries } from "@data/json/database/schema";
-import { getCollection, type CollectionKey } from "astro:content";
+import { getCollection, getLiveCollection, type CollectionKey } from "astro:content";
 import { databaseContentEntries, databaseContentSchema, type DatabaseContentSchema, type DatabaseContentEntries, type DatabaseEntriesAll, type DatabasesContainer, type DatabaseType } from "./helpers_client";
 
 /*function assertNever(x: never): never {
@@ -13,8 +13,11 @@ export async function getDatabaseData(database_name:DatabaseEntriesAll)
 {
     if(databaseContentEntries.includes(database_name as DatabaseContentEntries))
     {
-        const data = await getCollection(database_name as CollectionKey);
-        const parsed = data.map(c => databaseContentSchema[database_name as DatabaseContentEntries].default.parse(c.data));
+        //const data = await getCollection(database_name as CollectionKey);
+        const data = await getLiveCollection(database_name as CollectionKey);
+        const parsed = data.entries?.map(c => databaseContentSchema[database_name as DatabaseContentEntries].default.parse(c.data.json_data));
+        if(!parsed)
+            throw new Error(`Unknown database: ${database_name}`);
         return parsed;
     }
     else if(databaseEntries.includes(database_name as DatabaseEntries))

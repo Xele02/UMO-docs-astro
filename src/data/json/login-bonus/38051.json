@@ -1,0 +1,29 @@
+{
+  "id": 38051,
+  "name": {
+    "jp": "Sheryl birthday"
+  },
+  "description": {
+    "jp": "Sheryl birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1542898800,
+  "closed_at": 1542985199,
+  "inventory_message": {
+    "jp": "__シェリルのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2018-11-22T15-04-11_1065621972808159232_1.jpg"],
+  "status": 2,
+  "home_banner_image": 0,
+  "bg_id": "725"
+}

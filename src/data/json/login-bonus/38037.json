@@ -1,0 +1,31 @@
+{
+  "id": 38037,
+  "name": {
+    "jp": "Reina birthday"
+  },
+  "description": {
+    "jp": "Reina birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1532271600,
+  "closed_at": 1532357999,
+  "inventory_message": {
+    "jp": "__レイナのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-07-22T15-06-12_1021048774427201536_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 777,
+  "bg_id": "722"
+}

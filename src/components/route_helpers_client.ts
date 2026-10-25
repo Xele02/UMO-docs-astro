@@ -1,4 +1,5 @@
 import { getCostumeInfo, pageDataGetCostumeInfoSpec } from "./costume/helpers_client";
+import { getStringValue } from "./helpers_client";
 import { reportError } from "./PageContext";
 import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from "./pagedatabuilder/helpers_client";
 
@@ -10,9 +11,10 @@ function formatSlug(slug:string):string
 
 export const slugTypes = ["diva","costume","valkyrie","music","sns_chara","sns_room","sns_talk","scene","adventure","version"
     , "ar-events" , "title-bg" , "event-score" , "free-music" , "emblem" , "login-bonus" , "growitem" , "vcitem"
-    , "ucitem" , "compo" , "energyitem" , "spitem" , "tips" , "gacha" , "gachaticket" , "episode" , "event-weekday"
+    , "ucitem" , "compo" , "energyitem", "raiditem" , "spitem" , "tips" , "gacha" , "gachaticket" , "episode" , "event-weekday"
      , "event-collection" , "medal", "eventitem", "eventticket", "episodeitem", "items", "event-quest", "event-battle"
-     , "event-mission", "eventgachaticket", "event-sp", "event-april-fool", "event-box-gacha", "event-present-campaign"] as const;
+     , "event-mission", "eventgachaticket", "event-sp", "event-april-fool", "event-box-gacha", "event-present-campaign"
+     , "mvticket", "presentitem", "event-raid", "event-raid-lobby"] as const;
 export type SlugTypes = typeof slugTypes[number];
 
 type SlugIdByType<T extends SlugTypes> = 
@@ -245,6 +247,9 @@ const compoBuilder = new PageDataSpecBuilder()
 const energyitemBuilder = new PageDataSpecBuilder()
     .addLanguage({"master":["jp"]})
     .addArrayFilter("language.master.jp", (_:any, v:string) => v.startsWith("eng_nm_"));
+const raiditemBuilder = new PageDataSpecBuilder()
+    .addLanguage({"master":["jp"]})
+    .addArrayFilter("language.master.jp", (_:any, v:string) => v.startsWith("rd_i_nm_"));
 const spitemBuilder = new PageDataSpecBuilder()
     .addLanguage({"master":["jp"]})
     .addArrayFilter("language.master.jp", (_:any, v:string) => v.startsWith("spitm_nm_"));
@@ -266,6 +271,12 @@ const eventgachaticketBuilder = new PageDataSpecBuilder()
 const episodeitemBuilder = new PageDataSpecBuilder()
     .addLanguage({"master":["jp"]})
     .addArrayFilter("language.master.jp", (_:any, v:string) => v.startsWith("ep_nm_"));
+const mvticketBuilder = new PageDataSpecBuilder()
+    .addLanguage({"master":["jp"]})
+    .addArrayFilter("language.master.jp", (_:any, v:string) => v.startsWith("mvtk_nm_"));
+const presentticketBuilder = new PageDataSpecBuilder()
+    .addLanguage({"master":["jp"]})
+    .addArrayFilter("language.master.jp", (_:any, v:string) => v.startsWith("itp_nm_"));
 
 const snsRoomSlugBuilder = new PageDataSpecBuilder()
     .addDatabaseDeepPick("sns", "NPKPBDIDBBG[].MALFHCHNEFN")
@@ -350,6 +361,12 @@ export const slugSpecBuilder = {
   "event-present-campaign":new PageDataSpecBuilder()
     .addDatabaseDeepPick("event_present_campaigns", "[].settings.id")
     .addDatabaseDeepPick("event_present_campaigns", "[].settings.name"),
+  "event-raid":new PageDataSpecBuilder()
+    .addDatabaseDeepPick("event_raids", "[].settings.id")
+    .addDatabaseDeepPick("event_raids", "[].settings.name"),
+  "event-raid-lobby":new PageDataSpecBuilder()
+    .addDatabaseDeepPick("event_raid_lobbys", "[].settings.id")
+    .addDatabaseDeepPick("event_raid_lobbys", "[].settings.name"),
 
   // Items
   items:new PageDataSpecBuilder().addBuilder(gachaticketBuilder)
@@ -358,19 +375,23 @@ export const slugSpecBuilder = {
     .addBuilder(ucitemBuilder)
     .addBuilder(compoBuilder)
     .addBuilder(energyitemBuilder)
+    .addBuilder(raiditemBuilder)
     .addBuilder(spitemBuilder)
     .addBuilder(sceneBuilder)
     .addBuilder(medalBuilder)
     .addBuilder(eventitemBuilder)
     .addBuilder(eventticketBuilder)
     .addBuilder(eventgachaticketBuilder)
-    .addBuilder(episodeitemBuilder),
+    .addBuilder(episodeitemBuilder)
+    .addBuilder(mvticketBuilder)
+    .addBuilder(presentticketBuilder),
   gachaticket:gachaticketBuilder,
   growitem:growitemBuilder,
   vcitem:vcitemBuilder,
   ucitem:ucitemBuilder,
   compo:compoBuilder,
   energyitem:energyitemBuilder,
+  raiditem:raiditemBuilder,
   spitem:spitemBuilder,
   scene:sceneBuilder,
   medal:medalBuilder,
@@ -378,6 +399,8 @@ export const slugSpecBuilder = {
   eventticket:eventticketBuilder,
   eventgachaticket:eventgachaticketBuilder,
   episodeitem:episodeitemBuilder,
+  mvticket:mvticketBuilder,
+  presentitem:presentticketBuilder,
 } as const satisfies SlugFilters
 export type SlugSpecBuilder = typeof slugSpecBuilder
 
@@ -535,6 +558,16 @@ export function getSlugParamT<T extends SlugCall>(args:T):string
             const ev = pageData.database.event_present_campaigns.find(c => c.settings.id == id);
             return (ev != null && formatSlug(ev.settings.id+"-"+ev.settings.name)) || id.toString();
         }
+        case "event-raid":
+        {
+            const ev = pageData.database.event_raids.find(c => c.settings.id == id);
+            return (ev != null && formatSlug(ev.settings.id+"-"+ev.settings.name)) || id.toString();
+        }
+        case "event-raid-lobby":
+        {
+            const ev = pageData.database.event_raid_lobbys.find(c => c.settings.id == id);
+            return (ev != null && formatSlug(ev.settings.id+"-"+ev.settings.name)) || id.toString();
+        }
         case "event-sp":
         {
             const ev = pageData.database.event_sps.find(c => c.settings.id == id);
@@ -548,7 +581,7 @@ export function getSlugParamT<T extends SlugCall>(args:T):string
         case "login-bonus":
         {
             const loginData = pageData.database.login_bonuses.find(c => c.id == id);
-            const name = pageData.language.string_literals.jp[loginData?.name || ""];
+            const name = getStringValue(loginData?.name || "", pageData);
             return formatSlug(id.toString()+"-"+name);
         }
         case "growitem":
@@ -564,6 +597,7 @@ export function getSlugParamT<T extends SlugCall>(args:T):string
         case "vcitem":
         {
           const vc_idx = pageData.database.vc_item.CDENCMNHNGA.findIndex(c => c.PPFNGGCBJKC == id) || 0;
+            if(vc_idx == -1) return "";
             const name = pageData.database.vc_item.CDENCMNHNGA[vc_idx].OPFGFINHFCE;
             return formatSlug(id.toString()+"-"+name);
         }
@@ -575,6 +609,11 @@ export function getSlugParamT<T extends SlugCall>(args:T):string
         case "energyitem":
         {
             const name = pageData.language.master.jp["eng_nm_"+id.toString().padStart(4, '0')];
+            return formatSlug(id.toString()+"-"+name);
+        }
+        case "raiditem":
+        {
+            const name = pageData.language.master.jp["rd_i_nm_"+id.toString().padStart(4, '0')];
             return formatSlug(id.toString()+"-"+name);
         }
         case "spitem":
@@ -625,6 +664,16 @@ export function getSlugParamT<T extends SlugCall>(args:T):string
         case "episodeitem":
         {
             const name = pageData.language.master.jp["ep_i_nm_"+id.toString().padStart(4, '0')];
+            return formatSlug(id.toString()+"-"+name);
+        }
+        case "mvticket":
+        {
+            const name = pageData.language.master.jp["mvtk_nm_"+id.toString().padStart(4, '0')];
+            return formatSlug(id.toString()+"-"+name);
+        }
+        case "presentitem":
+        {
+            const name = pageData.language.master.jp["itp_nm_"+id.toString().padStart(4, '0')];
             return formatSlug(id.toString()+"-"+name);
         }
         case "event-weekday":
@@ -698,6 +747,10 @@ export function getUrl<T extends SlugTypes>(type:T, id:SlugIdByType<T>, pageData
             return "/documentation/game-information/events/box-gacha/"+getSlugParam(type, id, pageData);
         case "event-present-campaign":
             return "/documentation/game-information/events/present-campaign/"+getSlugParam(type, id, pageData);
+        case "event-raid":
+            return "/documentation/game-information/events/raid/"+getSlugParam(type, id, pageData);
+        case "event-raid-lobby":
+            return "/documentation/game-information/events/raid-lobby/"+getSlugParam(type, id, pageData);
         case "event-sp":
             return "/documentation/game-information/events/sp/"+getSlugParam(type, id, pageData);
         case "emblem":
@@ -712,6 +765,8 @@ export function getUrl<T extends SlugTypes>(type:T, id:SlugIdByType<T>, pageData
             return "/documentation/game-information/items/compos/"+getSlugParam(type, id, pageData);
         case "energyitem":
             return "/documentation/game-information/items/energyitems/"+getSlugParam(type, id, pageData);
+        case "raiditem":
+            return "/documentation/game-information/items/raiditems/"+getSlugParam(type, id, pageData);
         case "spitem":
             return "/documentation/game-information/items/spitems/"+getSlugParam(type, id, pageData);
         case "medal":
@@ -738,6 +793,10 @@ export function getUrl<T extends SlugTypes>(type:T, id:SlugIdByType<T>, pageData
             return "/documentation/game-information/items/eventgachatickets/"+getSlugParam(type, id, pageData);
         case "episodeitem":
             return "/documentation/game-information/items/episodeitems/"+getSlugParam(type, id, pageData);
+        case "mvticket":
+            return "/documentation/game-information/items/mvtickets/"+getSlugParam(type, id, pageData);
+        case "presentitem":
+            return "/documentation/game-information/items/presentitems/"+getSlugParam(type, id, pageData);
         case "items":
             return "";
         default:

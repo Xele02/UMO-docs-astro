@@ -1,33 +1,32 @@
 {
-    "id":38007,
-    "name":"Ray birthday",
-    "description":"Ray birthday",
-    "name_for_apis":"campaign_0001_bg_705",
-    "opened_at":1506697200,
-    "closed_at":1506783599,
-    "reset_at":1506697200,
-    "max_count":1,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 38007,
+  "name": {
+    "jp": "Ray birthday"
+  },
+  "description": {
+    "jp": "Ray birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1506697200,
+  "closed_at": 1506783599,
+  "inventory_message": {
+    "jp": "__レイのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":25,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
+          "item_id": 10000,
+          "count": 25
         }
-    ],
-    "status":2,
-    "home_banner_image":760,
-    "refs":["2017-09-29T15-15-03_913784193137524738_1.jpg",
-        "2017-09-29T17-01-55_913811086960345093_1.jpg"
-    ]
+      ]
+    }
+  ],
+  "refs": [
+    "2017-09-29T15-15-03_913784193137524738_1.jpg",
+    "2017-09-29T17-01-55_913811086960345093_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 760,
+  "bg_id": "705"
 }

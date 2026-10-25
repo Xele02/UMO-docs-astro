@@ -1,0 +1,164 @@
+---
+title: Costume
+sidebar:
+    order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+
+To add a costume in a DLC, fill the Costume part in the DlcPackage file.
+
+![dlc_costume_setup1.png](/data/images/site/dlc_costume_setup1.png)
+
+<Steps>
+1.  Open the costume part
+2.  Check the **Enabled** checkbox
+3.  Add as much as entry in the **Costumes** list as needed.
+4.  For each costume, fille the datas :
+    * **Diva Id** : Select the diva in which to add the costume. New diva can't be added atthe moment, if you want to add a new character, use the diva with the height that match the most.
+    * **Costume Id** : Select a empty costume id which is not used by the game or another dlc. (This will be changed at some point in the future)
+    * **Costume Prism Id** : Select a empty costume prism id of the diva which is not used by the game or another dlc. (This will be changed at some point in the future)
+    * **Costume Name** : Set the name of the costume. Check [How to fill translated string](/create-dlc/#translated-string)
+5.  Create the assets bundles and files needed for the costumes (See below)
+</Steps>
+
+## Required files
+
+You can find here the files required or optional and the bundle setup for each costume. The DlcPackage asset will display the required bundle and files.
+
+<Aside>
+The :Dx inthe filename indicate how to format the number with 0 filling. For example :D3 means at least 3 number, and will result to that : 005, 024, 154 or 1025.
+</Aside>
+
+### dv/cs/``diva_id:D3``\_``costume_prism_id:D3``\_xab
+
+Required, the main costume bundle, containing the costume itself.
+
+* diva\_``diva_id:D3``\_cos\_``costume_prism_id:D3``\_prefab : Required, the costume prefab. At th moment, extract another costume from existing ones to get the skeleton and sample setup.
+  <Aside type="caution">
+  It is important that the skeleton match with the original diva skeleton or it will not work.
+  </Aside>
+* diva\_``diva_id:D3``\_cos\_``costume_prism_id:D3``\_mike_prefab : Optional, a mike prefab to replace the diva/song default one.
+* diva\_``diva_id:D3``\_cos\_``costume_prism_id:D3``\_sp_effect\_``01,02 or 03`` : Optional, some effect (no more info at the moment)
+* diva\_``diva_id:D3``\_cos\_``costume_prism_id:D3``\_wind : Optional, wind effect override (no more info at the moment)
+* diva\_``diva_id:D3``\_``anim_name`` : Optional, animations override. anim_name can be : 
+  * menu_idle_body
+  * menu_idle_face
+  * menu_idle_mouth
+  * result_start_h_body
+  * result_start_h_face
+  * result_start_h_mouth
+  * result_end_loop_h_body
+  * result_end_loop_h_face
+  * result_end_loop_h_mouth
+  * face_exp_normal (override added in UMO)
+  * face_exp_joy (override added in UMO)
+  * face_exp_laugh (override added in UMO)
+  * face_exp_smile (override added in UMO)
+  * face_eye_close (override added in UMO)
+  * mouth_exp_normal (override added in UMO)
+  * mouth_exp_joy (override added in UMO)
+  * mouth_exp_laugh (override added in UMO)
+  * mouth_exp_smile (override added in UMO)
+  * mouth_exp_sorrow (override added in UMO)
+  * mouth_lip_A (override added in UMO)
+  * mouth_lip_I (override added in UMO)
+  * mouth_lip_U (override added in UMO)
+  * mouth_lip_E (override added in UMO)
+  * mouth_lip_O (override added in UMO)
+  * mouth_lip_N (override added in UMO)
+  * mouth_lip_bigA (override added in UMO)
+  * mouth_lip_bigO (override added in UMO)
+
+### dv/bs/``diva_id:D3``\_``costume_prism_id:D3``\_xab
+
+Required, the bones spring suppressor system setup override
+
+* bs\_``diva_id:D3``\_``costume_prism_id:D3``\_suppress\_``suppress_id`` : Optional, a BoneSpringSuppressParam object to change bones setup in some case. suppress_id is between 0 and 29.
+
+### ct/dv/ps/``diva_id:D2``\_``costume_prism_id:D2``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 512x512
+
+* ``diva_id:D2``\_``costume_prism_id:D2``\_base
+* ``diva_id:D2``\_``costume_prism_id:D2``\_mask
+
+Sample : 
+
+![01_01_diva-ps.png](/data/images/costumes/01_01_diva-ps.png)
+
+
+### ct/dv/co/``diva_id:D2``\_``costume_prism_id:D3``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 256x256
+
+* ``diva_id:D2``\_``costume_prism_id:D3``\_base
+* ``diva_id:D2``\_``costume_prism_id:D3``\_mask
+
+Sample : 
+
+![01_001_costume.png](/data/images/costumes/01_001_costume.png)
+
+
+
+### ct/dv/me/01/``diva_id:D2``\_``costume_prism_id:D2``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 128x128
+
+* ``diva_id:D2``\_``costume_prism_id:D2``\_base
+* ``diva_id:D2``\_``costume_prism_id:D2``\_mask
+
+Sample : 
+
+![01_01_diva-s-size.png](/data/images/costumes/01_01_diva-s-size.png)
+
+
+### ct/dv/me/02/``diva_id:D2``\_``costume_prism_id:D2``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 256x256
+
+* ``diva_id:D2``\_``costume_prism_id:D2``\_base
+* ``diva_id:D2``\_``costume_prism_id:D2``\_mask
+
+Sample : 
+
+![01_01_diva-m-size.png](/data/images/costumes/01_01_diva-m-size.png)
+
+### ct/dv/me/03/``diva_id:D2``\_``costume_prism_id:D2``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 512x512
+
+* ``diva_id:D2``\_``costume_prism_id:D2``\_base
+* ``diva_id:D2``\_``costume_prism_id:D2``\_mask
+
+Sample : 
+
+![01_01_diva-l-size.png](/data/images/costumes/01_01_diva-l-size.png)
+
+
+### ct/im/5``costume_id:D4``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 128x128
+
+* 5``costume_id:D4``\_base
+* 5``costume_id:D4``\_mask
+
+Sample : 
+
+![01_01_diva-l-size.png](/data/images/items/costumes/50001.png)
+
+
+### ct/dv/tx/bu/``diva_id:D3``\_``costume_prism_id:D3``.xab
+
+Required, Image used to display costume icon, in [base/mask](http://localhost:4321/create-dlc/#special-texture-format) format. Size 512x512
+
+* ``diva_id:D3``\_``costume_prism_id:D3``\_base
+* ``diva_id:D3``\_``costume_prism_id:D3``\_mask
+
+Sample : 
+
+![001_001_diva-bust.png](/data/images/costumes/001_001_diva-bust.png)
+
+
+

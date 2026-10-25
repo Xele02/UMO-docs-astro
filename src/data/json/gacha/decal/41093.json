@@ -1,0 +1,73 @@
+[
+    {
+        "id":410930,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_4_1093_0_assured" ],
+        "name":"---",
+        "original_name":"---",
+        "closed_at":0,
+        "label":4109301,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":41093,
+            "name":"",
+            "feature":[626, 493],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":"626, 493"
+        },
+        "status":2,
+        "home_banner_image":41093,
+        "home_pickup_image":41093,
+        "pickup_image":41093,
+        "product_image":41093,
+        "title_image":41093,
+        "refs":["2018-08-28T14-54-43_1034454236250038272_1.jpg"
+        ]
+    },
+    {
+        "id":410931,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ 
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_0_assured",
+            "normal_lot_4_1093_1_rare4only"
+        ],
+        "name":"",
+        "original_name":"",
+        "closed_at":0,
+        "label":4109302,
+        "price_by_currency":{ "1001": 500 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":41093,
+            "name":"",
+            "feature":[626, 493],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":"626, 493"
+        },
+        "refs":[],
+        "status":2
+    }
+]

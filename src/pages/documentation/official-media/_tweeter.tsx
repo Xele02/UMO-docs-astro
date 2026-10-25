@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
-import { Paginator, type PaginatorPageChangeEvent } from 'primereact/paginator';
+//import { Paginator, type PaginatorPageChangeEvent } from 'primereact/paginator';
+import { Paginator, type PaginatorPageChangeEvent } from '@components/ui/paginator/paginator'
 import '@styles/tweeter.css';
 import { z } from 'astro/zod';
 

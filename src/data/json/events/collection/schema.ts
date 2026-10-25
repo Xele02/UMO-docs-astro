@@ -157,7 +157,18 @@ export const eventCollectionSchema = z.object({
             number:z.number()
         }))
     })).optional(),
+    song_rewards:z.array(z.object({
+        ranking_threshold:z.number(),
+        rewards:z.array(z.object({
+            item_id:z.number(),
+            number:z.number()
+        }))
+    })).optional(),
     players_results:z.array(z.object({
+        rank:z.number(),
+        point:z.number()
+    })).optional(),
+    players_song_results:z.array(z.object({
         rank:z.number(),
         point:z.number()
     })).optional(),
@@ -327,6 +338,13 @@ export const eventCollectionSchemaPartial = z.object({
         return res;
     }, z.map(z.string(), z.string())).optional(),
     rewards:z.array(z.object({
+        ranking_threshold:z.number().optional(),
+        rewards:z.array(z.object({
+            item_id:z.number().optional(),
+            number:z.number().optional()
+        })).optional()
+    })).optional(),
+    song_rewards:z.array(z.object({
         ranking_threshold:z.number().optional(),
         rewards:z.array(z.object({
             item_id:z.number().optional(),

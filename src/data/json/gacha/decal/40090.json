@@ -1,0 +1,73 @@
+[
+    {
+        "id":400900,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_4_0090_0_assured" ],
+        "name":"ガチャ情報",
+        "original_name":"ガチャ情報",
+        "closed_at":0,
+        "label":4009001,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":40090,
+            "name":"ガチャ情報",
+            "feature":[1525],
+            "original_name":"ガチャ情報",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":"1525"
+        },
+        "status":2,
+        "home_banner_image":40090,
+        "home_pickup_image":40090,
+        "pickup_image":40090,
+        "product_image":40090,
+        "title_image":40090,
+        "refs":["2019-02-09T10-07-52_1094176043437514752_1.jpg"
+        ]
+    },
+    {
+        "id":400901,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ 
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_0_assured",
+            "normal_lot_4_0090_1_rare4only"
+        ],
+        "name":"ガチャ情報",
+        "original_name":"ガチャ情報",
+        "closed_at":0,
+        "label":4009002,
+        "price_by_currency":{ "1001": 500 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":40090,
+            "name":"ガチャ情報",
+            "feature":[],
+            "original_name":"ガチャ情報",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "refs":[],
+        "status":2
+    }
+    
+]

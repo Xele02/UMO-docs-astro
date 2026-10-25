@@ -1,0 +1,11 @@
+---
+import RaidItemLink, { RaidItemTooltipRegister } from "./Component";
+import type { RaidItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends RaidItemLinkCompProps {
+    
+}
+
+---
+<RaidItemTooltipRegister client:load />
+<RaidItemLink {...Astro.props} />

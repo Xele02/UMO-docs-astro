@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import MvTicketsFilterList, { pageDataMvTicketsFilterListSpec } from "@components/mvticket/MvTicketsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataMvTicketsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.mv_ticket.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<MvTicketsFilterList ids={ids} pageData={pageData} hydrate={false} />

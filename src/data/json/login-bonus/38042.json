@@ -1,0 +1,31 @@
+{
+  "id": 38042,
+  "name": {
+    "jp": "Chuck birthday"
+  },
+  "description": {
+    "jp": "Chuck birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1535382000,
+  "closed_at": 1535468399,
+  "inventory_message": {
+    "jp": "__チャックのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-08-27T15-03-33_1034094070564442113_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 781,
+  "bg_id": "004"
+}

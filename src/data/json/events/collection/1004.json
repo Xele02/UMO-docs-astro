@@ -1441,7 +1441,9 @@
     {"rank":5260,"point":157412},
     {"rank":3334,"point":196983},
     {"rank":4256,"point":173436},
-    {"rank":195,"point":665847}
+    {"rank":195,"point":665847},
+    {"rank":360,"point":605978},
+    {"rank":120952, "point":    0}
   ],
   "status":2,
   "media_banner":1004,

@@ -180,12 +180,20 @@ export function resetError()
 }
 
 import type { DatabaseData } from '@data/json/database/schema';
-import type { LoginBonusSchema } from '@data/json/login-bonus/schema';
+import type { LoginBonusSchemaSimple } from '@data/json/login-bonus/schema';
 import type { EventCollectionSchemaPartial } from '@data/json/events/collection/schema';
 import type { EventScoreSchema } from '@data/json/events/score/schema';
+import { z } from 'astro/zod';
 
 export const languages = ["jp", "en", "fr", "zh_Hans", "ko"] as const;
 export type Languages = typeof languages[number];
+export const languageObjZod = z.object({
+  "jp":z.string(),
+  "en":z.string().optional(),
+  "fr":z.string().optional(),
+  "zh_Hans":z.string().optional(),
+  "ko":z.string().optional(),
+})
 
 export type LanguageContainer<T> =
 {
@@ -205,7 +213,7 @@ export type LanguageBanks = {
 
 export type DatabaseDataAll = DatabaseData & {
   event_scores?:EventScoreSchema[],
-  login_bonuses?:LoginBonusSchema[],
+  login_bonuses?:LoginBonusSchemaSimple[],
   event_collections?:EventCollectionSchemaPartial[],
 }
 

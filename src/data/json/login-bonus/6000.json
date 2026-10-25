@@ -1,109 +1,82 @@
 {
-    "id":6000,
-    "name":"UMO_login_6541_name",
-    "description":"UMO_login_6541_desc",
-    "name_for_apis":"start_0001_bg_700",
-    "opened_at":1479999600,
-    "closed_at":32529465420,
-    "reset_at":1479999600,
-    "max_count":7,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 6000,
+  "name": {
+    "bank": "string_literals",
+    "id": "UMO_login_6541_name"
+  },
+  "description": {
+    "bank": "string_literals",
+    "id": "UMO_login_6541_desc"
+  },
+  "type": "start",
+  "opened_at": 1479999600,
+  "closed_at": 32529465420,
+  "inventory_message": {
+    "bank": "string_literals",
+    "id": "UMO_login_6541_prize1_msg"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":100,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":2
-        },
-        {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":3
-        },
-        {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":4
-        },
-        {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":50,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":5
-        },
-        {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":100,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":6
-        },
-        {
-            "inventory_message":"UMO_login_6541_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"scene",
-                    "type":0,
-                    "value":1
-                }
-            ],
-            "required_count":7
+          "item_id": 10000,
+          "count": 50
         }
-    ],
-    "refs":["2017-08-03T12-12-27_893082130741211136_3.jpg"],
-    "status":2,
-    "comments":"Bg redone, still same on 2017-11-06T02-16-43_927359057450561536_1"
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40001,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2017-08-03T12-12-27_893082130741211136_3.jpg"
+  ],
+  "status": 2,
+  "comments": "Bg redone, still same on 2017-11-06T02-16-43_927359057450561536_1",
+  "bg_id": "700"
 }

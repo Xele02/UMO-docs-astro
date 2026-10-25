@@ -135,6 +135,7 @@ const infosTableSettings = [
 
 {eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
 
 <TocAnchor data={findToc(toc, "basic_infos")} />
 
@@ -144,13 +145,13 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "int_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_sps" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "string_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.string_params && eventData.string_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_sps" path="[].string_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
@@ -164,7 +165,7 @@ const infosTableSettings = [
       <td><DatabaseValue database_name="event_sps" path="[].portal_bg[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
       <td><DatabaseValue database_name="event_sps" path="[].portal_bg[].enabled" indexes={[eventIdx, idx]} pageData={pageData} /></td>
       <td><DatabaseValue database_name="event_sps" path="[].portal_bg[].bg_id" indexes={[eventIdx, idx]} pageData={pageData} /><br />
-      {c.bg_id > 0 ? <img src={`/data/images/backgrounds/events/${eventData.settings.id}${c.bg_id.toString().padStart(2, '0')}.jpg`} /> : ""}</td>
+      {c.bg_id > 0 ? <img src={`/data/images/backgrounds/events/${eventData.settings.id}${c.bg_id.toString().padStart(2, '0')}.jpg`} /> : <img src={`/data/images/backgrounds/events/${eventData.settings.id}.jpg`} />}</td>
       <td><DatabaseValue database_name="event_sps" path="[].portal_bg[].group" indexes={[eventIdx, idx]} pageData={pageData} /></td>
       <td><DatabaseValue database_name="event_sps" path="[].portal_bg[].open_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
       <td><DatabaseValue database_name="event_sps" path="[].portal_bg[].close_at" indexes={[eventIdx, idx]} pageData={pageData} display_type="datefull" /></td>
@@ -466,9 +467,12 @@ const infosTableSettings = [
 <Tabs>
 {eventData.media_banner ? <TabItem label={"Media banner"}><img src={"/data/images/event/media_banner/"+eventData.media_banner+".jpg"} /></TabItem> : ""}
 {eventData.media_title ? <TabItem label={"Media title"}><img src={"/data/images/media_titles/events/"+eventData.media_title+".jpg"} /></TabItem> : ""}
+{eventData.banner ? <TabItem label={"Banner"}><img src={"/data/images/event/banner/"+eventData.banner+".png"} /></TabItem> : ""}
 {eventData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
 {eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 {eventData.background && eventData.background > 0 ? <TabItem label="Background"><img src={"/data/images/backgrounds/events/"+eventData.background+".jpg"} /></TabItem> : ""}
+<TabItem label="Quest icon"><img src={"/data/images/quests/icons/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
+<TabItem label="Quest text"><img src={"/data/images/quests/fonts/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
 </Tabs>
 
 {eventData.refs ? (
@@ -480,7 +484,7 @@ const infosTableSettings = [
 
 {eventData.sources_url ? (
 <TocAnchor data={findToc(toc, "sources")} />
-<ul>
+<ul class="markdown-ul">
   {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
 </ul>
 ) : ""}

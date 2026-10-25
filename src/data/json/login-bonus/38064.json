@@ -1,0 +1,73 @@
+{
+  "id": 38064,
+  "name": {
+    "jp": "Macross Plus"
+  },
+  "description": {
+    "jp": "Macross Plus"
+  },
+  "type": "campaign",
+  "opened_at": 1548860400,
+  "closed_at": 1548946799,
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 30
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-01-30T15-01-26_1090626045466689542_1.jpg"],
+  "status": 2,
+  "bg_id": "77"
+}

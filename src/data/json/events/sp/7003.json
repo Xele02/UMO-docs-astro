@@ -1710,7 +1710,7 @@
     {
       "desc": "娘々サービスミッションを10個クリア\n<color=#c8087e>※衣装を獲得済みのため報酬が娘くじ☆抽選券になっています。</color>",
       "desc_balloon": "娘々サービスミッションを\n10個クリア",
-      "enabled": 0,
+      "enabled": 2,
       "LMPPENOILPF": 21,
       "id": 61,
       "type": 1,
@@ -2860,5 +2860,11 @@
   },
   "string_params": {
     "replace_quest_if_have_item": "50130,1,61,62"
-  }
+  },
+  "status":2,
+  "refs":["2018-12-28T16-00-30_1078682108128710656_2.jpg",
+    "2018-12-27T15-13-09_1078307804643975170_1.jpg"],
+  "home_pickup_image":7003,
+  "home_banner_image":7003,
+  "banner":7003
 }

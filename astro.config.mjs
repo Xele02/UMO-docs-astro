@@ -6,8 +6,25 @@ import react from '@astrojs/react';
 import starlightAutoSidebar from 'starlight-auto-sidebar'
 import { generateFiles } from './scripts/generateSchemas'
 import ifDirective from './scripts/integrations/astro-if-directive/register';
+import { unified } from '@astrojs/markdown-remark';
+
+import tailwindcss from '@tailwindcss/vite';
 
 const isProd = import.meta.env.PROD;
+import { visit } from 'unist-util-visit';
+
+function rehypeMarkdownLists() {
+  return (tree) => {
+    visit(tree, 'element', (node) => {
+      if (['ul', 'ol', 'li'].includes(node.tagName)) {
+        node.properties.className = [
+          ...(node.properties.className || []),
+          `markdown-${node.tagName}`,
+        ];
+      }
+    });
+  };
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -25,6 +42,7 @@ export default defineConfig({
             {icon:'translate', label: 'Weblate', href:'https://umo-translate.xele.org/'}
         ],
         customCss: [
+            './src/styles/global.css',
             './src/styles/style.common.css',
             './src/styles/styles.module.css',
         ],
@@ -37,21 +55,29 @@ export default defineConfig({
             },
             {
                 label: 'Getting Started',
-                autogenerate: { directory: 'getting-started' },
+                items:[{autogenerate: { directory: 'getting-started' } }],
             },
             {
                 label: 'Documentation',
-                autogenerate: { directory: 'documentation' },
+                items:[{autogenerate: { directory: 'documentation' } }],
             },
             {
                 label: 'Translation',
-                autogenerate: { directory: 'translation' },
+                items:[{autogenerate: { directory: 'translation' } }],
+            },
+            {
+                label: 'Create Dlc',
+                items:[{autogenerate: { directory: 'create-dlc' } }],
+            },
+            {
+                label: 'Code',
+                items:[{autogenerate: { directory: 'code' } }],
             },
         ],
         components:{
             TableOfContents:'./src/components/UMOTableOfContents.astro',
         },
-		}), 
+        }), 
         react(),
         {
             name: "prebuild schema",
@@ -66,14 +92,28 @@ export default defineConfig({
         ifDirective(),
     ],
     vite: {
-        ssr: {
-            noExternal: isProd?['primereact']:[],
-        },
-        build:{
-            copyPublicDir:false
-        },
-        resolve: {
-            preserveSymlinks: true,
+      ssr: {
+          noExternal: isProd?['primereact']:[],
+      },
+
+      build:{
+          copyPublicDir:false
+      },
+
+      resolve: {
+          preserveSymlinks: true,
+      },
+
+      plugins: [tailwindcss()],
+      server:{
+        watch:{
+            ignored:["**/src/data/json/**/*.json"]
         }
+      }
+    },
+    markdown: {
+        processor: unified({
+        rehypePlugins: [rehypeMarkdownLists],
+        }),
     },
 });

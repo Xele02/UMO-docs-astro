@@ -1,0 +1,134 @@
+{
+  "id": 38017,
+  "name": {
+    "jp": "Tokyo Sky Tree Collab"
+  },
+  "description": {
+    "jp": "Tokyo Sky Tree Collab"
+  },
+  "type": "campaign",
+  "opened_at": 1515423600,
+  "closed_at": 1520953199,
+  "inventory_message": {
+    "jp": "東京スカイツリーコラボ記念ログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 130002,
+          "count": 63
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40784,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40783,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40781,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40784,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40783,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 40781,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-01-08T15-05-55_950383068812001280_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "054"
+}

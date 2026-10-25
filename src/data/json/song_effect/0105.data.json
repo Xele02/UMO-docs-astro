@@ -1,0 +1,25 @@
+
+{
+    "m_mikeReplaceTargetList" : [
+    ],
+    "m_stageLightingList"     : [
+    ],
+    "m_cameraClipList"        : [
+    ],
+    "m_divaClipList"          : [
+    ],
+    "m_stagePrefabList"       : [
+    ],
+    "m_divaPrefabList"        : [
+    ],
+    "m_voiceChangerList"      : [
+    ],
+    "m_movieList"             : [
+    ],
+    "m_stageChangerList"      : [
+    ],
+    "m_startOffsetSec"        : "0",
+    "m_psylliumOverride"      : "False",
+    "m_psylliumColor"         : "FFFFFFFF",
+    "m_mikeStandOffsetRate"   : "1"
+}

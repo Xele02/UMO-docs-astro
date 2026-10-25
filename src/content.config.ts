@@ -76,6 +76,23 @@ export function dbLoader(db_name: string, path:string):Loader
 	schema:data_link_type_schema
 }*/
 
+export function autoSidebarLoader_(): Loader {
+  return {
+	name: 'starlight-auto-sidebar-loader',
+	load: (context) => {
+	  var tmp = glob({
+		base: `src/content/docs`,
+		pattern: `**/_meta.y?(a)ml`,
+	  });
+	  console.log(tmp)
+	  var a = tmp.load(context).then(() => {
+		console.log(context.store.entries());
+	  });
+	  return a;
+	},
+  }
+}
+
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
 	autoSidebar: defineCollection({
@@ -88,12 +105,13 @@ export const collections = {
 	valkyries_db: defineCollection({loader: dbLoader("valkyrie", "CDENCMNHNGA[?PPEGAKEIEGM=='2']"), schema: valkyrieDbSchema.shape.CDENCMNHNGA.element}),
 	music_db: defineCollection({loader: dbLoader("music", "EPMMNEFADAP[?JNCPEGJGHOG!='0']"), schema: musicDbSchema.shape.EPMMNEFADAP.element}),
 	sns_chara_db:defineCollection({loader: dbLoader("sns", "KHCACDIKJLG[?PPEGAKEIEGM=='2']"), schema: snsDbSchema.shape.KHCACDIKJLG.element}),
-	...Object.fromEntries(databaseContentEntries.map((c, idx) => (
-		[c, defineCollection({loader:glob({ pattern: "*.json", base: databaseContentPath[idx] }),schema:z.any()})]
-	))),
-	...Object.fromEntries(gachaList.map((c, _) => (
-		["gacha_"+c, defineCollection({loader:glob({pattern:"*.json", base:"src/data/json/gacha/"+c}), schema:z.any()})]
-	))),
-	gacha_lots:defineCollection({loader:glob({pattern:"**/lot/*.json", base:"src/data/json/gacha/"}), schema:z.any()}),
+	// ...Object.fromEntries(databaseContentEntries.map((c, idx) => (
+	// 	[c, defineCollection({loader:glob({ pattern: "*.json", base: databaseContentPath[idx] }),schema:z.any()})]
+	// ))),
+	// ...Object.fromEntries(gachaList.map((c, _) => (
+	// 	["gacha_"+c, defineCollection({loader:glob({pattern:"*.json", base:"src/data/json/gacha/"+c}), schema:z.any()})]
+	// ))),
+	// gacha_lots:defineCollection({loader:glob({pattern:"**/lot/*.json", base:"src/data/json/gacha/"}), schema:z.any()}),
+	// gacha_stepup_lots:defineCollection({loader:glob({pattern:"**/stepuplot/*.json", base:"src/data/json/gacha/"}), schema:z.any()}),
 	//data_link:defineCollection({loader:data_link_loader})
 };

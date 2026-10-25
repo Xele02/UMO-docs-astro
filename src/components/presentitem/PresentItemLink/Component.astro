@@ -1,0 +1,11 @@
+---
+import PresentItemLink, { PresentItemTooltipRegister } from "./Component";
+import type { PresentItemLinkCompProps } from "./helpers_client";
+
+export interface Props extends PresentItemLinkCompProps {
+    
+}
+
+---
+<PresentItemTooltipRegister client:load />
+<PresentItemLink {...Astro.props} />

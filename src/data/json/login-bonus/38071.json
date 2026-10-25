@@ -1,0 +1,31 @@
+{
+  "id": 38071,
+  "name": {
+    "jp": "Misa birthday"
+  },
+  "description": {
+    "jp": "Misa birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1551538800,
+  "closed_at": 1551625199,
+  "inventory_message": {
+    "jp": "__未沙のバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2019-03-02T15-03-45_1101860649510957056_2.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 791,
+  "bg_id": "21"
+}

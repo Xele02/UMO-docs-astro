@@ -2619,5 +2619,16 @@
     "event_epilogue_achv_key": "event_epilogue_achv_m1_d1_20",
     "total_reward_feature_option": "vc,scene_3,scene_4"
   },
-  "comments":"Alt songs : 367, 368, 369, 370"
+  "status":2,
+  "refs":[
+  ],
+  "media_banner":2016,
+  "media_title":2016,
+  "home_pickup_image":2016,
+  "home_banner_image":2016,
+  "banner":2016,
+  "music_image":2016,
+  "background":2016,
+  "sources_url":["https://utamacross.miraheze.org/wiki/Reminiscent_Jellyfish"],
+  "comments":"Selecting level 3 missions will result with players taking extra damage from poorly timed and missed notes during the duration of the entire song. This event also had a promotional campaign that increased all stone, crystal, gift items, and Union Credit prizes by 50%."
 }

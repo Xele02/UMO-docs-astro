@@ -1,0 +1,185 @@
+import { z } from "astro/zod";
+
+export const eventRaidSchema = z.object({
+    settings:z.object(
+    {
+        id:z.number().describe("OBGBAOLONDD"),
+        name:z.string().describe("OPFGFINHFCE"),
+        ranking_name:z.string().describe("HEDAGCNPHGD"),
+        name_for_api:z.string().describe("OCGFKMHNEOF"),
+        desc:z.string().describe("FEMMDNIELFC"),
+        ranking_start:z.number().describe("BONDDBOFBND"),
+        EHHFFKAFOMC:z.number().describe("EHHFFKAFOMC"),
+        ranking_end:z.number().describe("HPNOGLIFJOP"),
+        ranking_end2:z.number().describe("LNFKGHNHJKE"),
+        reward_start:z.number().describe("JGMDAOACOJF"),
+        reward_end:z.number().describe("IDDBFFBPNGI"),
+        reward_end2:z.number().describe("KNLGKBBIBOH"),
+        item_type:z.number().describe("MPKNCMEAMLO/MJBKGOJBPAD"),
+        month_odd:z.number().describe("POGEFBMBPCB/JMJDLDEIFKE"),
+        day_group:z.number().describe("AHKNMANFILO"),
+        save_idx:z.number().describe("MOEKELIIDEO"),
+        lb:z.string().describe("OMCAOJJGOGG"),
+        key_prefix:z.string().describe("OCDMGOGMHGE"),
+        PJBILOFOCIC:z.string().describe("NJKIMJAFCPC/PJBILOFOCIC"),
+        extream_open:z.number().describe("AHKPNPNOAMO"),
+        ranking_support:z.number().describe("HKKNEAGCIEB"),
+        ranking_threshold:z.array(z.number()).describe("JHPCPNJJHLI"),
+        start_adventure_id:z.number().describe("HIOOGLEJBKM"),
+        end_adventure_id:z.number().describe("FJCADCDNPMP"),
+        help_ids:z.array(z.number()).describe("EJBGHLOOLBC"),
+    }).describe("NGHKJOEDLIP/HMBHNLCFDIH"),
+    battle_rewards:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        drop:z.array(z.object({
+            item:z.number().describe("AIHOJKFNEEN"),
+            count:z.number().describe("BFINGCJHOHI"),
+            rate:z.number().describe("EHKJFNAABMC"),
+            max:z.number().describe("DOOGFEGEKLG"),
+            is_pickup:z.number().describe("DCFAPPHINAO")
+        })).describe("CMIGGBMMBKK/AIHOJKFNEEN")
+    })).describe("FNHDKHBNBBN/DOKBJLFIGDM"),
+    event_music:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        enabled:z.number().describe("PLALNIIBLOF"),
+        free_music:z.number().describe("MPLGPBNJDJB"),
+        boss_id:z.number().describe("HMHHNHEPAPP"),
+        opent_at:z.number().describe("PDBPFJJCADD"),
+        close_at:z.number().describe("FDBNFFNFOND")
+    })).describe("IJJHFGOIDOK/GHIHAGAOPNC"),
+    quests:z.array(z.object({
+        desc:z.string().describe("FEMMDNIELFC"),
+        desc_balloon:z.string().describe("BGBJPGEIEDE"),
+        enabled:z.number().describe("PPEGAKEIEGM/PLALNIIBLOF"),
+        LMPPENOILPF:z.number().describe("LMPPENOILPF/ADCKKAFCIAC"),
+        id:z.number().describe("PPFNGGCBJKC"),
+        type:z.number().describe("GBJFNGCDKPM/GBJFNGCDKPM"),
+        target_music_type:z.number().describe("HMOJCCPIPBP/BDKFOMGCOOE"),
+        target_music_condition_id:z.number().describe("HBJJCDIMOPO/PJGIAKGGHPF"),
+        target_difficulty_type:z.number().describe("DGMIADAEGAI/MMCBOJHFDEF"),
+        target_unit_type:z.number().describe("NAPODHGLKAJ/JBECECBFFBF"),
+        target_unit_condition_id:z.number().describe("FHILEEHDDKN/LDOMFAMFGLM"),
+        target_unit_condition_value:z.number().describe("FAHLEOKHBGH/BMDGADMKOIH"),
+        target_clear_type:z.number().describe("HDAMBOOCIAA/AIIEBILNLGO"),
+        target_clear_condition_id:z.number().describe("DEIEONIILLJ/JOGDEMBADLO"),
+        target_clear_condition_value:z.number().describe("JJECMJFDEEP/GMJBANCDOJK"),
+        target_clear_count:z.number().describe("GLDIGCJNOBO/AIEOAMKDHJC"),
+        item_id:z.number().describe("KIJAPOFAGPN/GLCLFMGPMAN"),
+        item_count:z.number().describe("JDLJPNMLFID/MBJIFDBEDAC"),
+        slt:z.number().describe("IKJAAKEINHC/JJHPDDPKBHF"),
+        slt2:z.number().describe("HPAOAKMKCMA/KOACGMPOIGN"),
+        link_quest_id:z.number().describe("HHIBBHFHENH/HLOBFDBFINJ"),
+        order:z.number().describe("EILKGEADKGH/FPOMEEJFBIG"),
+        opened_at:z.number().describe("KJBGCLPMLCG/FNEIADJMHHO"),
+        close_at:z.number().describe("GJFPFFBAKGK/EICJBAEDMNM")
+    })).describe("NNMPGOAGEOL/MDDOGIAFDEI"),
+    raid_boss:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        name:z.string().describe("OPFGFINHFCE"),
+        serie:z.number().describe("CPKMLLNADLJ"),
+        sp:z.number().describe("PIPCIMIALOO"),
+        reward_defeat:z.number().describe("NNLAMKCDMEL"),
+        reward_first:z.number().describe("FCDNMBBPBKI"),
+        reward_mvp:z.number().describe("EPMCPGDIBHI"),
+        val:z.number().describe("AKBHPFBDDOL")
+    })).describe("GJFJLEOGFLD/EENBPAPDNBP"),
+    boss_levels_info:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        ver:z.number().describe("LLNDMKBBNIJ"),
+        OMIEMNDOPKA:z.number().describe("OMIEMNDOPKA"),
+        uta_grade:z.number().describe("ICLFADEFBIH"),
+        rank:z.number().describe("FJOLNJLLJEJ"),
+        defeat_reward_count:z.number().describe("OJLDNEGBFFG"),
+        first_reward_count:z.number().describe("DIDNBKKKEDK"),
+        mvp_sp_reward_count:z.number().describe("CAFDIAFJDKP"),
+        defeat_sp_reward_count:z.number().describe("EHOBDMHPMHB"),
+        first_sp_reward_count:z.number().describe("DIGJFGFKEJC"),
+        mvp_reward_count:z.number().describe("JJELLPDAAEI"),
+    })).describe("BFKJBHMHKAH/JLKPDLCFEIM"),
+    attacks_info:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        ap_counter:z.number().describe("JIMJHIDEHNM"),
+        point_bonus:z.number().describe("KMHIOCCFPEM"),
+        support_bonus:z.number().describe("PIABNPEFLEJ"),
+        canon_base_charge_value:z.number().describe("BMAHHKLNOGA"),
+        mc_cannon_add:z.number().describe("DHGAILOFNIP"),
+    })).describe("NFOECEGILLC/JFLFHONDDNM"),
+    valk_cos_bonus_list:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        type:z.number().describe("INDDJNMPONH/GBJFNGCDKPM"),
+        item_id:z.number().describe("GLCLFMGPMAN")
+    })).describe("HKLGCBKONJG/PNMLJIPOOPO"),
+    missions:z.array(z.object({
+        desc:z.string().describe("FEMMDNIELFC"),
+        id:z.number().describe("PPFNGGCBJKC"),
+        target_clear_type:z.number().describe("HDAMBOOCIAA/MDNKAFNHNDJ"),
+        target_clear_condition_id:z.number().describe("DEIEONIILLJ/MAAGBAOIFFA"),
+        target_clear_condition_value:z.number().describe("JJECMJFDEEP/AIMACNHIPMG"),
+        bonus_value:z.number().describe("DJJGNDCMNHF"),
+        select:z.number().describe("MCNEIJAOLNO"),
+        bonus_sp:z.number().describe("PENMGPNPHHG"),
+        rate_sp:z.number().describe("PDJJELPFMJB")
+    })).describe("HDMADAHNLDN/HBMGNHBFPHC"),
+    bonuses:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        scene_id:z.number().describe("CNKFPJCGNFE"),
+        bonus_before:z.number().describe("GNFBMCGMCFO"),
+        bonus_after:z.number().describe("BFFGFAMJAIG")
+    })).optional().describe("GEGAEDDGNMA/OLACFKILCFD"),
+    episode_bonus_by_scene_rarity:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        bonus_before:z.number().describe("GNFBMCGMCFO"),
+        bonus_after:z.number().describe("BFFGFAMJAIG")
+    })).optional().describe("OGMHMAGDNAM/MIOCOKLMLBD"),
+    episode_bonus_info:z.array(z.object({
+        episode_id:z.number().describe("KHPHAAMGMJP"),
+        base_bonus:z.number().describe("OFIAENKCJME"),
+        gacha_ids:z.array(z.number()).describe("KDNMBOBEGJM/JMLCLHHLJHM")
+    })).optional().describe("LHAKGDAGEMM/IEJLJIHIDJC"),
+    banner_info:z.array(z.object({
+        id:z.number().describe("PPFNGGCBJKC"),
+        open_at:z.number().describe("PDBPFJJCADD"),
+        close_at:z.number().describe("FDBNFFNFOND"),
+        desc:z.string().describe("KLMPFGOCBHC/FEMMDNIELFC")
+    })).describe("LLCLJBEJOPM/IHNBOEPLJKE"),
+    int_params:z.preprocess((t:any) =>
+    {
+        var res = new Map()
+        Object.entries(t).forEach(([k,c]) => {
+            res.set(k, c)
+        })
+        return res;
+    }, z.map(z.string(), z.number())).describe("OHJFBLFELNK/BHGDNGHDDAC Key:LJNAKDMILMC, Val:JBGEEPFKIGG"),
+    string_params:z.preprocess((t:any) =>
+    {
+        var res = new Map()
+        Object.entries(t).forEach(([k,c]) => {
+            res.set(k, c)
+        })
+        return res;
+    }, z.map(z.string(), z.string())).describe("FJOEBCMGDMI/MHGMDJNOLMI Key:LJNAKDMILMC, Val:JBGEEPFKIGG"),
+    rewards:z.array(z.object({
+        ranking_threshold:z.number(),
+        rewards:z.array(z.object({
+            item_id:z.number(),
+            number:z.number()
+        }))
+    })).optional(),
+    players_results:z.array(z.object({
+        rank:z.number(),
+        point:z.number()
+    })).optional(),
+    refs:z.array(z.string()).optional(),
+    status:z.number().optional().default(0),
+    comments:z.string().optional(),
+    media_banner:z.number().optional(),
+    media_title:z.number().optional(),
+    home_pickup_image:z.number().optional(),
+    home_banner_image:z.number().optional(),
+    banner:z.number().optional(),
+    music_image:z.number().optional(),
+    background:z.number().default(-1),
+    sources_url:z.array(z.string()).optional()
+});
+
+export type EventRaidSchema = z.infer<typeof eventRaidSchema>;

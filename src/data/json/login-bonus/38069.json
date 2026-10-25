@@ -1,0 +1,31 @@
+{
+  "id": 38069,
+  "name": {
+    "jp": "Keith birthday"
+  },
+  "description": {
+    "jp": "Keith birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1551020400,
+  "closed_at": 1551106799,
+  "inventory_message": {
+    "jp": "__キースのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2019-02-24T15-16-34_1099689550551474176_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 790,
+  "bg_id": "716"
+}

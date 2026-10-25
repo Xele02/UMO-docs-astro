@@ -28,6 +28,9 @@ import { event_itemDbSchema, event_itemDbSchemaPartial, type Event_itemDbSchema,
 import { event_ticketDbSchema, event_ticketDbSchemaPartial, type Event_ticketDbSchema, type Event_ticketDbSchemaPartial } from "./event_ticket/event_ticket.schema.ts";
 import { epi_itemDbSchema, epi_itemDbSchemaPartial, type Epi_itemDbSchema, type Epi_itemDbSchemaPartial } from "./epi_item/epi_item.schema.ts";
 import { event_gacha_ticketDbSchema, event_gacha_ticketDbSchemaPartial, type Event_gacha_ticketDbSchema, type Event_gacha_ticketDbSchemaPartial } from "./event_gacha_ticket/event_gacha_ticket.schema.ts";
+import { mv_ticketDbSchema, mv_ticketDbSchemaPartial, type Mv_ticketDbSchema, type Mv_ticketDbSchemaPartial } from "./mv_ticket/mv_ticket.schema.ts";
+import { present_itemDbSchema, present_itemDbSchemaPartial, type Present_itemDbSchema, type Present_itemDbSchemaPartial } from "./present_item/present_item.schema.ts";
+import { event_raid_itemDbSchema, event_raid_itemDbSchemaPartial, type Event_raid_itemDbSchema, type Event_raid_itemDbSchemaPartial } from "./event_raid_item/event_raid_item.schema.ts";
 import { divaFbSchema, divaFbSchemaPartial, type DivaFbSchema, type DivaFbSchemaPartial } from "./diva/diva.fb.schema.ts";
 import { costumeFbSchema, costumeFbSchemaPartial, type CostumeFbSchema, type CostumeFbSchemaPartial } from "./costume/costume.fb.schema.ts";
 import { versionFbSchema, versionFbSchemaPartial, type VersionFbSchema, type VersionFbSchemaPartial } from "./version/version.fb.schema.ts";
@@ -42,6 +45,9 @@ import { energy_itemFbSchema, energy_itemFbSchemaPartial, type Energy_itemFbSche
 import { grow_itemFbSchema, grow_itemFbSchemaPartial, type Grow_itemFbSchema, type Grow_itemFbSchemaPartial } from "./grow_item/grow_item.fb.schema.ts";
 import { tipsFbSchema, tipsFbSchemaPartial, type TipsFbSchema, type TipsFbSchemaPartial } from "./tips/tips.fb.schema.ts";
 import { episodeFbSchema, episodeFbSchemaPartial, type EpisodeFbSchema, type EpisodeFbSchemaPartial } from "./episode/episode.fb.schema.ts";
+import { mv_ticketFbSchema, mv_ticketFbSchemaPartial, type Mv_ticketFbSchema, type Mv_ticketFbSchemaPartial } from "./mv_ticket/mv_ticket.fb.schema.ts";
+import { present_itemFbSchema, present_itemFbSchemaPartial, type Present_itemFbSchema, type Present_itemFbSchemaPartial } from "./present_item/present_item.fb.schema.ts";
+import { event_raid_itemFbSchema, event_raid_itemFbSchemaPartial, type Event_raid_itemFbSchema, type Event_raid_itemFbSchemaPartial } from "./event_raid_item/event_raid_item.fb.schema.ts";
 import { z } from "zod";
 export const schemaInfos:{database:{[key in DatabaseEntries]:{default:z.ZodTypeAny, partial:z.ZodTypeAny}}, fb:{[key in FbEntries]:{default:z.ZodTypeAny, partial:z.ZodTypeAny}}} = {
     database:{
@@ -165,6 +171,18 @@ event_gacha_ticket:{
       default:event_gacha_ticketDbSchema,
       partial:event_gacha_ticketDbSchemaPartial,
     },
+mv_ticket:{
+      default:mv_ticketDbSchema,
+      partial:mv_ticketDbSchemaPartial,
+    },
+present_item:{
+      default:present_itemDbSchema,
+      partial:present_itemDbSchemaPartial,
+    },
+event_raid_item:{
+      default:event_raid_itemDbSchema,
+      partial:event_raid_itemDbSchemaPartial,
+    },
 
     },
     fb:{diva:{
@@ -223,6 +241,18 @@ episode:{
       default:episodeFbSchema,
       partial:episodeFbSchemaPartial,
     },
+mv_ticket:{
+      default:mv_ticketFbSchema,
+      partial:mv_ticketFbSchemaPartial,
+    },
+present_item:{
+      default:present_itemFbSchema,
+      partial:present_itemFbSchemaPartial,
+    },
+event_raid_item:{
+      default:event_raid_itemFbSchema,
+      partial:event_raid_itemFbSchemaPartial,
+    },
 }}
   export interface DatabaseData {  scene:SceneDbSchema,
   diva:DivaDbSchema,
@@ -254,6 +284,9 @@ episode:{
   event_ticket:Event_ticketDbSchema,
   epi_item:Epi_itemDbSchema,
   event_gacha_ticket:Event_gacha_ticketDbSchema,
+  mv_ticket:Mv_ticketDbSchema,
+  present_item:Present_itemDbSchema,
+  event_raid_item:Event_raid_itemDbSchema,
 
   }
   export interface DatabaseDataPartial {  scene?:SceneDbSchemaPartial,
@@ -286,6 +319,9 @@ episode:{
   event_ticket?:Event_ticketDbSchemaPartial,
   epi_item?:Epi_itemDbSchemaPartial,
   event_gacha_ticket?:Event_gacha_ticketDbSchemaPartial,
+  mv_ticket?:Mv_ticketDbSchemaPartial,
+  present_item?:Present_itemDbSchemaPartial,
+  event_raid_item?:Event_raid_itemDbSchemaPartial,
 
   }
   
@@ -304,6 +340,9 @@ episode:{
   grow_item:Grow_itemFbSchema,
   tips:TipsFbSchema,
   episode:EpisodeFbSchema,
+  mv_ticket:Mv_ticketFbSchema,
+  present_item:Present_itemFbSchema,
+  event_raid_item:Event_raid_itemFbSchema,
 
   }
 
@@ -322,10 +361,13 @@ episode:{
   grow_item?:Grow_itemFbSchemaPartial,
   tips?:TipsFbSchemaPartial,
   episode?:EpisodeFbSchemaPartial,
+  mv_ticket?:Mv_ticketFbSchemaPartial,
+  present_item?:Present_itemFbSchemaPartial,
+  event_raid_item?:Event_raid_itemFbSchemaPartial,
 
   }
 
-  export const databaseEntries = ["scene", "diva", "costume", "valkyrie", "music", "sns", "system", "adventure", "event_story", "ar_event", "ar_marker", "event_score_a", "game", "emblem", "grow_item", "sp_item", "uc_item", "vc_item", "compo", "energy_item", "tips", "gacha_ticket", "episode", "event_weekday", "drop", "medal", "event_item", "event_ticket", "epi_item", "event_gacha_ticket"] as const;
+  export const databaseEntries = ["scene", "diva", "costume", "valkyrie", "music", "sns", "system", "adventure", "event_story", "ar_event", "ar_marker", "event_score_a", "game", "emblem", "grow_item", "sp_item", "uc_item", "vc_item", "compo", "energy_item", "tips", "gacha_ticket", "episode", "event_weekday", "drop", "medal", "event_item", "event_ticket", "epi_item", "event_gacha_ticket", "mv_ticket", "present_item", "event_raid_item"] as const;
   export type DatabaseEntries = typeof databaseEntries[number];
-  export const fbEntries = ["diva", "costume", "version", "valkyrie", "music", "sns", "system", "adventure", "event_story", "scene", "energy_item", "grow_item", "tips", "episode"] as const;
+  export const fbEntries = ["diva", "costume", "version", "valkyrie", "music", "sns", "system", "adventure", "event_story", "scene", "energy_item", "grow_item", "tips", "episode", "mv_ticket", "present_item", "event_raid_item"] as const;
   export type FbEntries = typeof fbEntries[number];

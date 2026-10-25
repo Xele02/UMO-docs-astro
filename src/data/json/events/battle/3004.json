@@ -4183,7 +4183,16 @@
     {"rank":9528, "point":282167},
     {"rank":162, "point":1128925},
     {"rank":8939, "point":292083},
-    {"rank":66756, "point":0}
+    {"rank":4557, "point":419857},
+    {"rank":19946, "point":146820},
+    {"rank":16931, "point":181479},
+    {"rank":2518, "point":503371},
+    {"rank":10324, "point":267860},
+    {"rank":5165, "point":406353},
+    {"rank":118, "point":1365460},
+    {"rank":500, "point":   876574},
+    {"rank":1000, "point":    592560},
+    {"rank":96067, "point":   0}
   ],
   "refs":["2017-12-20T07-54-21_943389091365732352_1.jpg",
     "2017-12-21T11-44-12_943809321476882433_1.jpg",
@@ -4201,5 +4210,6 @@
   "banner":3004,
   "music_image":3004,
   "background":3004,
-  "sources_url":["https://utamacross.miraheze.org/wiki/Christmas_Hesitation"]
+  "sources_url":["https://utamacross.miraheze.org/wiki/Christmas_Hesitation"],
+  "comments":"Songs in this event will cause an interference effect with the stats of players' units resulting with a 30% decrease in Voice and 30% increase in Charm."
 }

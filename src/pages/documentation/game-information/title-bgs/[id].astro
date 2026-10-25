@@ -27,7 +27,7 @@ const pageData = await new PageDataBuilder().addDatabaseData(["ar_event"])
 <UniqueTooltip client:only="react" />
 
 Enabled date : 
-<ul>
+<ul class="markdown-ul">
 {
     pageData.database.ar_event.m_chengeBg.filter((d) => d.bgId == id).map((d) => {
       const idx = pageData.database.ar_event.m_chengeBg.indexOf(d);
@@ -37,6 +37,6 @@ Enabled date :
     })
 }
 </ul>
-<TitleBgImage id={id} /></>
+<TitleBgImage id={id} />
 
 </StarlightPage>

@@ -1,197 +1,134 @@
 {
-    "id":38788,
-    "name":"UMO_login_38788_name",
-    "description":"UMO_login_38788_desc",
-    "name_for_apis":"campaign_0001_bg_254",
-    "opened_at":1653577200,
-    "closed_at":32514071100,
-    "reset_at":1653577200,
-    "max_count":14,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 38788,
+  "name": {
+    "bank": "string_literals",
+    "id": "UMO_login_38788_name"
+  },
+  "description": {
+    "bank": "string_literals",
+    "id": "UMO_login_38788_desc"
+  },
+  "type": "campaign",
+  "opened_at": 1653577200,
+  "closed_at": 32514071100,
+  "inventory_message": {
+    "bank": "string_literals",
+    "id": "UMO_login_38788_prize1_msg"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":1
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":2
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":3
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":2,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":4
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":5
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":6
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":3,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":7
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":8
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":9
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":3,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":10
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":11
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":1,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":12
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":3,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":13
-        },
-        {
-            "inventory_message":"UMO_login_38788_prize1_msg",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":5,
-                    "name":"sp_item",
-                    "type":0,
-                    "value":16
-                }
-            ],
-            "required_count":14
+          "item_id": 210016,
+          "count": 1
         }
-    ]
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 210016,
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "status": 0,
+  "bg_id": "254"
 }

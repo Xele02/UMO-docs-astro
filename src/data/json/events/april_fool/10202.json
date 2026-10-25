@@ -889,5 +889,7 @@
     "pickup_enable_rank": 6,
     "jacket_ribbon_type": 4
   },
-  "string_params": {}
+  "string_params": {},
+  "refs":["2019-01-12T09-56-15_1084026261955956739_2.jpg"],
+  "sources_url":["https://utamacross.miraheze.org/wiki/Ah,_Deculture_~Spaceship_Brotherhood~"]
 }

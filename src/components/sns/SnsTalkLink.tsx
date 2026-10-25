@@ -23,5 +23,5 @@ export const SnsTalkLink = ({talkId, pageData}:{talkId:number, pageData:PageData
         reportError("Missing sns room "+sns_data.CDENCMNHNGA[talkId - 1]?.MALFHCHNEFN+" database data");
         return "";
     }
-    return <a href={getUrl("sns_talk", talkId, pageData)}>{sns_data.NPKPBDIDBBG[sns_data.CDENCMNHNGA[talkId - 1].MALFHCHNEFN].OPFGFINHFCE + "/"+ getTranslatedString({bank:"master", id:"sns_nm_"+sns_data.CDENCMNHNGA[talkId - 1].AIPLIEMLHGC.toString().padStart(4, '0'), language:"jp", fallbackToJp:false, pageData:pageData})}</a>;
+    return <a href={getUrl("sns_talk", talkId, pageData)}><img src="/data/images/items/sns/140000.png" />{sns_data.NPKPBDIDBBG[sns_data.CDENCMNHNGA[talkId - 1].MALFHCHNEFN].OPFGFINHFCE + "/"+ getTranslatedString({bank:"master", id:"sns_nm_"+sns_data.CDENCMNHNGA[talkId - 1].AIPLIEMLHGC.toString().padStart(4, '0'), language:"jp", fallbackToJp:false, pageData:pageData})}</a>;
 }

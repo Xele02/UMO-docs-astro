@@ -28,8 +28,6 @@
         "pickup_image":40022,
         "product_image":40022,
         "title_image":40022,
-        "media_title":40022,
-        "media_banner":40022,
         "refs":["2017-12-27T22-20-39_946143816527970304_1.jpg"
         ]
     },
@@ -39,15 +37,15 @@
         "buy_limit":0,
         "opened_at":0,
         "item_set_name_for_api":[ 
-            "normal_lot_4_0022_1_rare4only",
             "normal_lot_4_0022_0_assured",
-            "normal_lot_4_0022_1_rare4only",
-            "normal_lot_4_0022_1_rare4only",
-            "normal_lot_4_0022_1_rare4only",
-            "normal_lot_4_0022_1_rare4only",
-            "normal_lot_4_0022_1_rare4only",
-            "normal_lot_4_0022_1_rare4only",
-            "normal_lot_4_0022_1_rare4only",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
+            "normal_lot_4_0022_0_assured",
             "normal_lot_4_0022_1_rare4only"
         ],
         "name":"ガチャ情報",

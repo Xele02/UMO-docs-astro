@@ -1,5 +1,6 @@
 import type { Banks, Languages } from "@components/PageContext";
 import { getTranslatedString, type PageDataLanguageTranslation } from "../helpers_client";
+import type { StringIdOrTranslation } from "@components/helpers_client";
 
 export interface TranslatedStringProps<T extends Banks, L extends Languages>
 {
@@ -25,7 +26,7 @@ export type TranslatedStringDataInput = {
     [L in Languages]:{
       [F in 'true'|'false']:{
         bank:B
-        id:string
+        id:StringIdOrTranslation
         language:L
         fallbackToJp?:F extends 'true' ? true : false
         pageData:PageDataLanguageTranslation<B, L, F extends 'true' ? true : false>

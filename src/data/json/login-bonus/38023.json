@@ -1,0 +1,30 @@
+{
+  "id": 38023,
+  "name": {
+    "jp": "Happy Valentine"
+  },
+  "description": {
+    "jp": "Happy Valentine"
+  },
+  "type": "campaign",
+  "opened_at": 1518534000,
+  "closed_at": 1518620399,
+  "inventory_message": {
+    "jp": "バレンタインプレゼント♡"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-02-13T15-01-33_963427933451829248_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "56"
+}

@@ -1,0 +1,26 @@
+
+{
+    "type" : "class",
+    "name" : "MusicDirectionBoolParam",
+    "cryptedName" : "",
+    "realName"    : "MusicDirectionBoolParam",
+    "readerClass" : null,
+    "members"     : [
+        {
+            "type" : "list",
+            "innerType" : {
+                "type" : "DirectionType"
+            },
+            "member_type" : "field",
+            "member_name" : "m_directionTypeList",
+            "member_cryptedName" : "",
+            "member_realName"    : "m_directionTypeList",
+            "member_reader"      : null,
+            "member_reader_child" : null,
+            "member_readableName" : null,
+            "member_readerDisplay" : null,
+            "member_desc"          : null,
+            "member_display"       : null
+        }
+    ]
+}

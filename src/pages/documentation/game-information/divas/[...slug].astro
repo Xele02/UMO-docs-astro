@@ -312,7 +312,7 @@ const dataCond = costumeInfo.data.BJGNGNPHCBA.filter((c) => c.INDDJNMPONH != 0 &
 
 <h2>Basic Infos</h2>
 
-<ul>
+<ul class="markdown-ul">
   <li>Id : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].JPIDIENBGKH`} indexes={[cosIdx]} /></li>
   <li>Diva : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].AHHJLDLAPAN`} indexes={[cosIdx]} /> <DivaLink pageData={pageData} divaId={pageData.database.costume.CDENCMNHNGA[cosIdx].AHHJLDLAPAN} /></li>
   <li>Diva costume id : <DatabaseValue pageData={pageData} database_name="costume" path={`CDENCMNHNGA[].DAJGPBLEEOB`} indexes={[cosIdx]} /></li>
@@ -349,6 +349,9 @@ const dataCond = costumeInfo.data.BJGNGNPHCBA.filter((c) => c.INDDJNMPONH != 0 &
   </TabItem>
   <TabItem label="PS">
     <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.Ps} />
+  </TabItem>
+  <TabItem label="Item">
+    <CostumeImageWithColor id={cosId} pageData={pageData} type={CostumeImageType.Item} />
   </TabItem>
 </Tabs>
 

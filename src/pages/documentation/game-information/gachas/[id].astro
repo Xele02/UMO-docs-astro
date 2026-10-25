@@ -13,9 +13,9 @@ import { PieCharts } from '@components/PieCharts';
 import { getSlugParam } from '@components/route_helpers_client';
 import SceneLink from '@components/scene/SceneLink/Component.astro';
 import { pageDataSceneLinkSpec, SceneLinkType } from '@components/scene/SceneLink/helpers_client';
-import { gachaLotSchema, gachaSchema } from '@data/json/gacha/gacha_schemas';
-import { getEntry } from 'astro:content';
-import { getCollection, type CollectionKey } from 'astro:content';
+import { gachaStepupLotSchema, gachaLotSchema, gachaSchema } from '@data/json/gacha/gacha_schemas';
+import { getEntry, getLiveCollection, getLiveEntry, type LiveContentConfig } from 'astro:content';
+import { type CollectionKey } from 'astro:content';
 import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
 import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
 import { Aside } from '@astrojs/starlight/components';
@@ -24,8 +24,10 @@ import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client'
 
 export async function getStaticPaths() {  
     const ids = (await Promise.all(gachaList.map(async c => {
-        const gachas = await getCollection(("gacha_"+c) as CollectionKey);
-        return gachas.map(d => parseInt(d.id));
+        const gachas = await getLiveCollection(("gacha_"+c) as keyof LiveContentConfig['collections']);
+        if(!gachas.entries)
+            return [];
+        return gachas.entries.map(d => parseInt(d.id));
     }))).flat(1).sort((a, b) => a-b);
 
     const pageDataSpec = new PageDataSpecBuilder()
@@ -45,27 +47,46 @@ export async function getStaticPaths() {
 const {id, pageData} = Astro.props;
 const title = id.toString();
 const cat = Math.floor(id/10000);
-const dir = ["", "service", "", "debut", "decal", "", "", "", "", "special1", "special2"] as const;
+const dir = ["", "service", "", "debut", "decal", "", "", "", "stepup", "special1", "special2"] as const;
 
-const gachaDb = await getEntry((`gacha_${dir[cat]}`) as CollectionKey, id.toString())
-if(!gachaDb)
+const gachaDb = await getLiveEntry((`gacha_${dir[cat]}`) as keyof LiveContentConfig['collections'], id.toString())
+if(!gachaDb || !gachaDb.entry)
     throw new Error("Gacha not found")
-const gachaData = gachaSchema.parse(gachaDb.data);
-const gachaLotList = [...new Set(gachaData.map(c => c.item_set_name_for_api).flat(2).filter(c => c != undefined))];
-const lots = (await Promise.all(gachaLotList.map(async c => {
-    const lot = await getEntry("gacha_lots", dir[cat]+"/lot/"+c);
-    if(!lot)
-        throw new Error("Lot not found");
-    return gachaLotSchema.parse(lot.data)
-    }))).sort()
+const gachaData = gachaSchema.parse(gachaDb.entry.data.json_data);
+const gachaNormalLotList = [...new Set(gachaData.map(c => c.item_set_name_for_api).flat(2).filter(c => c != undefined).filter(c => c.startsWith("normal_")))];
+const gachaStepupLotList = [...new Set(gachaData.map(c => c.item_set_name_for_api).flat(2).filter(c => c != undefined).filter(c => c.startsWith("stepup_")))];
+const normal_lots = (await Promise.all(gachaNormalLotList.map(async c => {
+    const lot = await getLiveEntry("gacha_lots", dir[cat]+"/lot/"+c);
+    if(!lot || !lot.entry)
+    {
+        //throw new Error("Lot not found "+dir[cat]+"/lot/"+c);
+        return null;
+    }
+    return gachaLotSchema.parse(lot.entry.data.json_data)
+    }))).filter(c => c != null).sort()
+
+const stepup_lots = (await Promise.all(gachaStepupLotList.map(async c => {
+    const lot = await getLiveEntry("gacha_stepup_lots", dir[cat]+"/stepuplot/"+c);
+    if(!lot || !lot.entry)
+    {
+        //throw new Error("Lot not found");
+        return null;
+    }
+    return gachaStepupLotSchema.parse(lot.entry.data.json_data)
+    }))).filter(c => c != null).sort()
 
 const mediaTitleImages = [...new Set(gachaData.map(c => c.media_title).filter(c => c != undefined))]
 const mediaBannerImages = [...new Set(gachaData.map(c => c.media_banner).filter(c => c != undefined))]
 const homePickupImages = [...new Set(gachaData.map(c => c.home_pickup_image).filter(c => c != undefined))]
 const homeBannerImages = [...new Set(gachaData.map(c => c.home_banner_image).filter(c => c != undefined))]
 const pickupImages = [...new Set(gachaData.map(c => c.pickup_image).filter(c => c != undefined))]
-const productImages = [...new Set(gachaData.map(c => c.product_image).filter(c => c != undefined))]
+const productImages = [...new Set(gachaData.map(c => c.product_image).filter(c => c != undefined).map(c => {
+    return [c,
+        ...stepup_lots.map(s => s.steps.filter(st => st.step_index != 0).map(st => c.toString()+"_"+(st.step_index + 1).toString().padStart(2, '0'))).flat()
+    ]
+}).flat())]
 const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c != undefined))]
+const stepImages = [...new Set(gachaData.map(c => c.step_image).filter(c => c != undefined))]
 
 ---
 <StarlightPage frontmatter={{title:title}}>
@@ -126,8 +147,9 @@ const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c 
 <TabItem label={d.label.toString()}>
 {d.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {d.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{d.comments ? <Aside type="note">{d.comments}</Aside> : ""}
 <h2>Basic Infos</h2>
-<ul>
+<ul class="markdown-ul">
     <li>Id : {d.id}</li>
     {d.platform_product_id ? <li>Platform product id : {d.platform_product_id}</li> : ""}
     <li>Product type : {d.productType}</li>
@@ -136,7 +158,7 @@ const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c 
     <li>Start : <DateDisplay date={d.opened_at} client:load /></li>
     <li>End : <DateDisplay date={d.closed_at} client:load/></li>
     {d.item_set_name_for_api ? <li>Item sets : 
-        <ul>
+        <ul class="markdown-ul">
             {d.item_set_name_for_api.map((e) => (<li>{e}</li>))}
         </ul>
     </li> : ""}
@@ -145,7 +167,7 @@ const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c 
     <li>Original name: {pageData.language.string_literals.jp[d.original_name.replace("_jp","")]}</li>
     {d.normal_lot_free_setting ? <li>
         Normal lot free settings :
-        <ul>
+        <ul class="markdown-ul">
             {d.normal_lot_free_setting.duration_days ? <li>Duration days: {d.original_name}</li> : ""}
             {d.normal_lot_free_setting.reset_hours ? <li>Reset hours: {d.original_name}</li> : ""}
             {d.normal_lot_free_setting.reset_count ? <li>Reset count: {d.original_name}</li> : ""}
@@ -153,20 +175,20 @@ const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c 
     </li> : ""}
     {d.price_by_currency ? <li>
         Price : 
-        <ul>
+        <ul class="markdown-ul">
             {d.price_by_currency.entries().map(([e, v]) => <li class="not-content inline_item_image"><ItemLink id={getItemId(1, "", e)} type={ItemLinkType.Image} pageData={pageData} /> x{v}</li>)}
         </ul>
     </li> : ""}
     <li>
         Description :
-        <ul>
+        <ul class="markdown-ul">
             {d.description.banner_id ? <li>Banner Id : {d.description.banner_id}</li> : ""}
             {d.description.bg_id ? <li>Bg Id : {d.description.bg_id}</li> : ""}
             {d.description.cost_item_id ? <li>Cost item Id : {d.description.cost_item_id}</li> : ""}
             <li>Day count : {d.description.day_count}</li>
             <li>Disable carousel : {d.description.disable_carousel}</li>
             {d.description.feature ? <li>Featured card : 
-                <ul>
+                <ul class="markdown-ul">
                 {d.description.feature.map(c => <li><SceneLink pageData={pageData} id={c} type={SceneLinkType.Image} /></li>)}
                 </ul>
             </li> : ""}
@@ -208,12 +230,13 @@ const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c 
 {pickupImages.map(c => <TabItem label="Pickup"><img src={"/data/images/gachas/pickups/"+c+".png"} /></TabItem>)}
 {productImages.map(c => <TabItem label="Product"><img src={"/data/images/gachas/products/"+c+".png"} /></TabItem>)}
 {titleImages.map(c => <TabItem label="Title"><img src={"/data/images/gachas/titles/"+c+".png"} /></TabItem>)}
+{stepImages.map(c => <TabItem label="Step"><img src={"/data/images/gachas/steps/"+c.toString().padStart(3, '0')+".png"} /></TabItem>)}
 </Tabs>
 
 <h2>Lots</h2>
 
 <Tabs>
-{lots.map((l, idx) => {
+{normal_lots.map((l, idx) => {
     const pieData = {
         labels:Object.entries(l.probability_per_group_key).map(([c, v]) => c.replace("rarity_","")+"*: "+v.toString()+"%" ),
         datasets:[{
@@ -231,7 +254,7 @@ const titleImages = [...new Set(gachaData.map(c => c.title_image).filter(c => c 
     }
     const groups = [...new Set(l.items.map(c => c.group_key))].sort().reverse();
     return (
-    <TabItem label={gachaLotList[idx]}>
+    <TabItem label={gachaNormalLotList[idx]}>
 Desc : {l.description}
 <PieCharts data={pieData} client:only="react" />
 
@@ -249,6 +272,66 @@ Desc : {l.description}
 </Tabs>
     </TabItem>
 )})}
+</Tabs>
+
+<Tabs>
+{stepup_lots.map((l, idx) => {
+    return (
+        
+    <TabItem label={gachaStepupLotList[idx]}>
+        Desc : {l.name}
+        <Tabs>
+        {
+            l.steps.map((s, idx_step) => {
+                return (
+                    <TabItem label={s.step_index.toString()}>
+                    <Tabs>
+                    {
+                        Object.entries(s.lots).map(([s_k, s_v]) => {
+                            const pieData = {
+                                labels:Object.entries(s_v.probability_per_group_key).map(([c, v]) => c.replace("rarity_","")+"*: "+v.toString()+"%" ),
+                                datasets:[{
+                                    label:"Groups percentage",
+                                    backgroundColor: [
+                                        'rgba(255, 99, 132, 0.2)',
+                                        'rgba(54, 162, 235, 0.2)',
+                                        'rgba(255, 206, 86, 0.2)',
+                                        'rgba(75, 192, 192, 0.2)',
+                                        'rgba(153, 102, 255, 0.2)',
+                                        'rgba(255, 159, 64, 0.2)',
+                                    ],
+                                    data:Object.values(s_v.probability_per_group_key)
+                                }]
+                            }
+                            const groups = [...new Set(s_v.items.map(c => c.group_key))].sort().reverse();
+                            return (
+                                <TabItem label={s_k}>
+                                <PieCharts data={pieData} client:only="react" />
+                                <Tabs>
+                                {groups.map(g => {
+                                    const items = s_v.items.filter(c => c.group_key == g).sort((a, b) => b.probability == a.probability ? a.value - b.value : b.probability - a.probability);
+                                    return (
+                                        <TabItem label={g.replace("rarity_","")+"*"}>
+                                        <table>
+                                        <tr><th>Card</th><th>Probability</th></tr>
+                                        {items.map(c => (<tr><td><SceneLink id={c.value} pageData={pageData} type={SceneLinkType.Image} /></td><td>{c.probability}%</td></tr>))}
+                                        </table>
+                                        </TabItem>)
+                                })}
+                                </Tabs>
+                                </TabItem>
+                            )
+                        })
+                    }
+                    </Tabs>
+                    </TabItem>
+                )
+            })
+        }
+        </Tabs>
+    </TabItem>
+    )})
+}
 </Tabs>
 
 <Tabs>

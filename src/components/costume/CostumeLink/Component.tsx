@@ -5,7 +5,8 @@ import { CostumeImage } from "../CostumeImage/Component";
 import { registerTooltipComponent } from "@components/tooltip/Tooltip";
 import { useStore } from "@nanostores/react";
 import { $tooltipPageData } from '@components/tooltip/store'
-import type { CostumeLinkCompProps } from "./helpers_client";
+import { CostumeLinkType, type CostumeLinkCompProps } from "./helpers_client";
+import { getCostumeInfo } from "../helpers_client";
     
 export const CostumeTooltipRegister = () =>
 {
@@ -24,18 +25,43 @@ const CostumeTooltip = (targetDataset:DOMStringMapTooltipCostume) =>
     return <CostumeImage id={parseInt(targetDataset.tooltipCostumeId || "")} pageData={pageData} />
 }
 
+function getLinkInnerValue(props:CostumeLinkCompProps)
+{
+    const costumeInfo = getCostumeInfo(props, props.pageData);
+    if(!costumeInfo)
+    {
+        reportError('Missing costume info for '+props.id+' '+props.color);
+        return null;
+    }
+    const {type=CostumeLinkType.Text, pageData} = props;
+    const cosIdStr = costumeInfo.id.toString().padStart(4, '0');
+    const cosStr = "cos_" + cosIdStr;
+    switch(type)
+    {
+        case CostumeLinkType.Image:
+            return <CostumeImage {...costumeInfo} pageData={pageData} type={props.innerType} />
+        default:
+        case CostumeLinkType.Text:
+            return <TranslatedString pageData={pageData} bank="master" id={cosStr} language="en" fallbackToJp={true} />
+    }
+}
+
 export const CostumeLink = (props:CostumeLinkCompProps) =>
 {
-    const {id, pageData} = props;
-    const cosIdStr = id.toString().padStart(4, '0');
-    const cosStr = "cos_" + cosIdStr;
+    const costumeInfo = getCostumeInfo(props, props.pageData);
+    if(!costumeInfo)
+    {
+        reportError('Missing costume info for '+props.id+' '+props.color);
+        return null;
+    }
+    const {pageData} = props;
     registerTooltipComponent("CostumeTooltip", CostumeTooltip)
     return (<>
-        <a href={getUrl("costume",id, pageData) || ""} className="tooltipTarget"
+        <a href={getUrl("costume",costumeInfo.id, pageData) || ""} className="tooltipTarget"
         data-pr-position="top"
         data-pr-at="center top-6"
         data-pr-my="center bottom" 
         data-tooltip-type="CostumeTooltip"
-        data-tooltip-costume-id={id}><TranslatedString pageData={pageData} bank="master" id={cosStr} language="en" fallbackToJp={true} /></a>
+        data-tooltip-costume-id={costumeInfo.id}>{getLinkInnerValue(props)}</a>
     </>);
 };

@@ -1,0 +1,134 @@
+{
+  "id": 38039,
+  "name": {
+    "jp": "1st anniv Login bonus"
+  },
+  "description": {
+    "jp": "1st anniv Login bonus"
+  },
+  "type": "campaign",
+  "opened_at": 1532703600,
+  "closed_at": 1534690799,
+  "inventory_message": {
+    "jp": "1周年記念ログインボーナスのプレゼントです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 80003,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 500
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 80003,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-07-27T15-03-09_1022859943848730625_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "65"
+}

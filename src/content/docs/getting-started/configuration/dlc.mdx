@@ -1,0 +1,47 @@
+---
+title: Dlc
+sidebar:
+    order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+
+UMO added a DLC system to allow to easily add new content in the game. You can manage them in the 4th tab of teh UMO popup.
+
+![dlc_popup.png](/data/images/site/dlc_popup.png)
+
+## Import a DLC
+
+<Steps>
+1.  Download the zip file you want to install or update.
+2.  Use the **Import DLC** button and select the zip file.
+3.  The game will check if the DLC is valid. If a Dlc with the same id is already installed, a confirmation popup will be displayed.
+4.  If the Dlc is installed, it will appear in the list.
+5.  Once the Dlc installed, you can delete the original zip file.
+</Steps>
+
+<Aside type="caution">
+If a DLC require a UMO version greater that the one installed, it won't be enabled. Check the UMO Min version to see what the DLC require.
+</Aside>
+
+The current available DLC are : 
+* Language
+  * English : http://umo.xele.org:8000/game-translation-en_1.zip
+  * French : http://umo.xele.org:8000/game-translation-fr_1.zip
+  * Chinese : http://umo.xele.org:8000/game-translation-zh_Hans_1.zip
+  * Korean : http://umo.xele.org:8000/game-translation-ko_1.zip
+* Login bonuses
+  * Official (08/2017 > 08/2018) : http://umo.xele.org:8000/offcial-login-bonuses_1_Android.zip
+
+<Aside type="caution">
+Since the links are not in https, your browser can block the download and ask for confirmation. A real DLC download page will be created later.
+</Aside>
+
+## Uninstall a DLC
+
+Use the **Del.** Button on a Dlc line to remove a DLC.
+
+## Enable/Disable a DLC
+
+You can enable/disable a dlc without having to delete and reinstall it. Use the **ON/OFF** switch to set if the DLC is enabled.

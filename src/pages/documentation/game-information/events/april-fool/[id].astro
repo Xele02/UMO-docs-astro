@@ -95,6 +95,7 @@ const infosTableSettings = [
 
 {eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
 
 <TocAnchor data={findToc(toc, "basic_infos")} />
 
@@ -104,7 +105,7 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "int_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_april_fools" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
@@ -131,7 +132,7 @@ const infosTableSettings = [
 ))}
 </table>
 
-<ul>
+<ul class="markdown-ul">
 {eventData.string_params && eventData.string_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_april_fools" path="[].string_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
@@ -141,7 +142,7 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "ADPFKHEMNBL")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.ADPFKHEMNBL.map((_, idx) => <li>Id : <DatabaseValue database_name="event_april_fools" path="[].ADPFKHEMNBL[].id" indexes={[eventIdx, idx]} pageData={pageData} />, v1:<DatabaseValue database_name="event_april_fools" path="[].ADPFKHEMNBL[].v1" indexes={[eventIdx, idx]} pageData={pageData} />, v2:<DatabaseValue database_name="event_april_fools" path="[].ADPFKHEMNBL[].v2" indexes={[eventIdx, idx]} pageData={pageData} /></li>)}
 </ul>
 
@@ -152,6 +153,8 @@ const infosTableSettings = [
 {eventData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
 {eventData.home_pickup_image ? <TabItem label="Home pickup"><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 {eventData.background && eventData.background > 0 ? <TabItem label="Background"><img src={"/data/images/backgrounds/events/"+eventData.background+".jpg"} /></TabItem> : ""}
+<TabItem label="Quest icon"><img src={"/data/images/quests/icons/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
+<TabItem label="Quest text"><img src={"/data/images/quests/fonts/"+eventData.settings.id.toString().padStart(5,'0')+".png"} /></TabItem>
 </Tabs>
 
 {eventData.refs ? (
@@ -163,7 +166,7 @@ const infosTableSettings = [
 
 {eventData.sources_url ? (
 <TocAnchor data={findToc(toc, "sources")} />
-<ul>
+<ul class="markdown-ul">
   {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
 </ul>
 ) : ""}

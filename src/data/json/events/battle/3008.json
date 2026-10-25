@@ -1,0 +1,2623 @@
+{
+  "settings": {
+    "id": 3008,
+    "name": "イツワリノセカイの君へ",
+    "ranking_name": "",
+    "ranking_name2": "",
+    "name_for_api": "battle_ranking_3008",
+    "name_for_api2": "battle_ranking2_3008",
+    "desc": "",
+    "ranking_start": 1524031200,
+    "ranking_end": 1524657599,
+    "EHHFFKAFOMC": -1,
+    "ranking_end2": -1,
+    "reward_start": -1,
+    "reward_end": -1,
+    "reward_end2": -1,
+    "inventory_end_date": -1,
+    "ranking_reward_scene": -1,
+    "ranking_reward_scene2": -1,
+    "item_type": 2,
+    "month_odd": -1,
+    "day_group": -1,
+    "save_idx": -1,
+    "lb": "",
+    "ranking_support": 1,
+    "extream_open": 1,
+    "EKJFNHHKBPL": 0,
+    "songs": [
+      0,
+      0
+    ],
+    "key_prefix": "---",
+    "NJKIMJAFCPC": "",
+    "ranking_threshold": [
+      1,
+      100,
+      500,
+      1000
+    ],
+    "play_cost": [
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "play_cost_line6": [],
+    "start_adventure_id": -1,
+    "end_adventure_id": -1,
+    "help_ids": [
+      3001,
+      3002,
+      0
+    ],
+    "drops": [
+      
+    ],
+    "LJENLHCBLEL": [
+      600,
+      750,
+      900,
+      1200,
+      1800,
+      800,
+      1000,
+      1200,
+      1600,
+      2400,
+      1000,
+      1250,
+      1500,
+      2000,
+      3000
+    ],
+    "PLGNGKNPNCN": [
+      400,
+      500,
+      600,
+      800,
+      1200
+    ]
+  },
+  "total_rewards": [
+    {
+      "id": -1,
+      "point": 1000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70001,
+          "count": 60,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 6000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 8500,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40858,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 11000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 10,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 14500,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 45,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 18000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140946,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 21500,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 25000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 15,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 28500,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": -1,
+          "count": 5,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 33000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130001,
+          "count": 30,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 37500,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 42000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 5000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 48000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 54000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40858,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 60000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 66000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 6000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 72000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 78000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 80002,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 84000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 10,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 91500,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": -1,
+          "count": 5,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 99000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 108000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40855,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 117000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 126000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 2,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 135000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 145000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 155000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140947,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 167000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 80002,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 180000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 195000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 60,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 210000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 225000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 25,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 240000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40855,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 265000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 140948,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 290000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130001,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 315000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 90080,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 340000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 30,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 365000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70025,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 395000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 15,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 425000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 465000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 80002,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 505000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130004,
+          "count": 10,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 550000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40855,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 595000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 80002,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 640000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 685000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 730000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40855,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 780000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 830000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 75,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 880000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 930000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 25,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 990000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 80002,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1050000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 10000,
+          "count": 20,
+          "reward_id": -1,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1110000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 40855,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1175000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1240000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1305000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1370000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1435000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 150001,
+          "count": 1,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1500000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1565000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 75,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1635000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 25,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1705000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1775000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 8000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1845000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1920000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 1995000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2070000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2145000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2220000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2295000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2385000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70002,
+          "count": 100,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2475000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2565000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 70003,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2655000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2745000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130002,
+          "count": 40,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2835000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130003,
+          "count": 20,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 2925000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3015000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 30001,
+          "count": 10000,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3105000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3195000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130005,
+          "count": 5,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3285000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3375000,
+      "pickup": false,
+      "rewards": [
+        {
+          "item_id": 130006,
+          "count": 3,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3465000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3555000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    },
+    {
+      "id": -1,
+      "point": 3645000,
+      "pickup": true,
+      "rewards": [
+        {
+          "item_id": 170004,
+          "count": 500,
+          "reward_id": 0,
+          "limit": 0
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "desc": "【デイリー】ライバルと勝負をして\n楽曲をクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": -1,
+      "id": 1,
+      "type": 2,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 1200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": -1,
+      "close_at": -1,
+      "is_limited": false
+    },
+    {
+      "desc": "【デイリー】EXライバルに勝利",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": -1,
+      "id": -1,
+      "type": 2,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 16,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 4,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 1000,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": -1,
+      "close_at": -1,
+      "is_limited": false
+    },
+    {
+      "desc": "ライバルと勝負をして楽曲を10回クレア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 10,
+      "item_id": 170004,
+      "item_count": 100,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "ライバルと勝負をして楽曲を15回クレア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 15,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "ライバルと勝負をして楽曲を20回クレア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 20,
+      "item_id": 170004,
+      "item_count": 300,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "ライバルと勝負をして楽曲を25回クレア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 25,
+      "item_id": 170004,
+      "item_count": 400,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "ライバルと勝負をして楽曲を30回クレア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 1,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 30,
+      "item_id": 170004,
+      "item_count": 700,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "Sライバルと勝負をして3回勝利",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 16,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 3,
+      "item_id": 170004,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "Sライバルと勝負をして10回勝利",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 16,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 3,
+      "target_clear_count": 10,
+      "item_id": 170004,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "EXライバルと勝負をして1回勝利",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 16,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 4,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "EXライバルと勝負をして5連勝を1回達成",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 4,
+      "target_music_condition_id": 0,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 16,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 4,
+      "target_clear_count": 5,
+      "item_id": 170004,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 14,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nをスコア50万以上でクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 500000,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nをスコア60万以上でクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 600000,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nをスコア70万以上でクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 700000,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nをスコア85万以上でクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 850000,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nをスコア100万以上でクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 1000000,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 400,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nをスコア120万以上でクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 4,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 1200000,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 400,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」の\n難易度EASY以上をフルコンボでクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 1,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」の\n難易度NORMAL以上をフルコンボでクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 2,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」の\n難易度HARD以上をフルコンボでクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 3,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」の\n難易度VERY HARD以上をフルコンボでクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 4,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 200,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」の\n難易度EXTREME以上をフルコンボでクリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 5,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": 12,
+      "target_clear_condition_id": 0,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 170004,
+      "item_count": 400,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": 0,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」\nを5回クリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": -1,
+      "target_clear_condition_id": -1,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 5,
+      "item_id": 170004,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    },
+    {
+      "desc": "イベント楽曲「そうだよ。」を\n10回クリア",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 277,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": -1,
+      "target_clear_condition_id": -1,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 10,
+      "item_id": 170004,
+      "item_count": 500,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": 0,
+      "close_at": 0,
+      "is_limited": false
+    }
+  ],
+  "AFHHBNBCOKI": [
+    {
+      "consecutive_win": 0,
+      "min": -40,
+      "max": -30,
+      "bonus_value": 0,
+      "HNDOLKNBOIJ": -25,
+      "HHGFOIMIGED": -15,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 1,
+      "min": -40,
+      "max": -30,
+      "bonus_value": 100,
+      "HNDOLKNBOIJ": -25,
+      "HHGFOIMIGED": -15,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 2,
+      "min": -35,
+      "max": -25,
+      "bonus_value": 110,
+      "HNDOLKNBOIJ": -20,
+      "HHGFOIMIGED": -10,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 3,
+      "min": -35,
+      "max": -25,
+      "bonus_value": 110,
+      "HNDOLKNBOIJ": -20,
+      "HHGFOIMIGED": -10,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 4,
+      "min": -35,
+      "max": -25,
+      "bonus_value": 110,
+      "HNDOLKNBOIJ": -20,
+      "HHGFOIMIGED": -10,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 5,
+      "min": -25,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 6,
+      "min": -25,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 7,
+      "min": -30,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 8,
+      "min": -30,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 9,
+      "min": -30,
+      "max": -20,
+      "bonus_value": 120,
+      "HNDOLKNBOIJ": -15,
+      "HHGFOIMIGED": -5,
+      "IBCMDICBGHH": 0,
+      "HKAILALAFDG": 5
+    },
+    {
+      "consecutive_win": 10,
+      "min": -20,
+      "max": -15,
+      "bonus_value": 130,
+      "HNDOLKNBOIJ": -8,
+      "HHGFOIMIGED": -3,
+      "IBCMDICBGHH": 3,
+      "HKAILALAFDG": 8
+    }
+  ],
+  "default_rivals": [],
+  "bonuses": [],
+  "episode_bonus_by_scene_rarity": [],
+  "episode_bonus_info": [
+  ],
+  "MBHDIJJEOFL": [],
+  "banner_info": [
+    {
+      "id": 1,
+      "open_at": 0,
+      "close_at": 0,
+      "desc": ""
+    }
+  ],
+  "event_music": [
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 277,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 278,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 279,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 280,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    },
+    {
+      "id": 1,
+      "enabled": 2,
+      "free_music_id": 281,
+      "center_skill": -1,
+      "live_skill": 0,
+      "open_at": 0,
+      "close_at": 0
+    }
+  ],
+  "GCFOLMHPDBG": [
+  ],
+  "class_datas": [
+    {
+      "id": 16,
+      "enabled": 2,
+      "emblem_id": 156,
+      "score": 700000,
+      "ex_bonus": -1,
+      "b_min": -1,
+      "b_max": -1,
+      "a_min": -1,
+      "a_max": -1,
+      "s_min": -1,
+      "s_max": -1,
+      "ex_min": -1,
+      "ex_max": -1,
+      "points": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": 17,
+      "enabled": 2,
+      "emblem_id": 157,
+      "score": 800000,
+      "ex_bonus": -1,
+      "b_min": -1,
+      "b_max": -1,
+      "a_min": -1,
+      "a_max": -1,
+      "s_min": -1,
+      "s_max": -1,
+      "ex_min": -1,
+      "ex_max": -1,
+      "points": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": 18,
+      "enabled": 2,
+      "emblem_id": 158,
+      "score": 900000,
+      "ex_bonus": -1,
+      "b_min": -1,
+      "b_max": -1,
+      "a_min": -1,
+      "a_max": -1,
+      "s_min": -1,
+      "s_max": -1,
+      "ex_min": -1,
+      "ex_max": -1,
+      "points": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": 19,
+      "enabled": 2,
+      "emblem_id": 159,
+      "score": 1000000,
+      "ex_bonus": -1,
+      "b_min": -1,
+      "b_max": -1,
+      "a_min": -1,
+      "a_max": -1,
+      "s_min": -1,
+      "s_max": -1,
+      "ex_min": -1,
+      "ex_max": -1,
+      "points": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": 20,
+      "enabled": 2,
+      "emblem_id": 160,
+      "score": 1200000,
+      "ex_bonus": -1,
+      "b_min": -1,
+      "b_max": -1,
+      "a_min": -1,
+      "a_max": -1,
+      "s_min": -1,
+      "s_max": -1,
+      "ex_min": -1,
+      "ex_max": -1,
+      "points": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": 21,
+      "enabled": 2,
+      "emblem_id": 161,
+      "score": -1,
+      "ex_bonus": -1,
+      "b_min": -1,
+      "b_max": -1,
+      "a_min": -1,
+      "a_max": -1,
+      "s_min": -1,
+      "s_max": -1,
+      "ex_min": -1,
+      "ex_max": -1,
+      "points": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ],
+  "ADPFKHEMNBL": [
+    {
+      "id": 1,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 2,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 3,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 4,
+      "v1": 30,
+      "v2": 50
+    },
+    {
+      "id": 5,
+      "v1": 30,
+      "v2": 50
+    }
+  ],
+  "int_params": {
+    "ranking_point_max": 1000000,
+    "warmup_count": 1,
+    "start_avg": 50000,
+    "start_min": -30,
+    "start_max": -20,
+    "start_min2": -15,
+    "start_max2": -5,
+    "start_min3": 0,
+    "start_max3": 5,
+    "score_point_coef": 10000,
+    "score_point_min": 0,
+    "score_point_max": 999,
+    "get_point_min": 0,
+    "get_point_max": 9999,
+    "tips_total_percent": 95,
+    "tips_notes_percent": 1,
+    "search_player_count_0": 20,
+    "search_player_count_1": 20,
+    "search_player_count_2": 20,
+    "cutoff_score_per": 20,
+    "score_limit_0": 10,
+    "score_limit_1": 10,
+    "score_limit_2": 10,
+    "search_avg_min_player": 10000,
+    "search_avg_min_dummy": 10000,
+    "ex_gauge_point_max": 100,
+    "win_pnt_s": 40,
+    "win_pnt_a": 30,
+    "win_pnt_b": 20,
+    "los_pnt_s": 20,
+    "los_pnt_a": 15,
+    "los_pnt_b": 10,
+    "df_bns_es": 0,
+    "df_bns_nm": 25,
+    "df_bns_hd": 50,
+    "df_bns_vh": 100,
+    "df_bns_ex": 200,
+    "df_bns_es_l6": 0,
+    "df_bns_nm_l6": 25,
+    "df_bns_hd_l6": 50,
+    "df_bns_vh_l6": 100,
+    "df_bns_ex_l6": 200,
+    "los_pnt_per": 80,
+    "disable_event_battle_strength_sort": 1,
+    "new_episode_mver": -1,
+    "new_episode_help_pict_id": -1,
+    "event_prologue_achv_item_id": 10001,
+    "event_epilogue_achv_item_id": 10001,
+    "main_ranking_index": 1,
+    "ExRivalHelpId": -1,
+    "match_score_min": 1
+  },
+  "string_params": {
+    "event_prologue_achv_key": "event_prologue_achv_m0_d2_19",
+    "event_epilogue_achv_key": "event_epilogue_achv_m0_d2_20",
+    "total_reward_feature_option": "vc,scene_4,limitover"
+  },
+  "song_rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":60
+        },
+        {
+          "item_id":130003,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":90079,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40855,
+          "number":10
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":60
+        },
+        {
+          "item_id":130003,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40855,
+          "number":7
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":40
+        },
+        {
+          "item_id":130003,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40855,
+          "number":6
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":40
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40855,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":25
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":70026,
+          "number":1
+        },
+        {
+          "item_id":40855,
+          "number":4
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":25
+        },
+        {
+          "item_id":130003,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":3
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":40855,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":15
+        },
+        {
+          "item_id":130003,
+          "number":5
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":130006,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":1
+        },
+        {
+          "item_id":40855,
+          "number":2
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":15
+        },
+        {
+          "item_id":130005,
+          "number":5
+        },
+        {
+          "item_id":40855,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130002,
+          "number":5
+        },
+        {
+          "item_id":130005,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "players_song_results":[
+    {"rank":46, "point":6954715},
+    {"rank":1893, "point":4124130},
+    {"rank":539, "point":5080160},
+    {"rank":468, "point":5209005},
+    {"rank":1448, "point":4290598},
+    {"rank":2219, "point":4007625},
+    {"rank":1048, "point":4551634},
+    {"rank":4600, "point":3520474},
+    {"rank":17, "point":7495573},
+    {"rank":12708, "point":2674495},
+    {"rank":28292, "point":1566249},
+    {"rank":11607, "point":2773106},
+    {"rank":2033, "point":4081368},
+    {"rank":477, "point":5189321},
+    {"rank":1885, "point":4127447},
+    {"rank":325, "point":5458341},
+    {"rank":4923, "point":3475293},
+    {"rank":557, "point":5049794},
+    {"rank":12268, "point":2712375},
+    {"rank":22, "point":7423528},
+    {"rank":340, "point":5423551},
+    {"rank":4102, "point":3595005},
+    {"rank":106, "point":6563163},
+    {"rank":459, "point":5218762},
+    {"rank":1484, "point":4276172},
+    {"rank":1444, "point":4291159},
+    {"rank":263, "point":5654314},
+    {"rank":427, "point":5258982},
+    {"rank":471, "point":5202477},
+    {"rank":5, "point":8050901},
+    {"rank":11629, "point":2770786},
+    {"rank":87, "point":6688536},
+    {"rank":8261, "point":3074416},
+    {"rank":408, "point":5298781},
+    {"rank":8844, "point":3025086},
+    {"rank":1671, "point":4202599},
+    {"rank":2376, "point":3955759},
+    {"rank":937, "point":4626954},
+    {"rank":6698, "point":3235732},
+    {"rank":19413, "point":2163947},
+    {"rank":149, "point":6181845},
+    {"rank":2521, "point":3915453},
+    {"rank":5791, "point":3347197},
+    {"rank":57, "point":6842069},
+    {"rank":34425, "point":1204015},
+    {"rank":6, "point":8002915},
+    {"rank":469, "point":5208255},
+    {"rank":76, "point":6726262},
+    {"rank":29, "point":7318169},
+    {"rank":4051, "point":3601522},
+    {"rank":3798, "point":3639419},
+    {"rank":4027, "point":3605086},
+    {"rank":11891, "point":2747370},
+    {"rank":1847, "point":4142886},
+    {"rank":1298, "point":4371515},
+    {"rank":4741, "point":3501549},
+    {"rank":105, "point":6578131},
+    {"rank":1414, "point":4304092},
+    {"rank":24784, "point":1798858},
+    {"rank":4852, "point":3484767},
+    {"rank":4539, "point":3528776},
+    {"rank":6210, "point":3291332},
+    {"rank":158, "point":6117435},
+    {"rank":68, "point":6805286},
+    {"rank":3615, "point":3671032},
+    {"rank":100, "point":   6606819},
+    {"rank":500, "point":   5149016},
+    {"rank":1000, "point":   4584829},
+    {"rank":68627, "point":   7835},
+    {"rank":68628, "point":   5360},
+    {"rank":68629, "point":   1173},
+    {"rank":5, "point":   8050901},
+    {"rank":4, "point":     8055678},
+    {"rank":428, "point":   5256843},
+    {"rank":429, "point":   5256761},
+    {"rank":5436, "point":    3397052},
+    {"rank":5437, "point":    3397009},
+    {"rank":15, "point":    7532907},
+    {"rank":16, "point":    7507899}
+  ],
+  "refs":[
+  ],
+  "status":2,
+  "media_banner":3008,
+  "media_title":3008,
+  "home_pickup_image":3008,
+  "home_banner_image":3008,
+  "banner":3008,
+  "music_image":3008,
+  "background":3008,
+  "sources_url":["https://utamacross.miraheze.org/wiki/To_Your_False_World"],
+  "comments":"Challenging EX-ranked rivals will alter the stats of players' units resulting with a 30% decrease in Charm and 30% increase in Voice."
+}

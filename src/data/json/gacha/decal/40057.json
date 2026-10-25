@@ -1,0 +1,72 @@
+[
+    {
+        "id":400570,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_4_0057_0_assured" ],
+        "name":"ガチャ情報",
+        "original_name":"ガチャ情報",
+        "closed_at":0,
+        "label":4005701,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":40057,
+            "name":"ガチャ情報",
+            "feature":[1045],
+            "original_name":"ガチャ情報",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "status":2,
+        "home_banner_image":40057,
+        "home_pickup_image":40057,
+        "pickup_image":40057,
+        "product_image":40057,
+        "title_image":40057,
+        "refs":["2018-07-14T05-34-20_1018005753930526721_1.jpg"
+        ]
+    },
+    {
+        "id":400571,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ 
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_0_assured",
+            "normal_lot_4_0057_1_rare4only"
+        ],
+        "name":"ガチャ情報",
+        "original_name":"ガチャ情報",
+        "closed_at":0,
+        "label":4005702,
+        "price_by_currency":{ "1001": 500 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":40057,
+            "name":"ガチャ情報",
+            "feature":[1045],
+            "original_name":"ガチャ情報",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "refs":[],
+        "status":2
+    }
+    
+]

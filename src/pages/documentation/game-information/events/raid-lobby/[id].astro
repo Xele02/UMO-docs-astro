@@ -1,0 +1,160 @@
+---
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import { _EONOEHOKBEBDbSchemaPartial, _KEODKEGFDLDDbSchemaPartial } from '@data/json/database/music/music.schema';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import { findToc, type TocItem } from '@components/TocAnchor_helpers_client';
+import TocAnchor from '@components/TocAnchor.astro';
+import EventSettings from '@components/event/EventSettings.astro';
+import { pageDataEventSettingsSpec, type InfoTableType, pageDataEventMissionsSpec } from '@components/event/helpers_client';
+import EventMissions from '@components/event/EventMissions.astro';
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["event-raid-lobby"].build())
+    .then(b => b.build());
+
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["event_raid_lobbys"])
+    .addBuilder(pageDataEventSettingsSpec)
+    .addBuilder(pageDataEventMissionsSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.event_raid_lobbys.map(s =>
+    ({
+      params:{id:getSlugParam("event-raid-lobby", s.settings.id, pageData)},
+      props:{id:s.settings.id, pageData:pageData2}
+    })
+  )
+}
+
+const {id:eventId, pageData} = Astro.props;
+
+const toc = [
+  {slug:"basic_infos", depth:2, text:"Basic Infos", children:[
+    {slug:"settings", depth:3, text:"Settings", children:[]},
+    {slug:"int_params", depth:3, text:"Int params", children:[]},
+    {slug:"string_params", depth:3, text:"String params", children:[]}
+  ]},
+  {slug:"groups", depth:2, text:"Groups", children:[]},
+  {slug:"lobby_guide", depth:2, text:"Lobby guide", children:[]},
+  {slug:"missions", depth:2, text:"Missions", children:[]},
+  {slug:"images", depth:2, text:"Images", children:[
+    {slug:"refs", depth:3, text:"Refs", children:[]},
+  ]},
+  {slug:"sources", depth:2, text:"Sources", children:[]}
+] as const satisfies TocItem[];
+
+Astro.locals.toc_items = toc;
+
+const eventIdx = pageData.database.event_raid_lobbys.findIndex(c => c.settings.id == eventId) || 0;
+const eventData = pageData.database.event_raid_lobbys.find(c => c.settings.id == eventId);
+if(!eventData)
+  throw new Error("Event nor found");
+const eventName = eventData.settings.name;
+
+const infosTableSettings = [
+  {name:"Id", path:"[].settings.id"},
+  {name:"Name", path:"[].settings.name"},
+  {name:"Lobby Start", path:"[].settings.lobby_start", display_type:"datefull"},
+  {name:"Lobby End", path:"[].settings.lobby_end", display_type:"datefull"},
+  {name:"Raid Start", path:"[].settings.raid_start", display_type:"datefull"},
+  {name:"Raid End", path:"[].settings.raid_end", display_type:"datefull"},
+  {name:"Item type", path:"[].settings.item_type"},
+  {name:"Save Idx", path:"[].settings.save_idx"},
+  {name:"Help ids", path:"[].settings.help_ids", is_list:true},
+] as const satisfies InfoTableType<"event_raid_lobbys">[];
+
+---
+<StarlightPage frontmatter={{title:eventName}}>
+<UniqueTooltip client:only="react" />
+
+{eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
+{eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
+
+<TocAnchor data={findToc(toc, "basic_infos")} />
+
+<TocAnchor data={findToc(toc, "settings")} />
+
+<EventSettings database="event_raid_lobbys" data={infosTableSettings} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "int_params")} />
+
+<ul class="markdown-ul">
+{eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_raid_lobbys" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "string_params")} />
+
+<ul class="markdown-ul">
+{eventData.string_params && eventData.string_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_raid_lobbys" path="[].string_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
+</ul>
+
+<TocAnchor data={findToc(toc, "groups")} />
+
+<table>
+  <tr><th>Name</th><th>Image</th><th>Ranking Name</th><th>OCDBMHBNLEF</th></tr>
+  {
+    eventData.groups.map((g, idx) => (
+      <tr>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].groups[].name" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><img src={"/data/images/raid/group/" + g.image_id.toString().padStart(3, '0') + ".png"} /><DatabaseValue database_name="event_raid_lobbys" path="[].groups[].image_id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].groups[].ranking_name" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].groups[].OCDBMHBNLEF" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+      </tr>
+    ))
+  }
+</table>
+
+<TocAnchor data={findToc(toc, "lobby_guide")} />
+
+<table>
+  <tr><th>Id</th><th>Phase</th><th>Type</th><th>Diva</th><th>Pic Id</th><th>Message</th></tr>
+  {
+    eventData.lobby_guide.map((g, idx) => (
+      <tr>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].lobby_guide[].id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].lobby_guide[].phase" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].lobby_guide[].type" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].lobby_guide[].diva" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><img src={"/data/images/raid/chara/" + g.diva.toString().padStart(2, '0')+ "_" + g.pic_id.toString().padStart(3, '0') + ".png"} /><DatabaseValue database_name="event_raid_lobbys" path="[].lobby_guide[].pic_id" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+        <td><DatabaseValue database_name="event_raid_lobbys" path="[].lobby_guide[].message" indexes={[eventIdx, idx]} pageData={pageData} /></td>
+      </tr>
+    ))
+  }
+</table>
+
+<TocAnchor data={findToc(toc, "missions")} />
+
+<EventMissions database="event_raid_lobbys" data={eventData.quests} pageData={pageData} eventIdx={eventIdx} />
+
+<TocAnchor data={findToc(toc, "images")} />
+<Tabs>
+{eventData.media_banner ? <TabItem label={"Media banner"}><DatabaseValue database_name="event_raid_lobbys" path="[].media_banner" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/event/media_banner/"+eventData.media_banner+".jpg"} /></TabItem> : ""}
+{eventData.media_title ? <TabItem label={"Media title"}><DatabaseValue database_name="event_raid_lobbys" path="[].media_title" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/media_titles/events/"+eventData.media_title+".jpg"} /></TabItem> : ""}
+{eventData.banner ? <TabItem label={"Banner"}><img src={"/data/images/event/banner/"+eventData.banner+".png"} /></TabItem> : ""}
+{eventData.home_banner_image ? <TabItem label="Home banner"><DatabaseValue database_name="event_raid_lobbys" path="[].home_banner_image" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
+{eventData.home_pickup_image ? <TabItem label="Home pickup"><DatabaseValue database_name="event_raid_lobbys" path="[].home_pickup_image" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
+</Tabs>
+
+{eventData.refs ? (
+<TocAnchor data={findToc(toc, "refs")} />
+<Tabs>
+{eventData.refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
+</Tabs>
+) : ""}
+
+{eventData.sources_url ? (
+<TocAnchor data={findToc(toc, "sources")} />
+<ul class="markdown-ul">
+  {eventData.sources_url.map(d => <a href={d}>{d}</a>)}
+</ul>
+) : ""}
+
+
+</StarlightPage>

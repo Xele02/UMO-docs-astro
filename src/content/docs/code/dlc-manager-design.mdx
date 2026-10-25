@@ -1,0 +1,94 @@
+---
+title: DLC Manager design
+---
+
+# Purpose
+
+The DLC Manager is a new feature added in UMO which will allow to add content of the game easily for the users. Users will also be able to select 
+what content they want to add.
+
+It should be able to add content like : 
+
+* New divas
+* New costumes
+* New songs
+* New events
+* New login bonus
+* ...
+
+The update of the game should allow a more flexible way to name stuff inside the bundles.
+
+# DLC file format
+
+The DLC will be distributed as a single zip file. The content of the file will be something like :
+* info.json : A file definition for the DLC data as needed.
+* database.db : The data neede to update the database.
+* xxx.xab : All the asset bundle needed, in the same directory layout than the original game.
+* Other file like translation file, ...
+
+# User/game flow
+
+1. User will have access to a list of DLC in the UMO popup. From there, it will see all DLC available on the server and can select to install/uninstall them. They should also be able to install DLC from local storage.
+2. The DLC will be downloaded if not local, then unziped in a folder for each of them.
+3. When the game start, it will check the DLC available and update the file list, and patch the database.
+
+# Editor flow
+
+New DLC will be setup each in a specific directory in the project :
+* dlc.asset : A unity asset defining the DLC (type/info/...)
+* bundles/ : A directory where to put the files to bundle.
+* others files as needed
+
+## Build
+
+When building the DLC, all check of validity should be made to inform the user of any problem.
+
+* The bundles will be build with the asset bundle builder.
+* info.json will be generated from the dlc.asset and others needed data.
+* database patch file and translation file will be build.
+
+In the end, one zipe file will be made with the DLC, and one zip file with the dlc directory source file to share if needed.
+
+
+# Required Datas
+
+## Costumes
+
+* dv/cs/```diva_id:3```_```costume_id:3```.xab : Main bundle for the costume
+  * [GameObject] diva_```diva_id:3```_cos_```costume_id:3```_prefab : Costume model
+  * [GameObject] diva_```diva_id:3```_cos_```costume_id:3```_mike_prefab : (Optional) Mike prefab
+  * [GameObject] diva_```diva_id:3```_cos_```costume_id:3```_sp_effect_```sp_id:2``` : (Optional) up to 3 special effect.
+  * [GameObject] diva_```diva_id:3```_cos_```costume_id:3```_wind : (Optional) Wind effect object
+  * Animation override for the costume (Optional) : 
+    * [AnimationClip] diva_```diva_id:3```_menu_idle_body
+    * [AnimationClip] diva_```diva_id:3```_menu_idle_face
+    * [AnimationClip] diva_```diva_id:3```_menu_idle_mouth
+    * [AnimationClip] diva_```diva_id:3```_result_start_h_body
+    * [AnimationClip] diva_```diva_id:3```_result_start_h_face
+    * [AnimationClip] diva_```diva_id:3```_result_start_h_mouth
+    * [AnimationClip] diva_```diva_id:3```_result_end_loop_h_body
+    * [AnimationClip] diva_```diva_id:3```_result_end_loop_h_face
+    * [AnimationClip] diva_```diva_id:3```_result_end_loop_h_mouth
+* dv/cs/```diva_id:3```_```costume_id:3```_```color_id:2```.xab : Alternative color bundle
+  * Textures to replace on prefab materials. For each material, with the texture filename starting with the material name up to "_mat" + _"tex" : 
+    * [Texture] If the material shader has "_AlphaTex" : ```tex_name```_mask to fill _AlphaTex slot, ```tex_name```_base to fill _MainTex slot
+    * [Texture] else it add ```tex_name```_col to fill the _MainTex slot. 
+    * [Texture] If the material has "_RimLightSampler", ```tex_name```_sp to fill _RimLightSampler slot.
+* dv/bs/```diva_id:3```_```costume_id:3```.xab
+  * [BoneSpringSuppressParam] bs_```diva_id:3```_```costume_id:3```_suppress_```id:2``` : (Optional) Setup to override bone spring setup, up to 30 ids
+* ct/dv/ps/```diva_id:2```_```costume_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/01/```diva_id:2```_```costume_id:2```.xab, ct/dv/me/01/```diva_id:2```_```costume_id:2```_```color_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/02/```diva_id:2```_```costume_id:2```.xab, ct/dv/me/02/```diva_id:2```_```costume_id:2```_```color_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/03/```diva_id:2```_```costume_id:2```.xab, ct/dv/me/03/```diva_id:2```_```costume_id:2```_```color_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/05/```diva_id:2```_```costume_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/06/```diva_id:2```_```costume_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/07/```diva_id:2```_```costume_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon
+* ct/dv/me/08/```diva_id:2```_```costume_id:2```.xab
+  * [Texture] ```diva_id:2```_```costume_id:2```_base / ```diva_id:2```_```costume_id:2```_mask_ : Costume icon

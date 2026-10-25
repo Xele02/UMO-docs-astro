@@ -1,0 +1,76 @@
+{
+  "id": 38058,
+  "name": {
+    "jp": "New year"
+  },
+  "description": {
+    "jp": "New year"
+  },
+  "type": "campaign",
+  "opened_at": 1545922800,
+  "closed_at": 1547218799,
+  "inventory_message": {
+    "jp": "__年末年始ログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 190001,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 190001,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    }
+  ],
+  "refs": ["2018-12-27T15-02-06_1078305023476396038_1.jpg"],
+  "status": 2,
+  "bg_id": "75"
+}

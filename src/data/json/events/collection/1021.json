@@ -2217,5 +2217,423 @@
     "event_prologue_achv_key": "event_prologue_achv_m1_d4_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m1_d4_20",
     "total_reward_feature_option": "vc,scene_4,scene_5"
-  }
+  },
+  "rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":10
+        },
+        {
+          "item_id":90386,
+          "number":1
+        },
+        {
+          "item_id":41515,
+          "number":10
+        },
+        {
+          "item_id":41513,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41515,
+          "number":7
+        },
+        {
+          "item_id":41513,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41515,
+          "number":6
+        },
+        {
+          "item_id":41513,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":25
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41515,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":25
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41515,
+          "number":4
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41515,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":1
+        },
+        {
+          "item_id":41515,
+          "number":2
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":41515,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "song_rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":90388,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2,
+      "rewards":[
+        {
+          "item_id":90389,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":11,
+      "rewards":[
+        {
+          "item_id":90390,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":90391,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":90392,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[]
+    }
+  ],
+  "players_results":[
+    {"rank":910, "point":520331},
+    {"rank":809, "point":534681},
+    {"rank":24, "point":1333333},
+    {"rank":670, "point":564704},
+    {"rank":262, "point":713994},
+    {"rank":442, "point":660575},
+    {"rank":4700, "point":129892},
+    {"rank":12, "point":1460069},
+    {"rank":943, "point":516517},
+    {"rank":207, "point":743107},
+    {"rank":2169, "point":238980},
+    {"rank":59, "point":1090696},
+    {"rank":29, "point":1235726},
+    {"rank":16477, "point":50500},
+    {"rank":475, "point":653783},
+    {"rank":166, "point":774701},
+    {"rank":726, "point":549406},
+    {"rank":199, "point":750977},
+    {"rank":594, "point":594328},
+    {"rank":1834, "point":281136},
+    {"rank":6, "point":1842856},
+    {"rank":255, "point":718400},
+    {"rank":239, "point":725783},
+    {"rank":581, "point":600075},
+    {"rank":763, "point":541828},
+    {"rank":1591, "point":308825},
+    {"rank":1757, "point":290391},
+    {"rank":490, "point":650759},
+    {"rank":674, "point":563193},
+    {"rank":997, "point":508606},
+    {"rank":527, "point":638032},
+    {"rank":278, "point":708110},
+    {"rank":7, "point":1816383},
+    {"rank":824, "point":532726},
+    {"rank":17316, "point":48814},
+    {"rank":51272, "point":1909},
+    {"rank":1985, "point":261133},
+    {"rank":141, "point":800463},
+    {"rank":2570, "point":205045},
+    {"rank":1575, "point":311332},
+    {"rank":706, "point":554124},
+    {"rank":1081, "point":477217},
+    {"rank":2886, "point":187320},
+    {"rank":226, "point":733678},
+    {"rank":500, "point":648458},
+    {"rank":8, "point":1547448},
+    {"rank":12541, "point":69255},
+    {"rank":786, "point":538156},
+    {"rank":524, "point":640518},
+    {"rank":82, "point":1033248},
+    {"rank":395, "point":674074},
+    {"rank":3, "point":2154640},
+    {"rank":1401, "point":343008},
+    {"rank":263, "point":713794},
+    {"rank":12271, "point":69685},
+    {"rank":1054, "point":490640},
+    {"rank":8563, "point":84936},
+    {"rank":14619, "point":56854},
+    {"rank":928, "point":518490},
+    {"rank":2505, "point":209095},
+    {"rank":25, "point":1319345},
+    {"rank":508, "point":646405},
+    {"rank":7023, "point":96999},
+    {"rank":180, "point":765098},
+    {"rank":5592, "point":115136},
+    {"rank":2652, "point":200286},
+    {"rank":17694, "point":48260},
+    {"rank":99, "point":1002454},
+    {"rank":3142, "point":174384},
+    {"rank":34435, "point":12340},
+    {"rank":16020, "point":51724},
+    {"rank":56, "point":1104907},
+    {"rank":1515, "point":320838},
+    {"rank":128, "point":821127},
+    {"rank":8282, "point":86667},
+    {"rank":6154, "point":106776},
+    {"rank":18863, "point":46480},
+    {"rank":3622, "point":154717},
+
+    {"rank":2327, "point":  223688},
+    {"rank":98, "point":  1006172},
+    {"rank":834, "point": 530853},
+    {"rank":835, "point": 530417},
+    {"rank":836, "point": 530056},
+    {"rank":498, "point": 649082},
+    {"rank":499, "point": 649044},
+    {"rank":998, "point": 508604},
+    {"rank":999, "point": 508468},
+    {"rank":100, "point":  989138},
+    {"rank":500, "point":  648458},
+    {"rank":1000, "point":  508415}
+  ],
+  "players_song_results":[
+    {"rank":2197, "point":2472857},
+    {"rank":66, "point":3934617},
+    {"rank":216, "point":3395536},
+    {"rank":33, "point":4294216},
+    {"rank":1637, "point":2603652},
+    {"rank":198, "point":3442143},
+    {"rank":630, "point":2990876},
+    {"rank":137, "point":3568394},
+    {"rank":186, "point":3465479},
+    {"rank":1745, "point":2573815},
+    {"rank":2, "point":5377538},
+    {"rank":3, "point":5150383},
+    {"rank":90, "point":3785124},
+    {"rank":245, "point":3344673},
+    {"rank":73, "point":3906903},
+    {"rank":2951, "point":2348777},
+    {"rank":205, "point":3426240},
+    {"rank":85, "point":3813436},
+    {"rank":612, "point":2998510},
+    {"rank":6, "point":4864632},
+    {"rank":174, "point":3490804},
+    {"rank":3504, "point":2274505},
+    {"rank":138, "point":3564759},
+    {"rank":4236, "point":2198317},
+    {"rank":1264, "point":2709978},
+    {"rank":986, "point":2821614},
+    {"rank":3951, "point":2226007},
+    {"rank":58, "point":4018555},
+    {"rank":1937, "point":2527558},
+    {"rank":633, "point":2990181},
+    {"rank":104, "point":3724521},
+    {"rank":2892, "point":2357608},
+    {"rank":3443, "point":2282555},
+    {"rank":1498, "point":2642433},
+    {"rank":77, "point":3885549},
+    {"rank":339, "point":3196099},
+    {"rank":7, "point":4863560},
+    {"rank":119, "point":3627339},
+    {"rank":240, "point":3352912},
+    {"rank":728, "point":2941366},
+    {"rank":1692, "point":2590630},
+    {"rank":4397, "point":2182393},
+    {"rank":257, "point":3319257},
+    {"rank":229, "point":3370287},
+
+    {"rank":1, "point": 5659194},
+    {"rank":100, "point": 3744227},
+    {"rank":500, "point": 3062909},
+    {"rank":1000, "point": 2816558},
+    {"rank":317, "point": 3227105},
+    {"rank":499, "point": 3063195},
+    {"rank":500, "point": 3062909},
+    {"rank":501, "point": 3062444}
+  ],
+  "status":2,
+  "media_banner":1021,
+  "banner":1021,
+  "home_pickup_image":1021,
+  "home_banner_image":1021,
+  "music_image":1021,
+  "media_title":1021,
+  "background":1021,
+  "refs":["2019-02-02T09-53-02_1091635596202729472_1.jpg"
+  ],
+  "sources_url":["https://utamacross.miraheze.org/wiki/Haywire_Singing_~Sharon_Apple~"]
 }

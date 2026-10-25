@@ -1,0 +1,28 @@
+{
+  "id": 38057,
+  "name": {
+    "jp": "Merry Christmas 4"
+  },
+  "description": {
+    "jp": "Merry Christmas 4"
+  },
+  "type": "campaign",
+  "opened_at": 1545663600,
+  "closed_at": 1545749999,
+  "inventory_message": {
+    "jp": "__クリスマスログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "refs": ["2018-12-24T15-20-24_1077222466685038592_1.jpg"],
+  "status": 2,
+  "bg_id": "74"
+}

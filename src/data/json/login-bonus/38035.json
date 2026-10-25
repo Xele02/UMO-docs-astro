@@ -1,0 +1,31 @@
+{
+  "id": 38035,
+  "name": {
+    "jp": "Kaname birthday"
+  },
+  "description": {
+    "jp": "Kaname birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1528383600,
+  "closed_at": 1528469999,
+  "inventory_message": {
+    "jp": "__カナメのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-06-07T15-01-40_1004740179653943296_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 776,
+  "bg_id": "721"
+}

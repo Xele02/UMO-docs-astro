@@ -13,7 +13,6 @@ export type HJJBMKIDKFGFbSchema = z.infer<typeof _HJJBMKIDKFGFbSchema>;
 export const _LPDFHGHGHPAFbSchema = z.object({
         "BBPHAPFBFHK": z.coerce.number(),
 "PKKHBFGMNGA": z.coerce.number(),
-"IIDCFMHCPLJ": z.coerce.string(),
 "CFLMCGOJJJD": z.coerce.number(),
 "NNNDHIHBMFL": z.coerce.number(),
 "GJEJFAJHBME": z.coerce.number(),
@@ -45,7 +44,6 @@ export type HJJBMKIDKFGFbSchemaPartial = z.infer<typeof _HJJBMKIDKFGFbSchemaPart
 export const _LPDFHGHGHPAFbSchemaPartial = z.object({
         "BBPHAPFBFHK": z.coerce.number().optional(),
 "PKKHBFGMNGA": z.coerce.number().optional(),
-"IIDCFMHCPLJ": z.coerce.string().optional(),
 "CFLMCGOJJJD": z.coerce.number().optional(),
 "NNNDHIHBMFL": z.coerce.number().optional(),
 "GJEJFAJHBME": z.coerce.number().optional(),

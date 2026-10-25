@@ -1,0 +1,96 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { getStringValue, type StringIdOrTranslation } from "@components/helpers_client";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import { getUrl, slugSpecBuilder } from "@components/route_helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addDatabase(["login_bonuses"])
+    .addBuilder(slugSpecBuilder["login-bonus"])
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+function getNumberValid(val:number):number
+{
+    if(val == -0.1)
+        return 1;
+    if( val == 0)
+        return 1;
+    if( val < 0)
+        return 2;
+    return 0;
+}
+
+function getColor(val:number):string
+{
+    return colors[getNumberValid(val)];
+}
+
+function getColorStr2(val:StringIdOrTranslation)
+{
+    return getColorStr(getStringValue(val, pageData));
+}
+
+function getColorStr(val:string|undefined|null):string
+{
+    if(!val || val == "")
+        return colors[1];
+    if(val.startsWith("__"))
+        return colors[2];
+    return colors[0];
+}
+
+function getBgColor(val:string|undefined|null, type:string)
+{
+    if(type == "regular")
+        return colors[0];
+    return getColorStr(val);
+}
+
+function getBannerColor(val:number|undefined|null, type:string)
+{
+    if(type == "regular"  || type == "comback1" || type == "comback2")
+        return colors[0];
+    if(!val)
+        return colors[1];
+    return getColor(val);
+}
+
+const colors = ["green", "red", "orange"];
+
+---
+<StarlightPage frontmatter={{title:"Login bonus check"}}>
+<style>
+th,td {
+    padding:1px
+}
+th.rotate {
+    writing-mode: vertical-lr; transform: rotate(180deg);
+}
+</style>
+<table>
+    <tr>
+        <th>Id</th>
+        <th class="rotate">Start date</th>
+        <th class="rotate">End date</th>
+        <th class="rotate">Bg</th>
+        <th class="rotate">Home banner</th>
+        <th class="rotate">Inv. Msg.</th>
+        <th class="rotate">Prizes</th>
+    </tr>
+{
+    pageData.database.login_bonuses.sort((lb1, lb2) => lb1.id - lb2.id).map(lb => (
+        <tr>
+            <td><a href={getUrl("login-bonus", lb.id, pageData)}>{lb.id} {getStringValue(lb.name, pageData)}</a></td>
+            <td style={{backgroundColor:getColor(lb.opened_at)}}></td>
+            <td style={{backgroundColor:getColor(lb.closed_at)}}></td>
+            <td style={{backgroundColor:getBgColor(lb.bg_id, lb.type)}}></td>
+            <td style={{backgroundColor:getBannerColor(lb.home_banner_image, lb.type)}}></td>
+            <td style={{backgroundColor:getColorStr2(lb.inventory_message)}}></td>
+            <td style={{backgroundColor:Array.isArray(lb.prizes) && lb.prizes.filter(p => p.items.filter(it => it.count > 0 && it.item_id > 0).length == 0).length == 0 ? "green" : "red"}}></td>
+        </tr>
+    ))
+}
+</table>
+</StarlightPage>

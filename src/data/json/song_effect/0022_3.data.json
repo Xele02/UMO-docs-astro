@@ -1,0 +1,406 @@
+
+{
+    "m_basaraPositionId" : "1",
+    "m_mikeReplaceTargetList" : [
+    ],
+    "m_stageLightingList"     : [
+        {
+            "m_bundleId" : "1",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "2",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "0",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        }
+    ],
+    "m_cameraClipList"        : [
+    ],
+    "m_divaClipList"          : [
+    ],
+    "m_stagePrefabList"       : [
+        {
+            "m_bundleId" : "1",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "2",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "-9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "3",
+            "m_resourceGroupId" : "1",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "1",
+                    "costumeModelId" : "9",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "1"
+                },
+                {
+                    "divaId" : "2",
+                    "costumeModelId" : "8",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "2"
+                },
+                {
+                    "divaId" : "3",
+                    "costumeModelId" : "9",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "3"
+                },
+                {
+                    "divaId" : "4",
+                    "costumeModelId" : "6",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "4"
+                },
+                {
+                    "divaId" : "5",
+                    "costumeModelId" : "6",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "5"
+                }
+            ]
+        }
+    ],
+    "m_divaPrefabList"        : [
+        {
+            "m_bundleId" : "1",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "1",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "1",
+                    "directionGroupId" : "1"
+                },
+                {
+                    "divaId" : "2",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "1",
+                    "directionGroupId" : "2"
+                },
+                {
+                    "divaId" : "3",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "1",
+                    "directionGroupId" : "3"
+                },
+                {
+                    "divaId" : "4",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "1",
+                    "directionGroupId" : "4"
+                },
+                {
+                    "divaId" : "5",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "1",
+                    "directionGroupId" : "5"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "2",
+            "m_resourceGroupId" : "1",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "1",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "2",
+                    "directionGroupId" : "1"
+                },
+                {
+                    "divaId" : "2",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "2",
+                    "directionGroupId" : "2"
+                },
+                {
+                    "divaId" : "3",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "2",
+                    "directionGroupId" : "3"
+                },
+                {
+                    "divaId" : "4",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "2",
+                    "directionGroupId" : "4"
+                },
+                {
+                    "divaId" : "5",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "2",
+                    "directionGroupId" : "5"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "3",
+            "m_resourceGroupId" : "2",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "1",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "1"
+                },
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "1"
+                },
+                {
+                    "divaId" : "2",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "2"
+                },
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "2"
+                },
+                {
+                    "divaId" : "3",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "3"
+                },
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "3"
+                },
+                {
+                    "divaId" : "4",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "4"
+                },
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "4"
+                },
+                {
+                    "divaId" : "5",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "5"
+                },
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "5"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "4",
+            "m_resourceGroupId" : "2",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "1",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "1"
+                },
+                {
+                    "divaId" : "2",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "2"
+                },
+                {
+                    "divaId" : "3",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "3"
+                },
+                {
+                    "divaId" : "4",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "4"
+                },
+                {
+                    "divaId" : "5",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "3",
+                    "directionGroupId" : "5"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "5",
+            "m_resourceGroupId" : "3",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "9",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "0",
+                    "pilotId"        : "0",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        }
+    ],
+    "m_voiceChangerList"      : [
+        {
+            "m_bundleId" : "1",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "4",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "15",
+                    "pilotId"        : "20",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        },
+        {
+            "m_bundleId" : "2",
+            "m_resourceGroupId" : "0",
+            "m_attachDivaId"    : "0",
+            "m_specialDirectionDataList" : [
+                {
+                    "divaId" : "5",
+                    "costumeModelId" : "0",
+                    "valkyrieId"     : "15",
+                    "pilotId"        : "20",
+                    "positionId"     : "0",
+                    "directionGroupId" : "0"
+                }
+            ]
+        }
+    ],
+    "m_movieList"             : [
+    ],
+    "m_stageChangerList"      : [
+    ],
+    "m_startOffsetSec"        : "0",
+    "m_psylliumOverride"      : "False",
+    "m_psylliumColor"         : "FFFFFFFF",
+    "m_mikeStandOffsetRate"   : "1"
+}

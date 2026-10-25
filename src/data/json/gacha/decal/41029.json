@@ -1,0 +1,71 @@
+[
+    {
+        "id":410290,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "normal_lot_4_1029_0_assured" ],
+        "name":"---",
+        "original_name":"---",
+        "closed_at":0,
+        "label":4102901,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":41029,
+            "name":"",
+            "feature":[589],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "status":2,
+        "home_banner_image":41029,
+        "home_pickup_image":41029,
+        "pickup_image":41029,
+        "product_image":41029,
+        "title_image":41029,
+        "refs":[
+        ]
+    },
+    {
+        "id":410291,
+        "productType":2,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ 
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_0_assured",
+            "normal_lot_4_1029_1_rare4only"
+        ],
+        "name":"",
+        "original_name":"",
+        "closed_at":0,
+        "label":4102902,
+        "price_by_currency":{ "1001": 500 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":41029,
+            "name":"",
+            "feature":[589],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0
+        },
+        "refs":["2018-01-21T06-29-01_954964027393826816_3.jpg", "2018-01-21T13-09-34_955064830456561665_1.jpg"],
+        "status":2
+    }
+]

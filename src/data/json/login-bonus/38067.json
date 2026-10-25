@@ -1,0 +1,73 @@
+{
+  "id": 38067,
+  "name": {
+    "jp": "Valentine"
+  },
+  "description": {
+    "jp": "Valentine"
+  },
+  "type": "campaign",
+  "opened_at": 1549897200,
+  "closed_at": 1550847599,
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 200020,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 30
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-02-11T15-01-39_1094974754501517312_1.jpg"],
+  "status": 2,
+  "bg_id": "78"
+}

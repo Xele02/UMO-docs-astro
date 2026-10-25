@@ -1815,5 +1815,359 @@
     "event_prologue_achv_key": "event_prologue_achv_m0_d4_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m0_d4_20",
     "total_reward_feature_option": "vc,scene_4,scene_5"
-  }
+  },
+  "rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":10
+        },
+        {
+          "item_id":90368,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":70025,
+          "number":4
+        },
+        {
+          "item_id":70026,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":25
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":70025,
+          "number":3
+        },
+        {
+          "item_id":70026,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":25
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":70025,
+          "number":2
+        },
+        {
+          "item_id":70026,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":70025,
+          "number":2
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":1
+        },
+        {
+          "item_id":70025,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "song_rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":90370,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2,
+      "rewards":[
+        {
+          "item_id":90371,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":11,
+      "rewards":[
+        {
+          "item_id":90372,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":90373,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":90374,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[]
+    }
+  ],
+  "players_results":[
+    {"rank":245, "point":318759},
+    {"rank":58, "point":554072},
+    {"rank":5, "point":1000020},
+    {"rank":3030, "point":121512},
+    {"rank":83, "point":527038},
+    {"rank":6, "point":930136},
+    {"rank":1060, "point":201624},
+    {"rank":74, "point":536358},
+    {"rank":15274, "point":34190},
+    {"rank":37, "point":600014},
+    {"rank":145, "point":388764},
+    {"rank":632, "point":239586},
+    {"rank":8, "point":871620},
+    {"rank":2886, "point":127405},
+    {"rank":527, "point":259261},
+    {"rank":15, "point":756163},
+    {"rank":995, "point":207370},
+    {"rank":300, "point":305163},
+    {"rank":20369, "point":25023},
+    {"rank":52, "point":562458},
+    {"rank":1449, "point":182199},
+    {"rank":86, "point":521950},
+    {"rank":1053, "point":202299},
+    {"rank":66282, "point":0},
+    {"rank":79, "point":529094},
+    {"rank":6862, "point":66705},
+    {"rank":5401, "point":81989},
+    {"rank":3210, "point":116004},
+    {"rank":27262, "point":16795},
+    {"rank":73, "point":537200},
+    {"rank":8, "point":871620},
+    {"rank":7437, "point":62788},
+    {"rank":7483, "point":62586},
+    {"rank":27, "point":635560},
+
+    {"rank":100, "point":  497839},
+    {"rank":500, "point":  264408},
+    {"rank":1000, "point":  206760},
+    {"rank":1560, "point":  180648},
+    {"rank":1561, "point":  180630},
+    {"rank":1562, "point":  180618}
+  ],
+  "players_song_results":[
+    {"rank":1029, "point":2358601},
+    {"rank":154, "point":2978156},
+    {"rank":38, "point":3544624},
+    {"rank":1735, "point":2142610},
+    {"rank":115, "point":3096503},
+    {"rank":3, "point":4215339},
+    {"rank":2176, "point":2062086},
+    {"rank":611, "point":2535379},
+    {"rank":4539, "point":1794687},
+    {"rank":2, "point":4263162},
+    {"rank":425, "point":2651722},
+    {"rank":455, "point":2633565},
+    {"rank":2656, "point":1990194},
+    {"rank":49, "point":3396209},
+    {"rank":111, "point":3110957},
+    {"rank":20, "point":3723275},
+    {"rank":186, "point":2900087},
+    {"rank":200, "point":2885899},
+    {"rank":550, "point":2567556},
+    {"rank":66, "point":3304216},
+    {"rank":1732, "point":2143429},
+    {"rank":2324, "point":2039208},
+    {"rank":234, "point":2825881},
+    {"rank":951, "point":2386024},
+    {"rank":90, "point":3200227},
+    {"rank":398, "point":2670006},
+    {"rank":77, "point":3260448},
+
+    {"rank":100, "point": 3173826},
+    {"rank":500, "point": 2604213},
+    {"rank":1000, "point": 2367230},
+    {"rank":1921, "point":  2107761},
+    {"rank":1922, "point":  2107479},
+    {"rank":1923, "point":  2107369},
+    {"rank":1, "point":   4778759}
+  ],
+  "status":2,
+  "media_banner":1019,
+  "banner":1019,
+  "home_pickup_image":1019,
+  "home_banner_image":1019,
+  "music_image":1019,
+  "media_title":1019,
+  "background":1019,
+  "refs":["2018-12-28T08-23-29_1078567095409946624_1.jpg"
+  ],
+  "sources_url":["https://utamacross.miraheze.org/wiki/Super_Dimension_Countdown_Live_%2718"]
 }

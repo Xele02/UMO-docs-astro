@@ -104,6 +104,7 @@ const infosTableSettings = [
 
 {eventData.status == 2 ? <Aside type="danger">Datas are WIP.</Aside> : ""}
 {eventData.status == 1 ? <Aside type="caution">Datas were generated from multiple sources.</Aside> : ""}
+{eventData.comments ? <Aside type="note">{eventData.comments}</Aside> : ""}
 
 <TocAnchor data={findToc(toc, "basic_infos")} />
 
@@ -113,19 +114,19 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "int_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.int_params && eventData.int_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_scores" path="[].int_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "string_params")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.string_params && eventData.string_params.entries().map(([k, _]) => <li>{k} : <DatabaseValue database_name="event_scores" path="[].string_params[]" indexes={[eventIdx, k]} pageData={pageData} /></li>)}
 </ul>
 
 <TocAnchor data={findToc(toc, "ADPFKHEMNBL")} />
 
-<ul>
+<ul class="markdown-ul">
 {eventData.ADPFKHEMNBL.map((_, idx) => <li>Id : <DatabaseValue database_name="event_scores" path="[].ADPFKHEMNBL[].id" indexes={[eventIdx, idx]} pageData={pageData} />, v1:<DatabaseValue database_name="event_scores" path="[].ADPFKHEMNBL[].v1" indexes={[eventIdx, idx]} pageData={pageData} />, v2:<DatabaseValue database_name="event_scores" path="[].ADPFKHEMNBL[].v2" indexes={[eventIdx, idx]} pageData={pageData} /></li>)}
 </ul>
 
@@ -133,7 +134,7 @@ const infosTableSettings = [
 
 <TocAnchor data={findToc(toc, "ranking_rewards")} />
 
-{eventData.rewards ? <EventRankingRewards database="event_scores" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="" /> : ""}
+{eventData.rewards ? <EventRankingRewards database="event_scores" data={eventData.rewards} pageData={pageData} eventIdx={eventIdx} display_type="" data_name="rewards" /> : ""}
 
 <TocAnchor data={findToc(toc, "users_ranking")} />
 
@@ -144,6 +145,7 @@ const infosTableSettings = [
 <Tabs>
 {eventData.media_banner ? <TabItem label={"Media banner"}><DatabaseValue database_name="event_scores" path="[].media_banner" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/event/media_banner/"+eventData.media_banner+".jpg"} /></TabItem> : ""}
 {eventData.media_title ? <TabItem label={"Media title"}><DatabaseValue database_name="event_scores" path="[].media_title" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/media_titles/events/"+eventData.media_title+".jpg"} /></TabItem> : ""}
+{eventData.banner ? <TabItem label={"Banner"}><img src={"/data/images/event/banner/"+eventData.banner+".png"} /></TabItem> : ""}
 {eventData.home_banner_image ? <TabItem label="Home banner"><DatabaseValue database_name="event_scores" path="[].home_banner_image" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/home_banners/events/"+eventData.home_banner_image+".png"} /></TabItem> : ""}
 {eventData.home_pickup_image ? <TabItem label="Home pickup"><DatabaseValue database_name="event_scores" path="[].home_pickup_image" indexes={[eventIdx]} pageData={pageData} /><img src={"/data/images/home_pickups/events/"+eventData.home_pickup_image+".jpg"} /></TabItem> : ""}
 </Tabs>

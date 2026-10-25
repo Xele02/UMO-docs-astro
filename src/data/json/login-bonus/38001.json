@@ -1,31 +1,32 @@
 {
-    "id":38001,
-    "name":"Basara birthday",
-    "description":"Basara birthday",
-    "name_for_apis":"campaign_0001_bg_701",
-    "opened_at":1502722800,
-    "closed_at":1502809199,
-    "reset_at":1502722800,
-    "max_count":1,
-    "max_period":null,
-    "repeat_with_count":false,
-    "repeat_with_period":false,
-    "prizes":[
+  "id": 38001,
+  "name": {
+    "jp": "Basara birthday"
+  },
+  "description": {
+    "jp": "Basara birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1502722800,
+  "closed_at": 1502809199,
+  "inventory_message": {
+    "jp": "__バサラのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
         {
-            "inventory_message":"?",
-            "is_lot":false,
-            "items":[
-                {
-                    "count":25,
-                    "name":"StringLiteral_10137",
-                    "type":1,
-                    "value":1001
-                }
-            ],
-            "required_count":1
+          "item_id": 10000,
+          "count": 25
         }
-    ],
-    "status":2,
-    "home_banner_image":756,
-    "refs":["2017-08-14T15-07-51_897112538550214656_1.jpg","2017-08-14T15-07-51_897112538550214656_2.jpg"]
+      ]
+    }
+  ],
+  "refs": [
+    "2017-08-14T15-07-51_897112538550214656_1.jpg",
+    "2017-08-14T15-07-51_897112538550214656_2.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 756,
+  "bg_id": "701"
 }

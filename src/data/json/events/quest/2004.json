@@ -1646,7 +1646,10 @@
     {"rank":832,"point":123745},
     {"rank":47,"point":318383},
     {"rank":6004,"point":63604},
-    {"rank":893,"point":122956}
+    {"rank":893,"point":122956},
+    {"rank":387,"point":146769},
+    {"rank":2,"point":        477666},
+    {"rank":87080,"point":      0}
   ],
   "string_params": {},
   "status":2,
@@ -1666,5 +1669,6 @@
   "banner":2004,
   "music_image":2004,
   "background":2004,
-  "sources_url":["https://utamacross.miraheze.org/wiki/Dynamite_7"]
+  "sources_url":["https://utamacross.miraheze.org/wiki/Dynamite_7"],
+  "comments":"Failing missions now give half the amount of points. Failing missions no longer give 0 event points and forces the player to undergo the same mission again."
 }

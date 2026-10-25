@@ -41,6 +41,96 @@
         {"id":4, "v1":30, "v2":50},
         {"id":5, "v1":30, "v2":50}
     ],
-    "rewards":[],
-    "players_results":[]
+    "rewards":[{
+            "ranking_threshold":1,
+            "rewards":[{"item_id":90002, "number":1}]
+        },{
+            "ranking_threshold":2,
+            "rewards":[{"item_id":90003, "number":1}]
+        },{
+            "ranking_threshold":3,
+            "rewards":[{"item_id":90004, "number":1}]
+        },{
+            "ranking_threshold":4,
+            "rewards":[{"item_id":90005, "number":1}]
+        },{
+            "ranking_threshold":11,
+            "rewards":[{"item_id":90006, "number":1}]
+        },{
+            "ranking_threshold":101,
+            "rewards":[{"item_id":90007, "number":1}]
+        },{
+            "ranking_threshold":1001,
+            "rewards":[{"item_id":90008, "number":1}]
+        },{
+            "ranking_threshold":5001,
+            "rewards":[{"item_id":90009, "number":1}]
+        },{
+            "ranking_threshold":50001,
+            "rewards":[]
+        }
+    ],
+    "players_results":[
+        {"rank":99, "score":2387118},
+        {"rank":30, "score":2661889},
+        {"rank":1488, "score":1620130},
+        {"rank":38, "score":2617421},
+        {"rank":303, "score":2046593},
+        {"rank":101, "score":2379458},
+        {"rank":77, "score":2439863},
+        {"rank":2316, "score":1500915},
+        {"rank":2781, "score":1453648},
+        {"rank":23, "score":2686811},
+        {"rank":67, "score":2473632},
+        {"rank":4186, "score":1350956},
+        {"rank":13, "score":2832091},
+        {"rank":489, "score":1910630},
+        {"rank":1755, "score":1572802},
+        {"rank":28, "score":2670043},
+        {"rank":392, "score":1966869},
+        {"rank":1067, "score":1705991},
+        {"rank":174, "score":2210110},
+        {"rank":1002, "score":1725771},
+        {"rank":751, "score":1798115},
+        {"rank":339, "score":2010383},
+        {"rank":815, "score":1778421},
+        {"rank":167, "score":2222084},
+        {"rank":1820, "score":1563335},
+        {"rank":2534, "score":1477618},
+        {"rank":89, "score":2420542},
+        {"rank":370, "score":1988994},
+        {"rank":1093, "score":1700530},
+        {"rank":17, "score":2740259},
+        {"rank":9, "score":2952451},
+        {"rank":25411, "score":815508},
+        {"rank":2268, "score":1505475},
+        {"rank":6440, "score":1241129},
+        {"rank":264, "score":2077264},
+        {"rank":388, "score":1972501},
+        {"rank":7141, "score":1214824},
+        {"rank":5381, "score":1289236},
+        {"rank":3484, "score":1397400},
+        {"rank":105, "score":2370309},
+        {"rank":168, "score":2219499},
+        {"rank":4874, "score":1314159},
+        {"rank":452, "score":1927492},
+        {"rank":5352, "score":1290747},
+        {"rank":6183, "score":1252647},
+        {"rank":2074, "score":1529697},
+        {"rank":912, "score":       1749212},
+        {"rank":911, "score":        1749830},
+        {"rank":2780, "score":      1453662},
+        {"rank":2782, "score":      1453646},
+        {"rank":39, "score":        2605403},
+        {"rank":37, "score":        2620157}
+    ],
+    "status":2,
+    "media_banner":4013,
+    "media_title":4013,
+    "home_banner_image":4013,
+    "home_pickup_image":4013,
+    "banner":4013,
+    "refs":[
+        
+    ]
 }

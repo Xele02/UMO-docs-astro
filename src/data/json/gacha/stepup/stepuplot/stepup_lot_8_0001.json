@@ -1,0 +1,781 @@
+{
+    "SAKASHO_CURRENT_DATE_TIME": 1762086784,
+    "SAKASHO_CURRENT_MASTER_REVISION": 5,
+    "name": "---",
+    "original_name": "---",
+    "steps": [
+        {
+            "step_index":0,
+            "lots":{
+                "lot_0_normal":{
+                    "count":10,
+                    "items": [
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 277
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 409
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 133
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 13
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 121
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 206
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 62
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 73
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 134
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 85
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 145
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 157
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 25
+                        }
+
+
+                        ,
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 124
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 138
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 161
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x2",
+                            "quantity": 1,
+                            "value": 209
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x2",
+                            "quantity": 1,
+                            "value": 281
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 282
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 414
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 416
+                        }
+                    ],
+                    "probability_per_group_key": {
+                        "rarity_4": "-1 %"
+                    }
+                }
+            }
+        },{
+            "step_index":1,
+            "lots":{
+                "lot_1_normal":{
+                    "count":10,
+                    "items": [
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "1.5 %",
+                            "quantity": 1,
+                            "value": 277
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "1.5 %",
+                            "quantity": 1,
+                            "value": 409
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 133
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 13
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 121
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 206
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 62
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 73
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 134
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 85
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 145
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 157
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 25
+                        },
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "0.714 %",
+                            "quantity": 1,
+                            "value": 279
+                        },
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "0.714 %",
+                            "quantity": 1,
+                            "value": 280
+                        },
+                        
+
+
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 135
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x2",
+                            "quantity": 1,
+                            "value": 17
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 30
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 125
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x2",
+                            "quantity": 1,
+                            "value": 140
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 152
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 162
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 415
+                        }
+                    ],
+                    "probability_per_group_key": {
+                        "rarity_4": "9.9 %"
+                    }
+                }
+            }
+        },{
+            "step_index":2,
+            "lots":{
+                "lot_2_normal":{
+                    "count":10,
+                    "items": [
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 277
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 409
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 133
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 13
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 121
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 206
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 62
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 73
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 134
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 85
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 145
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 157
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 25
+                        },
+
+
+                        
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 16
+                        },
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 28
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 17
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 30
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 91
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 125
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 127
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 281
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x2",
+                            "quantity": 1,
+                            "value": 416
+                        }
+                    ],
+                    "probability_per_group_key": {
+                        "rarity_5": "-1 %"
+                    }
+                }
+            }
+        },{
+            "step_index":3,
+            "lots":{
+                "lot_3_normal":{
+                    "count":10,
+                    "items": [
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 277
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 409
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 133
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 13
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 121
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 206
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 62
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 73
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 134
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 85
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 145
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 157
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 25
+                        },
+
+
+                        
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 16
+                        },
+                        {
+                            "group_key": "rarity_4",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 280
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 30
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x2",
+                            "quantity": 1,
+                            "value": 413
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 89
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 127
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 152
+                        },
+                        {
+                            "group_key": "rarity_3",
+                            "name": "scene",
+                            "probability": "-1 % x1",
+                            "quantity": 1,
+                            "value": 283
+                        }
+                    ],
+                    "probability_per_group_key": {
+                        "rarity_5": "-1 %"
+                    }
+                }
+            }
+        },{
+            "step_index":4,
+            "lots":{
+                "lot_4_normal":{
+                    "count":10,
+                    "items": [
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 277
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "0.75 %",
+                            "quantity": 1,
+                            "value": 409
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 133
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 13
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 121
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 206
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 62
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 73
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 134
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 85
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 145
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 157
+                        },
+                        {
+                            "group_key": "rarity_5",
+                            "name": "scene",
+                            "probability": "-1 %",
+                            "quantity": 1,
+                            "value": 25
+                        }
+                    ],
+                    "probability_per_group_key": {
+                        "rarity_5": "-1 %"
+                    }
+                }
+            }
+        }
+    ]
+}

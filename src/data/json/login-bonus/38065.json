@@ -1,0 +1,29 @@
+{
+  "id": 38065,
+  "name": {
+    "jp": "Mylene birthday"
+  },
+  "description": {
+    "jp": "Mylene birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1549033200,
+  "closed_at": 1549119599,
+  "inventory_message": {
+    "jp": "__ミレーヌのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-02-01T15-03-24_1091351315987361792_1.jpg", "2019-02-02T00-55-51_1091500412065075200_1.jpg"],
+  "status": 2,
+  "home_banner_image": 788,
+  "bg_id": "727"
+}

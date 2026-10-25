@@ -90,14 +90,14 @@ const versionIdx = pageData.fb.version.MFLNKKKEGJH.findIndex(c => c.OFMGALJGDAO 
 <ErrorDisplay client:load />
 <UniqueTooltip client:only="react" />
 
-<ul>
+<ul class="markdown-ul">
   <li>Version : <FbValue database_name="version" path={`MFLNKKKEGJH[].OFMGALJGDAO`} indexes={[versionIdx]} pageData={pageData} /></li>
   <li>Date : <FbValue database_name="version" path={`MFLNKKKEGJH[].IBDFJIDNDJH`} indexes={[versionIdx]} pageData={pageData} display_type="date" /></li>
 </ul>
 
 {divaList && divaList.length != 0 && (<Fragment>
 Divas:
-<ul>
+<ul class="markdown-ul">
 {/*divaList.map((d) => (<li><DivaLink divaId={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
 <DivasList pageData={pageData} ids={divaList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
@@ -105,7 +105,7 @@ Divas:
 
 {costumeList && costumeList.length != 0  && (<Fragment>
 Costumes:
-<ul>
+<ul class="markdown-ul">
 {/*costumeList.map((d) => (<li><CostumeLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
 <CostumesList pageData={pageData} ids={costumeList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
@@ -113,7 +113,7 @@ Costumes:
 
 {valkyrieList && valkyrieList.length != 0  && (<Fragment>
 Valkyries:
-<ul>
+<ul class="markdown-ul">
 {/*valkyrieList.map((d) => (<li><ValkyrieLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
 <ValkyrieList pageData={pageData} ids={valkyrieList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
@@ -121,7 +121,7 @@ Valkyries:
 
 {sceneList && sceneList.length != 0 && (<Fragment>
 Scenes:
-<ul>
+<ul class="markdown-ul">
 {/*sceneList.map((d) => (<li><SceneLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
 <ScenesList pageData={pageData} ids={sceneList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
@@ -129,7 +129,7 @@ Scenes:
 
 {epList && epList.length != 0 && (<Fragment>
 Episodes:
-<ul>
+<ul class="markdown-ul">
 {/*sceneList.map((d) => (<li><SceneLink id={d.BBPHAPFBFHK} pageData={pageData} /></li>))*/}
 <EpisodesList pageData={pageData} ids={epList.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
@@ -137,77 +137,77 @@ Episodes:
 
 {freeMusicList && freeMusicList.length != 0 && (<Fragment>
 Free Musics:
-<ul>
+<ul class="markdown-ul">
 <FreeMusicsList pageData={pageData} ids={freeMusicList.filter(d => d != undefined).map(d => d.NAJHJIHCOON)} />
 </ul>
 </Fragment>)}
 
 {spItems && spItems.length != 0 && (<Fragment>
 Sp Items:
-<ul>
+<ul class="markdown-ul">
 <SpItemsList pageData={pageData} ids={spItems.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
 </ul>
 </Fragment>)}
 
 {energyItems && energyItems.length != 0 && (<Fragment>
 Energy Items:
-<ul>
+<ul class="markdown-ul">
 <EnergyItemsList pageData={pageData} ids={energyItems.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
 </Fragment>)}
 
 {growItems && growItems.length != 0 && (<Fragment>
 Grow Items:
-<ul>
+<ul class="markdown-ul">
 <GrowItemsList pageData={pageData} ids={growItems.filter(d => d != undefined).map(d => d.BBPHAPFBFHK)} />
 </ul>
 </Fragment>)}
 
 {medals && medals.length != 0 && (<Fragment>
 Medals:
-<ul>
+<ul class="markdown-ul">
 <MedalsList pageData={pageData} ids={medals.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
 </ul>
 </Fragment>)}
 
 {gachaTickets && gachaTickets.length != 0 && (<Fragment>
 Gacha Tickets:
-<ul>
+<ul class="markdown-ul">
 <GachaTicketsList pageData={pageData} ids={gachaTickets.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
 </ul>
 </Fragment>)}
 
 {eventGachaTickets && eventGachaTickets.length != 0 && (<Fragment>
 Event Gacha Tickets:
-<ul>
+<ul class="markdown-ul">
 <EventGachaTicketsList pageData={pageData} ids={eventGachaTickets.filter(d => d != undefined).map(d => d.PPFNGGCBJKC)} />
 </ul>
 </Fragment>)}
 
 {tips && tips.length != 0  && (<Fragment>
 Tips:
-<ul>
+<ul class="markdown-ul">
 {tips.map((d) => (<li><a href={getUrl("tips", d.BBPHAPFBFHK, pageData)}>{d.BBPHAPFBFHK} - {pageData.language.tipsDb_text.jp["tips_"+(d.BBPHAPFBFHK-1).toString().padStart(4, '0')+"_title"]}</a></li>))}
 </ul>
 </Fragment>)}
 
 {adventureList && adventureList.length != 0  && (<Fragment>
 Adventures:
-<ul>
+<ul class="markdown-ul">
 {adventureList.map((d) => (<li><AdventureLink id={d.JCIIGMCDKAH} pageData={pageData} /></li>))}
 </ul>
 </Fragment>)}
 
 {snsRoomList && snsRoomList.length != 0 && (<Fragment>
 SNS Rooms:
-<ul>
+<ul class="markdown-ul">
 {snsRoomList.map((d) => (<li><SnsRoomLink roomId={d.OCCGFNHHECN} pageData={pageData} /></li>))}
 </ul>
 </Fragment>)}
 
 {snsTalkList && snsTalkList.length != 0  && (<Fragment>
 SNS Talks:
-<ul>
+<ul class="markdown-ul">
 {snsTalkList.map((d) => (<li><SnsTalkLink talkId={d.BBPHAPFBFHK} pageData={pageData} /></li>))}
 </ul>
 </Fragment>)}

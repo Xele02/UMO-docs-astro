@@ -15,6 +15,7 @@ import { ItemLinkType } from "@components/item/ItemLink/helpers_client2";
 import { getItemId } from '@components/item/herlper_client';
 import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
 import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { getStringValue } from '@components/helpers_client';
 
 
 
@@ -40,8 +41,8 @@ const {id, pageData} = Astro.props;
 
 const idx = pageData.database.login_bonuses.findIndex(d => d.id == id) || 0;
 const loginData = pageData.database.login_bonuses[idx];
-const title = pageData.language.string_literals.jp[loginData.name] || loginData.name;
-const bg_id = parseInt(loginData.name_for_apis.split("_bg_")[1])
+const title = getStringValue(loginData.name, pageData);
+const bg_id = loginData.bg_id;
 
 const textsData = [
   {
@@ -51,11 +52,50 @@ const textsData = [
   },
   {
     name:"Description",
-    id:loginData.description,
+    id:loginData.description || "",
+    bank:"string_literals"
+  },
+  {
+    name:"Inventory Text",
+    id:loginData.inventory_message,
     bank:"string_literals"
   }
 ] as const satisfies TranslatedTextTableRowPropsNoLangArray
 
+const needHomeBanner = loginData.type != "regular" && loginData.type != "comback1" && loginData.type != "comback2";
+const needBg = loginData.type != "regular";
+
+/*const simpleVersion:LoginBonusSchemaSimple = {
+    id:loginData.id,
+    name:loginData.name.startsWith("UMO_login_") ? { bank:"string_literals", id:loginData.name } : {
+        "jp":loginData.name
+    },
+    description:loginData.description.startsWith("UMO_login_") ? { bank:"string_literals", id:loginData.description } : {
+        "jp":loginData.description
+    },
+    type:loginData.name_for_apis.split("_")[0],
+    opened_at:loginData.opened_at,
+    closed_at:loginData.closed_at,
+    inventory_message:loginData.prizes?.[0]?.inventory_message != null ? loginData.prizes[0].inventory_message.startsWith("UMO_login_") ? { bank:"string_literals", id:loginData.prizes[0].inventory_message } : {
+        "jp":loginData.prizes[0].inventory_message
+    } : null,
+    prizes:loginData.prizes?.map(d => ({
+        items:d.items.map(it => ({
+            item_id:getItemId(it.type, it.name, it.value),
+            count:it.count
+        }))
+    })) || null,
+    refs:loginData.refs,
+    status:loginData.status,
+    comments:loginData.comments,
+    home_banner_image:loginData.home_banner_image
+}
+if(loginData.name_for_apis.split("_")?.[3] != null)
+    simpleVersion["bg_id"] = loginData.name_for_apis.split("_")?.[3];
+if(loginData.repeat_with_count == true && loginData.max_count != null)
+    simpleVersion["repeat_with_count"] = loginData.max_count;
+if(loginData.repeat_with_period == true && loginData.max_period != null)
+    simpleVersion["repeat_with_period"] = loginData.max_period;*/
 
 ---
 <StarlightPage frontmatter={{title:title}}>
@@ -66,16 +106,17 @@ const textsData = [
 
 <h2>Basic infos</h2>
 
-<ul>
+<ul class="markdown-ul">
     <li>Id : <DatabaseValue database_name="login_bonuses" path=`[].id` indexes={[idx]} pageData={pageData} /></li>
-    <li>API name : <DatabaseValue database_name="login_bonuses" path=`[].name_for_apis` indexes={[idx]} pageData={pageData} /></li>
-    <li>Start date : <DatabaseValue database_name="login_bonuses" path=`[].opened_at` indexes={[idx]} display_type="date" pageData={pageData} /></li>
-    <li>End date : <DatabaseValue database_name="login_bonuses" path=`[].closed_at` indexes={[idx]} display_type="date" pageData={pageData} /></li>
-    <li>Reset date : <DatabaseValue database_name="login_bonuses" path=`[].reset_at` indexes={[idx]} display_type="date" pageData={pageData} /></li>
-    <li>Max days : <DatabaseValue database_name="login_bonuses" path=`[].max_count` indexes={[idx]} pageData={pageData} /></li>
-    <li>Max period : <DatabaseValue database_name="login_bonuses" path=`[].max_period` indexes={[idx]} pageData={pageData} /></li>
-    <li>Repeat on count : <DatabaseValue database_name="login_bonuses" path=`[].repeat_with_count` indexes={[idx]} pageData={pageData} /></li>
-    <li>Repeat on period : <DatabaseValue database_name="login_bonuses" path=`[].repeat_with_period` indexes={[idx]} pageData={pageData} /></li>
+    <li>Type : <DatabaseValue database_name="login_bonuses" path=`[].type` indexes={[idx]} pageData={pageData} /></li>
+    <!-- <li>API name : <DatabaseValue database_name="login_bonuses" path=`[].name_for_apis` indexes={[idx]} pageData={pageData} /></li> -->
+    <li>Start date : <DatabaseValue database_name="login_bonuses" path=`[].opened_at` indexes={[idx]} display_type="datefull" pageData={pageData} missing_value=-0.1 /></li>
+    <li>End date : <DatabaseValue database_name="login_bonuses" path=`[].closed_at` indexes={[idx]} display_type="datefull" pageData={pageData} missing_value=-0.1 /></li>
+    <!-- <li>Reset date : <DatabaseValue database_name="login_bonuses" path=`[].reset_at` indexes={[idx]} display_type="date" pageData={pageData} /></li> -->
+    <!-- <li>Max days : <DatabaseValue database_name="login_bonuses" path=`[].max_count` indexes={[idx]} pageData={pageData} /></li>
+    <li>Max period : <DatabaseValue database_name="login_bonuses" path=`[].max_period` indexes={[idx]} pageData={pageData} /></li> -->
+    <li>Repeat on count : {loginData.repeat_with_count ? <DatabaseValue database_name="login_bonuses" path=`[].repeat_with_count` indexes={[idx]} pageData={pageData} /> : "None"}</li>
+    <li>Repeat on period : {loginData.repeat_with_period ? <DatabaseValue database_name="login_bonuses" path=`[].repeat_with_period` indexes={[idx]} pageData={pageData} /> : "None"}</li>
 </ul>
 
 
@@ -87,25 +128,27 @@ const textsData = [
 
 <h3>Rewards</h3>
 
-
-<LanguageTabs>
-    {(context:any) => (
+{!loginData.prizes ?
+    <Aside type="caution">Missing data</Aside>
+ :
         <table>
-            <tr><th>Day</th><th>Text</th><th>Item</th></tr>
+            <tr><th>Day</th><th>Item</th></tr>
             {
-                loginData.prizes?.map((c, idx_c) => (
+                Array.isArray(loginData.prizes) && loginData.prizes?.map((c, idx_c) => (
                     <tr>
-                        <td><DatabaseValue database_name="login_bonuses" path={`[].prizes[].required_count`} indexes={[idx, idx_c]} pageData={pageData} /></td>
-                        <td><LanguageLink bank="string_literals" language={context.language} id={c.inventory_message} /><br />
-                        <TranslatedString bank="string_literals" language={context.language} id={c.inventory_message} pageData={pageData} /></td>
+                        <td>{idx_c + 1}</td>
+                        {/* <td><DatabaseValue database_name="login_bonuses" path={`[].prizes[].required_count`} indexes={[idx, idx_c]} pageData={pageData} /></td> */}
+                        {/* <td><LanguageLink bank="string_literals" language={context.language} id={c.inventory_message} /><br />
+                        <TranslatedString bank="string_literals" language={context.language} id={c.inventory_message} pageData={pageData} /></td> */}
                         <td>
                             {c.items.map((it, idx_it) => (
                                 <div class="inline_item_image">
-                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].type`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
+                                {/* <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].type`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
                                 <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].name`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
-                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].value`} indexes={[idx, idx_c, idx_it]} pageData={pageData} /><br />
-                                <ItemLink id={getItemId(it.type, it.name, it.value)} pageData={pageData} type={ItemLinkType.Image} />
-                                x<DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].count`} indexes={[idx, idx_c, idx_it]} pageData={pageData} />
+                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].value`} indexes={[idx, idx_c, idx_it]} pageData={pageData} /><br /> */}
+                                <DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].item_id`} indexes={[idx, idx_c, idx_it]} pageData={pageData} missing_value={-0.1}/><br />
+                                <ItemLink id={it.item_id} pageData={pageData} type={ItemLinkType.Image} />
+                                x<DatabaseValue database_name="login_bonuses" path={`[].prizes[].items[].count`} indexes={[idx, idx_c, idx_it]} pageData={pageData} missing_value={-0.1} />
                                 </div>
                             ))}
                         </td>
@@ -113,18 +156,20 @@ const textsData = [
                 ))
             }
         </table>
-    )}
-</LanguageTabs>
+}
 
 
 <h2>Images</h2>
 <Tabs>
-{bg_id > 0 && (
+{ needBg ? (
 <TabItem label="Background">
-<img src={"/data/images/login-bonus/bgs/"+bg_id.toString().padStart(2, '0')+".jpg"} />
+{bg_id ? (
+<DatabaseValue database_name="login_bonuses" path={`[].bg_id`} indexes={[idx]} pageData={pageData} /><br />
+<img src={"/data/images/login-bonus/bgs/"+parseInt(bg_id).toString().padStart(2, '0')+".jpg"} />
+) : <Aside type="caution">Missing image</Aside>}
 </TabItem>
-)}
-{loginData.home_banner_image ? <TabItem label="Home banner"><img src={"/data/images/home_banners/general/"+loginData.home_banner_image+".png"} /></TabItem> : ""}
+) : ""}
+{needHomeBanner ? <TabItem label="Home banner">{loginData.home_banner_image && loginData.home_banner_image > 0 ? <img src={"/data/images/home_banners/general/"+loginData.home_banner_image+".png"} /> : <Aside type="caution">Missing image</Aside>}</TabItem> : ""}
 </Tabs>
 
 
@@ -134,5 +179,10 @@ const textsData = [
 {loginData.refs.map(c => c && <TabItem label={c}><img src={"/data/images/refs/"+c} /></TabItem>)}
 </Tabs>
 ) :"" }
+
+{ loginData.comments ? (
+<h2>Comments</h2>
+<span>{loginData.comments}</span>
+) : "" }
 
 </StarlightPage>

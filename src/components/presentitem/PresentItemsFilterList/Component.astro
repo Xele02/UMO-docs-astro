@@ -1,0 +1,36 @@
+---
+import { PresentItemsList, pageDataPresentItemsListSpec } from './Component.tsx'
+import type { DeepType } from '@components/helpers_client';
+import { PageDataSpecBuilder, type PageDataSpecBuilderInfer } from '@components/pagedatabuilder/helpers_client';
+
+export const _pageDataValidSpec = (
+    new PageDataSpecBuilder()
+    .addDatabaseDeepPick("present_item", "CDENCMNHNGA[].PPFNGGCBJKC"))
+type PageDataValid = PageDataSpecBuilderInfer<typeof _pageDataValidSpec>
+export const pageDataPresentItemsFilterListSpec = (
+    new PageDataSpecBuilder()
+    .addBuilder(_pageDataValidSpec)
+    .addBuilder(pageDataPresentItemsListSpec)
+    .addFlag("PresentItemsFilterList"))
+type PageDataPresentItemsFilterList = PageDataSpecBuilderInfer<typeof pageDataPresentItemsFilterListSpec>
+
+export interface Props
+{
+    pageData:PageDataPresentItemsFilterList
+    hydrate?:boolean
+    ids?:number[]
+}
+
+type Valid = DeepType<PageDataValid, "database.present_item.CDENCMNHNGA[]">
+
+const isValid = (info:Valid) =>
+{
+    return info && info.PPFNGGCBJKC && (!Astro.props.ids || Astro.props.ids.includes(info.PPFNGGCBJKC));
+}
+
+const hydrate = Astro.props.hydrate || false;
+const filteredPageData = Astro.props.pageData;
+const list = filteredPageData.database.present_item.CDENCMNHNGA.filter(c => isValid(c)).map(d => d.PPFNGGCBJKC);
+---
+{hydrate && <PresentItemsList ids={list} pageData={filteredPageData} client:if={hydrate} hydrate={hydrate} />}
+{!hydrate && <PresentItemsList ids={list} pageData={filteredPageData} hydrate={hydrate} />}

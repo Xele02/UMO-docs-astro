@@ -28,8 +28,6 @@
         "pickup_image":41002,
         "product_image":41002,
         "title_image":41002,
-        "media_title":41002,
-        "media_banner":41002,
         "refs":["2017-10-17T13-54-09_920286816057491458_1.jpg",
             "2017-10-17T15-09-18_920305729377939458_1.jpg"
         ]
@@ -40,15 +38,15 @@
         "buy_limit":0,
         "opened_at":0,
         "item_set_name_for_api":[ 
-            "normal_lot_4_1002_1_rare4only",
             "normal_lot_4_1002_0_assured",
-            "normal_lot_4_1002_1_rare4only",
-            "normal_lot_4_1002_1_rare4only",
-            "normal_lot_4_1002_1_rare4only",
-            "normal_lot_4_1002_1_rare4only",
-            "normal_lot_4_1002_1_rare4only",
-            "normal_lot_4_1002_1_rare4only",
-            "normal_lot_4_1002_1_rare4only",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
+            "normal_lot_4_1002_0_assured",
             "normal_lot_4_1002_1_rare4only"
         ],
         "name":"",

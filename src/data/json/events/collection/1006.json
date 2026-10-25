@@ -197,7 +197,7 @@
     {
       "id": -1,
       "point": 1900,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130001,
@@ -249,7 +249,7 @@
     {
       "id": -1,
       "point": 3100,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -314,7 +314,7 @@
     {
       "id": -1,
       "point": 5400,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130004,
@@ -327,7 +327,7 @@
     {
       "id": -1,
       "point": 5900,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130005,
@@ -366,7 +366,7 @@
     {
       "id": -1,
       "point": 7400,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130006,
@@ -418,7 +418,7 @@
     {
       "id": -1,
       "point": 9400,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130001,
@@ -444,7 +444,7 @@
     {
       "id": -1,
       "point": 10600,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -470,7 +470,7 @@
     {
       "id": -1,
       "point": 11900,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130003,
@@ -535,7 +535,7 @@
     {
       "id": -1,
       "point": 16500,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130001,
@@ -561,7 +561,7 @@
     {
       "id": -1,
       "point": 19000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -587,7 +587,7 @@
     {
       "id": -1,
       "point": 22000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130003,
@@ -600,7 +600,7 @@
     {
       "id": -1,
       "point": 24000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130004,
@@ -626,7 +626,7 @@
     {
       "id": -1,
       "point": 28000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130005,
@@ -665,7 +665,7 @@
     {
       "id": -1,
       "point": 35000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130006,
@@ -730,7 +730,7 @@
     {
       "id": -1,
       "point": 50000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -743,7 +743,7 @@
     {
       "id": -1,
       "point": 53000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130003,
@@ -769,7 +769,7 @@
     {
       "id": -1,
       "point": 59000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130005,
@@ -782,7 +782,7 @@
     {
       "id": -1,
       "point": 62000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130006,
@@ -821,7 +821,7 @@
     {
       "id": -1,
       "point": 74000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -834,7 +834,7 @@
     {
       "id": -1,
       "point": 79000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130003,
@@ -899,7 +899,7 @@
     {
       "id": -1,
       "point": 104000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -912,7 +912,7 @@
     {
       "id": -1,
       "point": 109000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130003,
@@ -925,7 +925,7 @@
     {
       "id": -1,
       "point": 114000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130005,
@@ -938,7 +938,7 @@
     {
       "id": -1,
       "point": 119000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130006,
@@ -951,7 +951,7 @@
     {
       "id": -1,
       "point": 124000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130002,
@@ -964,7 +964,7 @@
     {
       "id": -1,
       "point": 129000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130003,
@@ -990,7 +990,7 @@
     {
       "id": -1,
       "point": 139000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130005,
@@ -1003,7 +1003,7 @@
     {
       "id": -1,
       "point": 144000,
-      "pickup": true,
+      "pickup": false,
       "rewards": [
         {
           "item_id": 130006,
@@ -1051,6 +1051,78 @@
       "bonus": 0,
       "opent_at": 1514440800,
       "close_at": 1514473199
+    },
+    {
+      "id": 4,
+      "enabled": 2,
+      "free_music": 186,
+      "bonus": 0,
+      "opent_at": 1514473200,
+      "close_at": 1546095599
+    },
+    {
+      "id": 5,
+      "enabled": 2,
+      "free_music": 187,
+      "bonus": 0,
+      "opent_at": 1514473200,
+      "close_at": 1546095599
+    },
+    {
+      "id": 6,
+      "enabled": 2,
+      "free_music": 188,
+      "bonus": 0,
+      "opent_at": 1514473200,
+      "close_at": 1546095599
+    },
+    {
+      "id": 7,
+      "enabled": 2,
+      "free_music": 189,
+      "bonus": 0,
+      "opent_at": 1546095600,
+      "close_at": 1546181999
+    },
+    {
+      "id": 8,
+      "enabled": 2,
+      "free_music": 190,
+      "bonus": 0,
+      "opent_at": 1546095600,
+      "close_at": 1546181999
+    },
+    {
+      "id": 9,
+      "enabled": 2,
+      "free_music": 191,
+      "bonus": 0,
+      "opent_at": 1546095600,
+      "close_at": 1546181999
+    },
+    {
+      "id": 10,
+      "enabled": 2,
+      "free_music": 192,
+      "bonus": 0,
+      "opent_at": 1546182000,
+      "close_at": 1514721599
+    },
+    {
+      "id": 11,
+      "enabled": 2,
+      "free_music": 193,
+      "bonus": 0,
+      "opent_at": 1546182000,
+      "close_at": 1514721599
+    },
+    {
+      "id": 12,
+      "enabled": 2,
+      "free_music": 194,
+      "bonus": 0,
+      "opent_at": 1546182000,
+      "close_at": 1514721599
     }
   ],
   "quests": [
@@ -1071,7 +1143,7 @@
       "target_clear_condition_id": 0,
       "target_clear_condition_value": 10,
       "target_clear_count": 1,
-      "item_id": -1,
+      "item_id": 50130,
       "item_count": 1,
       "slt": 0,
       "slt2": 0,
@@ -1103,6 +1175,60 @@
       "slt": 0,
       "slt2": 0,
       "link_quest_id": 0,
+      "order": -1,
+      "opened_at": -1,
+      "close_at": -1,
+      "is_limited": false
+    },
+    {
+      "desc": "【デイリー】イベント楽曲の\n恋! ハレイション THE WARを1回クリアしよう",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 184,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": -1,
+      "target_clear_condition_id": -1,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 190006,
+      "item_count": 1,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
+      "order": -1,
+      "opened_at": -1,
+      "close_at": -1,
+      "is_limited": false
+    },
+    {
+      "desc": "【デイリー】イベント楽曲の\nAXIA～ダイスキでダイキライ～を1回クリアしよう",
+      "desc_balloon": "",
+      "enabled": 2,
+      "LMPPENOILPF": 0,
+      "id": -1,
+      "type": 1,
+      "target_music_type": 1,
+      "target_music_condition_id": 185,
+      "target_difficulty_type": 0,
+      "target_unit_type": 0,
+      "target_unit_condition_id": 0,
+      "target_unit_condition_value": 0,
+      "target_clear_type": -1,
+      "target_clear_condition_id": -1,
+      "target_clear_condition_value": 0,
+      "target_clear_count": 1,
+      "item_id": 190006,
+      "item_count": 1,
+      "slt": 0,
+      "slt2": 0,
+      "link_quest_id": -1,
       "order": -1,
       "opened_at": -1,
       "close_at": -1,
@@ -1153,7 +1279,7 @@
       "target_clear_condition_value": 0,
       "target_clear_count": 5,
       "item_id": 190006,
-      "item_count": 1,
+      "item_count": 2,
       "slt": 0,
       "slt2": 0,
       "link_quest_id": -1,
@@ -1298,7 +1424,7 @@
       "is_limited": false
     },
     {
-      "desc": "1月7日20:59までにホームで歌姫をタップしよう",
+      "desc": "1月7日20:59までに\nホームで歌姫をタップしよう",
       "desc_balloon": "",
       "enabled": 2,
       "LMPPENOILPF": 0,
@@ -1673,6 +1799,52 @@
     }
   ],
   "players_results":[
+    {"rank":147, "point":346351},
+    {"rank":91, "point":582576},
+    {"rank":611, "point":215652},
+    {"rank":2339, "point":140998},
+    {"rank":53, "point":614032},
+    {"rank":5681, "point":83056},
+    {"rank":475, "point":234984},
+    {"rank":501, "point":231613},
+    {"rank":1293, "point":168694},
+    {"rank":50, "point":619808},
+    {"rank":51, "point":619262},
+    {"rank":904, "point":191920},
+    {"rank":136, "point":380574},
+    {"rank":2340, "point":140988},
+    {"rank":8668, "point":62600},
+    {"rank":905, "point":191916},
+    {"rank":903, "point":     192104},
+    {"rank":904, "point":     191920},
+    {"rank":16559, "point":39938},
+    {"rank":4499, "point":96273},
+    {"rank":15, "point":778584},
+    {"rank":968, "point":187954},
+    {"rank":2857, "point":124579},
+    {"rank":4128, "point":99566},
+    {"rank":244, "point":275324},
+    {"rank":39618, "point":16539},
+    {"rank":70, "point":594483},
+    {"rank":1605, "point":158265},
+    {"rank":1013, "point":185272},
+    {"rank":9365, "point":59893},
+    {"rank":3050, "point":119247},
+    {"rank":508, "point":230629},
+    {"rank":13911, "point":45747},
+    {"rank":794, "point":198113},
+    {"rank":4708, "point":94916},
+    {"rank":236, "point":276900},
+    {"rank":268, "point":267130},
+    {"rank":121460, "point":766},
+    {"rank":232, "point":278051},
+    {"rank":112, "point":473182},
+    {"rank":465, "point":235926},
+    {"rank":10, "point":929253},
+    {"rank":100, "point":     573672},
+    {"rank":500, "point":     231822},
+    {"rank":1000, "point":    186215},
+    {"rank":154525, "point":0}
   ],
   "status":2,
   "media_banner":1006,
@@ -1683,7 +1855,8 @@
   "media_title":1006,
   "background":1006,
   "refs":["2017-12-28T06-13-28_946262807208648704_1.jpg",
-    "2017-12-28T06-29-45_946266905215561728_2.jpg"
+    "2017-12-28T06-29-45_946266905215561728_2.jpg",
+    "2017-12-30T01-25-22_946915078200266752_1.jpg"
   ],
   "sources_url":["https://utamacross.miraheze.org/wiki/Super_Dimension_Countdown_Live_%2717"]
 }

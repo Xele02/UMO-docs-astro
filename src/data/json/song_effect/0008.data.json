@@ -1,0 +1,88 @@
+
+{
+    "m_mikeReplaceTargetList" : [
+    ],
+    "m_stageLightingList"     : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "7",
+            "costumeModelId" : "29",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_cameraClipList"        : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "7",
+            "costumeModelId" : "29",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_divaClipList"          : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "7",
+            "costumeModelId" : "29",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_stagePrefabList"       : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "7",
+            "costumeModelId" : "29",
+            "valkyrieId"     : "0",
+            "pilotId"        : "0",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_divaPrefabList"        : [
+    ],
+    "m_voiceChangerList"      : [
+    ],
+    "m_movieList"             : [
+        {
+            "bundleId" : "1",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "20",
+            "pilotId"        : "9",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        },
+        {
+            "bundleId" : "2",
+            "divaId"   : "0",
+            "costumeModelId" : "0",
+            "valkyrieId"     : "37",
+            "pilotId"        : "9",
+            "positionId"     : "0",
+            "directionGroupId" : "0"
+        }
+    ],
+    "m_stageChangerList"      : [
+    ],
+    "m_startOffsetSec"        : "1",
+    "m_psylliumOverride"      : "False",
+    "m_psylliumColor"         : "FFFFFFFF",
+    "m_mikeStandOffsetRate"   : "1"
+}

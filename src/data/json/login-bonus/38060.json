@@ -1,0 +1,31 @@
+{
+  "id": 38060,
+  "name": {
+    "jp": "Ozma birthday"
+  },
+  "description": {
+    "jp": "Ozma birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1546614000,
+  "closed_at": 1546700399,
+  "inventory_message": {
+    "jp": "__オズマのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2019-01-04T15-04-07_1081204636982206465_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 786,
+  "bg_id": "15"
+}

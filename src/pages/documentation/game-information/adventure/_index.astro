@@ -27,7 +27,7 @@ const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())/*.add
 
 <h3>Tutorial</h3>
 
-<ul>
+<ul class="markdown-ul">
 <li><AdventureLink id={1} pageData={pageData} content="Adventure 1" /> : Start of the tutorial, then go in the <code>RhythmAdjust</code> scene.</li>
 <li><AdventureLink id={2} pageData={pageData} content="Adventure 2" /> : After the first song. Move to the tuto gacha after.</li>
 <li><AdventureLink id={3} pageData={pageData} content="Adventure 3" /> : After the gacha and plate setup. Start the second song after and go to adventure 4 after.</li>
@@ -38,7 +38,7 @@ const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())/*.add
 
 <p>Others adventure :</p>
 
-<ul>
+<ul class="markdown-ul">
 <li>Valkyrie upgrade unlock : From db value <DatabaseValue pageData={pageData} database_name="system" path=`OHJFBLFELNK[]` indexes={["valkyrietuneup_first_adv_id"]} /> : Adventure <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[(pageData.database.system.OHJFBLFELNK.get("valkyrietuneup_first_adv_id") || 0) - 1].KKPPFAHFOJI || 0}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[((pageData.database.system.OHJFBLFELNK.get("valkyrietuneup_first_adv_id") || 0) - 1)]} /></AdventureLink>.</li>
 <li>First VOP : Should read "first_adv_id" from db System which is not set, fallback on the <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[87].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path=`CDENCMNHNGA[].KKPPFAHFOJI` indexes={[87]} /></AdventureLink>.</li>
 <li>RareBreak Adventure : From db value <DatabaseValue pageData={pageData} database_name="system" path=`OHJFBLFELNK[]` indexes={["rare_break_adv_id"]} /> : Adventure <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[(pageData.database.system.OHJFBLFELNK.get("rare_break_adv_id") || 0) - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[((pageData.database.system.OHJFBLFELNK.get("rare_break_adv_id") || 0) - 1)]} /></AdventureLink>.</li>
@@ -59,7 +59,7 @@ const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())/*.add
     return <article class=" margin-bottom--lg">
       <strong>{/*story.PPFNGGCBJKC_Id*/} Event {story.OAFJONPIFGM}</strong>
       <EventBanner id={story.OAFJONPIFGM} />
-      <ul>
+      <ul class="markdown-ul">
         {parts.map(p => <li> {/*p.LOHMKCPKBON*/} <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[p.LOHMKCPKBON - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[(p.LOHMKCPKBON - 1)]} /></AdventureLink></li>)}
       </ul>
     </article>;
@@ -78,7 +78,7 @@ const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())/*.add
     return <article class=" margin-bottom--lg">
       <a href={getUrl("scene", (story.OAFJONPIFGM)%1000000, pageData)}><strong>Card {(story.OAFJONPIFGM)%1000000}</strong></a>
       <EventBanner id={story.OAFJONPIFGM} />
-      <ul>
+      <ul class="markdown-ul">
         {parts.map(p => <li> {/*p.LOHMKCPKBON*/} <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[p.LOHMKCPKBON - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={"CDENCMNHNGA[].KKPPFAHFOJI"} indexes={[(p.LOHMKCPKBON - 1)]} /></AdventureLink></li>)}
       </ul>
     </article>;
@@ -96,7 +96,7 @@ const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build())/*.add
     return <article class=" margin-bottom--lg">
         <strong>{story.PPFNGGCBJKC} {story.OAFJONPIFGM}</strong>
         <EventBanner id={story.OAFJONPIFGM} />
-        <ul>
+        <ul class="markdown-ul">
           {parts.map(p => <li> {/*p[1].LOHMKCPKBON*/} <AdventureLink pageData={pageData} id={pageData.database.adventure.CDENCMNHNGA[p.LOHMKCPKBON - 1].KKPPFAHFOJI}><DatabaseValue pageData={pageData} database_name="adventure" path={`CDENCMNHNGA[].KKPPFAHFOJI`} indexes={[(p.LOHMKCPKBON - 1)]} /></AdventureLink></li>)}
         </ul>
       </article>;

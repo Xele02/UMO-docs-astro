@@ -1,0 +1,79 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DatabaseValue from '@components/database/DatabaseValue/Component.astro';
+import LanguageTabs from '@components/language/LanguageTabs.astro';
+import type { TranslatedTextTableRowPropsNoLangArray } from '@components/language/TranslatedTextTable/Row/helpers_client';
+import { PageDataBuilder } from '@components/pagedatabuilder/helpers_server';
+import { getSlugParam, slugSpecBuilder } from '@components/route_helpers_client';
+import { UniqueTooltip } from '@components/tooltip/Tooltip';
+import TranslatedTextTable from "@components/language/TranslatedTextTable/Component.astro"
+import MvTicketImage from '@components/mvticket/MvTicketImage/Component';
+import { getMvTicketImageUrl, pageDataMvTicketImageSpec } from '@components/mvticket/MvTicketImage/helpers_client';
+import GameVersion from '@components/version/GameVersion/Component.astro';
+import { PageDataSpecBuilder } from '@components/pagedatabuilder/helpers_client';
+import { pageDataGameVersionSpec } from '@components/version/GameVersion/helpers_client';
+
+
+export async function getStaticPaths() {
+  const pageData = await new PageDataBuilder().addSpec(slugSpecBuilder["mvticket"].build())
+    .then(b => b.addDatabaseData(["mv_ticket"]))
+    .then(b => b.build());
+
+  const pageDataSpec = new PageDataSpecBuilder()
+    .addLanguage(["master"])
+    .addDatabase(["mv_ticket"])
+    .addBuilder(pageDataMvTicketImageSpec)
+    .addBuilder(pageDataGameVersionSpec)
+  const pageData2 = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+
+  return pageData.database.mv_ticket.CDENCMNHNGA.map(s =>
+    ({
+      params:{id:getSlugParam("mvticket", s.PPFNGGCBJKC, pageData)},
+      props:{id:s.PPFNGGCBJKC, pageData:pageData2}
+    })
+  );
+}
+
+const {id, pageData} = Astro.props;
+
+const mvItemData = pageData.database.mv_ticket.CDENCMNHNGA[id - 1];
+const id4 = id.toString().padStart(4, '0');
+const mvTicketName = pageData.language.master.jp["mvtk_nm_"+id4];
+
+const textsData = [
+  {
+    name:"Name",
+    id:"mvtk_nm_"+id4,
+    bank:"master"
+  },
+  {
+    name:"Description",
+    id:"mvtk_dsc_"+id4,
+    bank:"master"
+  }
+] as const satisfies TranslatedTextTableRowPropsNoLangArray;
+const ogImage = Astro.site + getMvTicketImageUrl({id:id, pageData:pageData});
+
+---
+<StarlightPage frontmatter={{title:mvTicketName, head:[{tag:'meta', attrs:{property:'og:image', content:ogImage}}]}}>
+
+<div style={{position:'relative'}}><div style={{position: 'absolute',top:'-100px', right:'-50px', width:'40%'}}><MvTicketImage id={id} pageData={pageData} /></div></div>
+
+<UniqueTooltip client:only="react" />
+
+<h2>Basic Infos</h2>
+
+<ul class="markdown-ul">
+    <li>Id : <DatabaseValue database_name="mv_ticket" path={`CDENCMNHNGA[].PPFNGGCBJKC`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Rarity : <DatabaseValue database_name="mv_ticket" path={`CDENCMNHNGA[].EKLIPGELKCL`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Value : <DatabaseValue database_name="mv_ticket" path={`CDENCMNHNGA[].JBGEEPFKIGG`} indexes={[id - 1]} pageData={pageData} /></li>
+    <li>Version : <DatabaseValue database_name="mv_ticket" path={`CDENCMNHNGA[].IJEKNCDIIAE`} indexes={[id - 1]} pageData={pageData} /><GameVersion pageData={pageData} version={mvItemData.IJEKNCDIIAE} /></li>
+</ul>
+
+<h2>Texts</h2>
+
+<LanguageTabs>
+    {(context:any) => <TranslatedTextTable pageData={pageData} data={textsData.map(c => ({...c, language:context.language}))} />}
+</LanguageTabs>
+
+</StarlightPage>

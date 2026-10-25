@@ -7,6 +7,7 @@ description: Installation instructions for running the game on Android.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
 ## Requirement
 
@@ -21,9 +22,9 @@ There is 3 possible method to install the game. Select the one that fit the most
   </TabItem>
   <TabItem value="method3" label="Method 3">
     Only use a android Phone. If you don't have a PC, you can use this. It will download the data from the UMO server through internet.
-:::info
+<Aside>
 Use it when your phone is connected to Wifi. There will be 14GB to download.
-:::
+</Aside>
   </TabItem>
 </Tabs>
 
@@ -53,18 +54,18 @@ The original game datas. You can download them here:
   * [Torrent file](https://www.xele.org/UMO_ZipFiles.torrent)
   * Google Drive : [UtaMacrossDataArchive.zip](https://drive.google.com/file/d/1DkJTZTH7w4zVNdJGkZZZeSwrPAi-MqTx/view?usp=drive_link)
 
-:::warning
+<Aside type="caution">
 There is a download limit on google drive. Prefer the torrent.
-:::
+</Aside>
   </TabItem>
   <TabItem value="method2" label="Method 2">
 The original game datas. You can download them here:
   * [Torrent file](https://www.xele.org/UMO_ZipFiles.torrent)
   * Google Drive : [UtaMacrossDataArchive.zip](https://drive.google.com/file/d/1DkJTZTH7w4zVNdJGkZZZeSwrPAi-MqTx/view?usp=drive_link) +
 [UtaMacrossDataArchivePCPatch.zip](https://drive.google.com/file/d/1AVh205ldMWKijHWwbE-M1FN8d0kg0w-6/view?usp=drive_link)
-:::warning
+<Aside type="caution">
 There is a download limit on google drive. Prefer the torrent.
-:::
+</Aside>
   </TabItem>
   <TabItem value="method3" label="Method 3">
 Not used. The game will download the data on UMO server.
@@ -73,9 +74,9 @@ Not used. The game will download the data on UMO server.
 
 ### Android phone
 
-:::warning
+<Aside type="caution">
 UMO is only natively compatible with ARM phone (ARM7/ARM64). Some emulators or x86 phones can possibly run it too if they use libhoudini.
-:::
+</Aside>
 
 <details>
 
@@ -111,9 +112,9 @@ Install the game apk on your Android device. Your device may require you to allo
 * Extract and copy the data & mx folders directly to your device at this location: Android/data/com.UtaMacrossOffline.UtaMacrossOffline/files/
 ![image](https://github.com/Xele02/UMO/assets/2817631/1219fe8c-7c7a-43b6-b742-402a7c24aac4)
 
-:::warning
+<Aside type="caution">
 You may not be able to use this method on Android 11 and above because the data folder is locked. If this is the case, try `Method 2` or `Method 3`.
-:::
+</Aside>
   </TabItem>
   <TabItem value="method2" label="Method 2">
 * **On your PC**:

@@ -1,9 +1,384 @@
 {
-    "id":10665,
-    "name":"UMO_login_10665_name",
-    "description":"UMO_login_10665_desc",
-    "name_for_apis":"comback1_001",
-    "opened_at":1518620400,
-    "closed_at":32514071100,
-    "reset_at":1518620400
+  "id": 10665,
+  "name": {
+    "bank": "string_literals",
+    "id": "UMO_login_10665_name"
+  },
+  "description": {
+    "bank": "string_literals",
+    "id": "UMO_login_10665_desc"
+  },
+  "type": "comback1",
+  "opened_at": 1518620400,
+  "closed_at": 32514071100,
+  "inventory_message": {
+    "jp": "おかえりなさいログインボーナスのプレゼントです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        },
+        {
+          "item_id": 30001,
+          "count": 10000
+        },
+        {
+          "item_id": 70001,
+          "count": 80
+        },
+        {
+          "item_id": 70002,
+          "count": 50
+        },
+        {
+          "item_id": 70003,
+          "count": 25
+        },
+        {
+          "item_id": 70004,
+          "count": 25
+        },
+        {
+          "item_id": 70005,
+          "count": 15
+        },
+        {
+          "item_id": 70006,
+          "count": 10
+        },
+        {
+          "item_id": 70007,
+          "count": 25
+        },
+        {
+          "item_id": 70008,
+          "count": 15
+        },
+        {
+          "item_id": 70009,
+          "count": 10
+        },
+        {
+          "item_id": 70010,
+          "count": 25
+        },
+        {
+          "item_id": 70011,
+          "count": 15
+        },
+        {
+          "item_id": 70012,
+          "count": 10
+        },
+        {
+          "item_id": 70013,
+          "count": 25
+        },
+        {
+          "item_id": 70014,
+          "count": 15
+        },
+        {
+          "item_id": 70015,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 20
+        },
+        {
+          "item_id": 30001,
+          "count": 4000
+        },
+        {
+          "item_id": 70001,
+          "count": 50
+        },
+        {
+          "item_id": 70002,
+          "count": 30
+        },
+        {
+          "item_id": 70003,
+          "count": 15
+        },
+        {
+          "item_id": 70004,
+          "count": 15
+        },
+        {
+          "item_id": 70005,
+          "count": 10
+        },
+        {
+          "item_id": 70006,
+          "count": 5
+        },
+        {
+          "item_id": 70007,
+          "count": 15
+        },
+        {
+          "item_id": 70008,
+          "count": 10
+        },
+        {
+          "item_id": 70009,
+          "count": 5
+        },
+        {
+          "item_id": 70010,
+          "count": 15
+        },
+        {
+          "item_id": 70011,
+          "count": 10
+        },
+        {
+          "item_id": 70012,
+          "count": 5
+        },
+        {
+          "item_id": 70013,
+          "count": 15
+        },
+        {
+          "item_id": 70014,
+          "count": 10
+        },
+        {
+          "item_id": 70015,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 30
+        },
+        {
+          "item_id": 30001,
+          "count": 5000
+        },
+        {
+          "item_id": 70001,
+          "count": 60
+        },
+        {
+          "item_id": 70002,
+          "count": 40
+        },
+        {
+          "item_id": 70003,
+          "count": 20
+        },
+        {
+          "item_id": 70004,
+          "count": 20
+        },
+        {
+          "item_id": 70005,
+          "count": 15
+        },
+        {
+          "item_id": 70006,
+          "count": 5
+        },
+        {
+          "item_id": 70007,
+          "count": 20
+        },
+        {
+          "item_id": 70008,
+          "count": 15
+        },
+        {
+          "item_id": 70009,
+          "count": 5
+        },
+        {
+          "item_id": 70010,
+          "count": 20
+        },
+        {
+          "item_id": 70011,
+          "count": 15
+        },
+        {
+          "item_id": 70012,
+          "count": 5
+        },
+        {
+          "item_id": 70013,
+          "count": 20
+        },
+        {
+          "item_id": 70014,
+          "count": 15
+        },
+        {
+          "item_id": 70015,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 40
+        },
+        {
+          "item_id": 30001,
+          "count": 8000
+        },
+        {
+          "item_id": 70001,
+          "count": 70
+        },
+        {
+          "item_id": 70002,
+          "count": 40
+        },
+        {
+          "item_id": 70003,
+          "count": 20
+        },
+        {
+          "item_id": 70004,
+          "count": 20
+        },
+        {
+          "item_id": 70005,
+          "count": 15
+        },
+        {
+          "item_id": 70006,
+          "count": 5
+        },
+        {
+          "item_id": 70007,
+          "count": 20
+        },
+        {
+          "item_id": 70008,
+          "count": 15
+        },
+        {
+          "item_id": 70009,
+          "count": 5
+        },
+        {
+          "item_id": 70010,
+          "count": 20
+        },
+        {
+          "item_id": 70011,
+          "count": 15
+        },
+        {
+          "item_id": 70012,
+          "count": 5
+        },
+        {
+          "item_id": 70013,
+          "count": 20
+        },
+        {
+          "item_id": 70014,
+          "count": 15
+        },
+        {
+          "item_id": 70015,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        },
+        {
+          "item_id": 30001,
+          "count": 10000
+        },
+        {
+          "item_id": 70001,
+          "count": 80
+        },
+        {
+          "item_id": 70002,
+          "count": 50
+        },
+        {
+          "item_id": 70003,
+          "count": 25
+        },
+        {
+          "item_id": 70004,
+          "count": 25
+        },
+        {
+          "item_id": 70005,
+          "count": 15
+        },
+        {
+          "item_id": 70006,
+          "count": 10
+        },
+        {
+          "item_id": 70007,
+          "count": 25
+        },
+        {
+          "item_id": 70008,
+          "count": 15
+        },
+        {
+          "item_id": 70009,
+          "count": 10
+        },
+        {
+          "item_id": 70010,
+          "count": 25
+        },
+        {
+          "item_id": 70011,
+          "count": 15
+        },
+        {
+          "item_id": 70012,
+          "count": 10
+        },
+        {
+          "item_id": 70013,
+          "count": 25
+        },
+        {
+          "item_id": 70014,
+          "count": 15
+        },
+        {
+          "item_id": 70015,
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-05-31T16-08-23_1002220255811268608_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 0
 }

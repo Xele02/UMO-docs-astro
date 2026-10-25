@@ -3413,10 +3413,10 @@
     {"rank":100, "point":      1761628},
     {"rank":500, "point":      740267},
     {"rank":1000, "point":      592560},
-    {"rank":2000, "point":      493900},
-    {"rank":5000, "point":      379000},
     {"rank":5532, "point":354466},
-    {"rank":1, "point":     5936353}
+    {"rank":1, "point":     5936353},
+    {"rank":92, "point":1787211},
+    {"rank":103490, "point":     0}
   ],
   "refs":["2017-11-18T07-35-31_931787940686020609_1.jpg",
     "2017-11-18T09-05-39_931810623603617792_1.jpg"
@@ -3429,5 +3429,6 @@
   "banner":3003,
   "music_image":3003,
   "background":3003,
-  "sources_url":["https://utamacross.miraheze.org/wiki/Decision_Overload"]
+  "sources_url":["https://utamacross.miraheze.org/wiki/Decision_Overload"],
+  "comments":"Songs in this event will cause an interference effect with the stats of players' units resulting with a 20% decrease in Charm and 20% increase in Voice."
 }

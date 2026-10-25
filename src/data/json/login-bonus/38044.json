@@ -1,0 +1,31 @@
+{
+  "id": 38044,
+  "name": {
+    "jp": "Hayate birthday"
+  },
+  "description": {
+    "jp": "Hayate birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1537455600,
+  "closed_at": 1537541999,
+  "inventory_message": {
+    "jp": "__ハヤテのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-09-20T15-02-52_1042791207489814528_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 782,
+  "bg_id": "005"
+}

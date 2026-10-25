@@ -1,6 +1,6 @@
-@import '../../node_modules/primereact/resources/themes/lara-light-cyan/theme.css';
-
-@layer starlight, custom, primereact;
+/*@import '../../node_modules/primereact/resources/themes/lara-light-cyan/theme.css';*/
+@import "@heroui/styles"; 
+@layer starlight, custom, theme, base, components, utilities;
 
 @layer custom {
     :root {
@@ -456,6 +456,10 @@
 
     .inline_item_image2 img {
     height:100px;
+    display:inline;
+    }
+
+    .inline_item_image3 img {
     display:inline;
     }
 

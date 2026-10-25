@@ -14,7 +14,7 @@ return (
         <td>{name}</td>
         {/* <td>{(Astro.slots.has('link') && <Fragment set:html={await Astro.slots.render('link', [Astro.props])} />) || <LanguageLink {...Astro.props} />}</td>
         <td>{(Astro.slots.has('string') && <Fragment set:html={await Astro.slots.render('string', [Astro.props])} />) || <TranslatedString {...Astro.props} />}
-            {params?.length > 0 && (<frag><br />Parameters : <ul>{params_.map(d => <li>&#123;{d.idx}&#125; {d.p}</li>)}</ul></frag>)}
+            {params?.length > 0 && (<frag><br />Parameters : <ul class="markdown-ul">{params_.map(d => <li>&#123;{d.idx}&#125; {d.p}</li>)}</ul></frag>)}
         </td> */}
     </tr>
 )

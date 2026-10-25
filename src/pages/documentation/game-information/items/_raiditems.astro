@@ -1,0 +1,14 @@
+---
+import { PageDataBuilder } from "@components/pagedatabuilder/helpers_server";
+import RaidItemsFilterList, { pageDataRaidItemsFilterListSpec } from "@components/raiditem/RaidItemsFilterList/Component.astro";
+import { PageDataSpecBuilder } from "@components/pagedatabuilder/helpers_client";
+
+
+const pageDataSpec = new PageDataSpecBuilder()
+    .addBuilder(pageDataRaidItemsFilterListSpec)
+const pageData = await new PageDataBuilder().addSpec(pageDataSpec.build()).then(b => b.build());
+const ids = pageData.database.event_raid_item.CDENCMNHNGA.map(c => c.PPFNGGCBJKC);
+
+---
+
+<RaidItemsFilterList ids={ids} pageData={pageData} hydrate={false} />

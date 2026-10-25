@@ -10,6 +10,7 @@ export type DatabaseValueProps<T extends DatabaseEntriesAll> =
     path:PathOf<T>,
     display_type?:string,
     indexes?:(number|string)[],
+    missing_value?:(number|string)
 }
 
 type PageDataDatabaseValue<T extends DatabaseEntriesAll> = PageDataDatabaseDeepPick<T, PathOf<T>>

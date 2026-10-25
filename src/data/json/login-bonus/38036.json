@@ -1,0 +1,78 @@
+{
+  "id": 38036,
+  "name": {
+    "jp": "Macross7 Lucky Seven"
+  },
+  "description": {
+    "jp": "Macross7 Lucky Seven"
+  },
+  "type": "campaign",
+  "opened_at": 1530284400,
+  "closed_at": 1531493999,
+  "inventory_message": {
+    "jp": "LuckySEVENログインボーナスのプレゼントです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 200012,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 200013,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 100
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-06-29T15-01-12_1012712594946211840_1.jpg"
+  ],
+  "status": 2,
+  "bg_id": "64"
+}

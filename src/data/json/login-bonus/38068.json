@@ -1,0 +1,73 @@
+{
+  "id": 38068,
+  "name": {
+    "jp": "Uta Rate"
+  },
+  "description": {
+    "jp": "Uta Rate"
+  },
+  "type": "campaign",
+  "opened_at": 1550674800,
+  "closed_at": 1551625199,
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 150001,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "refs": ["2019-02-20T15-02-03_1098236346584322053_1.jpg"],
+  "status": 2,
+  "bg_id": "79"
+}

@@ -7,7 +7,7 @@ import type { EventDatabases, EventRankingRewardsProps } from './helpers_client'
 
 export interface Props<T extends EventDatabases = "event_battles"> extends EventRankingRewardsProps<T> {}
 
-const { database, data, pageData, eventIdx, display_type } = Astro.props;
+const { database, data, pageData, eventIdx, display_type, data_name } = Astro.props;
 
 const rewardItems = [...new Set(data?.flatMap((c) => (c.rewards.map(d => d.item_id))))].sort();
 const rewardList = data?.map((c, idx, self) => {
@@ -25,14 +25,14 @@ const rewardList = data?.map((c, idx, self) => {
 (
 <table>
     <tr><th>Rank</th>{rewardItems.map(c => (<th><div style={{width:"40px"}}>{c}<ItemLink type={ItemLinkType.Image} pageData={pageData} id={c} /></div></th>))}</tr>
-    {rewardList.map(c => <tr><th scope="col"><DatabaseValue database_name={database} path="[].rewards[].ranking_threshold" indexes={[eventIdx, c.idx]} pageData={pageData} /></th>{c.reward.map((d) => d != -1 ? <td><DatabaseValue database_name={database} path="[].rewards[].rewards[].number" indexes={[eventIdx, c.idx, d]} pageData={pageData} /></td> : <td></td>)}</tr>)}
+    {rewardList.map(c => <tr><th scope="col"><DatabaseValue database_name={database} path={`[].${data_name}[].ranking_threshold`} indexes={[eventIdx, c.idx]} pageData={pageData} /></th>{c.reward.map((d) => d != -1 ? <td><DatabaseValue database_name={database} path={`[].${data_name}[].rewards[].number`} indexes={[eventIdx, c.idx, d]} pageData={pageData} /></td> : <td></td>)}</tr>)}
 </table>
 )
 :
 (
 <table>
-    <tr>{rewardList.map((c, idx) => (idx < rewardList.length - 1) ? <th scope="col"><DatabaseValue database_name={database} path="[].rewards[].ranking_threshold" indexes={[eventIdx, c.idx]} pageData={pageData} />{c.start != c.end ? " - "+c.end : ""}</th> : "")}</tr>
-    <tr>{rewardList.map((c, idx) => (idx < rewardList.length - 1) ? <td>{c.rewards.map((d, idx) => <div class="inline_item_image"><DatabaseValue database_name={database} path="[].rewards[].rewards[].item_id" indexes={[eventIdx, c.idx, idx]} pageData={pageData} /><ItemLink type={ItemLinkType.Image} pageData={pageData} id={d.item_id} />x<DatabaseValue database_name={database} path="[].rewards[].rewards[].number" indexes={[eventIdx, c.idx, idx]} pageData={pageData} />{(idx < (c.rewards.length)-1)?", ":""}</div>)}</td> : "")}</tr>
+    <tr>{rewardList.map((c, idx) => (idx < rewardList.length - 1) ? <th scope="col"><DatabaseValue database_name={database} path={`[].${data_name}[].ranking_threshold`} indexes={[eventIdx, c.idx]} pageData={pageData} />{c.start != c.end ? " - "+c.end : ""}</th> : "")}</tr>
+    <tr>{rewardList.map((c, idx) => (idx < rewardList.length - 1) ? <td>{c.rewards.map((d, idx) => <div class="inline_item_image"><DatabaseValue database_name={database} path={`[].${data_name}[].rewards[].item_id`} indexes={[eventIdx, c.idx, idx]} pageData={pageData} /><br /><ItemLink type={ItemLinkType.Image} pageData={pageData} id={d.item_id} /><br />x<DatabaseValue database_name={database} path={`[].${data_name}[].rewards[].number`} indexes={[eventIdx, c.idx, idx]} pageData={pageData} />{(idx < (c.rewards.length)-1)?", ":""}</div>)}</td> : "")}</tr>
 </table>
 )
 }

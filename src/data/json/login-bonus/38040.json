@@ -1,0 +1,31 @@
+{
+  "id": 38040,
+  "name": {
+    "jp": "Basara birthday"
+  },
+  "description": {
+    "jp": "Basara birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1534258800,
+  "closed_at": 1534345199,
+  "inventory_message": {
+    "jp": "バサラのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-08-14T15-08-55_1029384378244194304_1.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 779,
+  "bg_id": "723"
+}

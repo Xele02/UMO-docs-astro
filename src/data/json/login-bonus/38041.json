@@ -1,0 +1,31 @@
+{
+  "id": 38041,
+  "name": {
+    "jp": "Mikumo birthday"
+  },
+  "description": {
+    "jp": "Mikumo birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1534431600,
+  "closed_at": 1534517999,
+  "inventory_message": {
+    "jp": "__美雲のバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": [
+    "2018-08-17T03-24-22_1030294236212617216_4.jpg"
+  ],
+  "status": 2,
+  "home_banner_image": 780,
+  "bg_id": "724"
+}

@@ -2651,5 +2651,17 @@
     "event_prologue_achv_key": "event_prologue_achv_m1_d1_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m1_d1_20",
     "total_reward_feature_option": "vc,scene_3,scene_4"
-  }
+  },
+  "status":2,
+  "refs":[
+  ],
+  "media_banner":2014,
+  "media_title":2014,
+  "home_pickup_image":2014,
+  "home_banner_image":2014,
+  "banner":2014,
+  "music_image":2014,
+  "background":2014,
+  "sources_url":["https://utamacross.miraheze.org/wiki/New_Song_Live_~The_Second_Shot~"],
+  "comments":"Selecting level 3 missions may result with ongoing life draining effects on the player during the duration of the entire song."
 }

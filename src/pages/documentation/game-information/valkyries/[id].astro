@@ -77,7 +77,7 @@ const textsData = [
 
 <h2>Basic Infos</h2>
 
-<ul>
+<ul class="markdown-ul">
   <li>Id : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].GPPEFLKGGGJ"} indexes={[valkIdx]} /></li>
   <li>Serie : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].AIHCEGFANAM"} indexes={[valkIdx]} /></li>
   <li>Pilot : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].PFGJJLGLPAC"} indexes={[valkIdx]} /></li>
@@ -88,7 +88,7 @@ const textsData = [
 
 <h2>Battle Infos</h2>
 
-<ul>
+<ul class="markdown-ul">
   <li>Attack : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].KINFGHHNFCF"} indexes={[valkIdx]} /></li>
   <li>Hit : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].NONBCCLGBAO"} indexes={[valkIdx]} /></li>
   <li>Skill : <DatabaseValue pageData={pageData} database_name="valkyrie" path={"CDENCMNHNGA[].BMIJDLBGFNP"} indexes={[valkIdx]} /></li>
@@ -110,6 +110,9 @@ const textsData = [
   </TabItem>
   <TabItem label="Portrait">
     <ValkyrieImage type={ValkyrieImageType.Portrait} id={valkId} />
+  </TabItem>
+  <TabItem label="Deco item">
+    <ValkyrieImage type={ValkyrieImageType.Deco} id={valkId} />
   </TabItem>
 </Tabs>
 

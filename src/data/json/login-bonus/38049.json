@@ -1,0 +1,29 @@
+{
+  "id": 38049,
+  "name": {
+    "jp": "Freyja birthday"
+  },
+  "description": {
+    "jp": "Freyja birthday"
+  },
+  "type": "campaign",
+  "opened_at": 1541170800,
+  "closed_at": 1541257199,
+  "inventory_message": {
+    "jp": "__フレイアのバースデーログインボーナスです。"
+  },
+  "prizes": [
+    {
+      "items": [
+        {
+          "item_id": 10000,
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "refs": ["2018-11-02T15-05-09_1058374460162494465_1.jpg"],
+  "status": 2,
+  "home_banner_image": 784,
+  "bg_id": "09"
+}

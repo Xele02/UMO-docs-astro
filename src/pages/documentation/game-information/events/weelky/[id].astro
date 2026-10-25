@@ -49,6 +49,14 @@ else if(eventId < 6)
 {
   imgs.push(...["5064","5065","5066","5060","5061","5062","5063"]);
 }
+else if(eventId < 7)
+{
+  imgs.push(...["5070","5071","","","","",""]);
+}
+else if(eventId < 97)
+{
+  imgs.push(...["5064","5065","5066","5060","5061","5062","5063"]);
+}
 else
 {
   imgs.push(...["5001","5002","5003","5004","5005","5006","5007"])//5007??
@@ -66,7 +74,7 @@ if(eventId == 6)
 
 <h2>Basic Infos</h2>
 
-<ul>
+<ul class="markdown-ul">
     <li>Id : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].JCADAMLIOKK"} indexes={[eventId-1]} pageData={pageData} /></li>
     <li>Start : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].KINJOEIAHFK"} indexes={[eventId-1]} pageData={pageData} display_type="date" /></li>
     <li>End : <DatabaseValue database_name="event_weekday" path={"MPCJGPEBCCD[].PCCFAKEOBIC"} indexes={[eventId-1]} pageData={pageData} display_type="date" /></li>
@@ -90,7 +98,7 @@ if(eventId == 6)
 
 <h2>Images</h2>
 <Tabs>
-{days.map((c, idx) => (imgs[idx] != "" ? <TabItem label={"Banner "+c}><img src={"/data/images/home_banners/events/"+imgs[idx]+".jpg"} /></TabItem>:""))}
+{days.map((c, idx) => (imgs[idx] != "" ? <TabItem label={"Banner "+c}><img src={"/data/images/home_banners/events/"+imgs[idx]+(parseInt(imgs[idx]) <= 5007 ? ".png" : ".jpg")} /></TabItem>:""))}
 </Tabs>
 
 

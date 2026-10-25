@@ -1,0 +1,36 @@
+[
+    {
+        "id":800270,
+        "productType":-1,
+        "buy_limit":0,
+        "opened_at":0,
+        "item_set_name_for_api":[ "stepup_lot_8_0027" ],
+        "name":"---",
+        "original_name":"---",
+        "closed_at":0,
+        "label":8002701,
+        "price_by_currency":{ "1001": -1 },
+        "description":
+        {
+            "bg_id":"",
+            "group_id":80027,
+            "name":"",
+            "feature":[1537, 1633],
+            "original_name":"",
+            "open_time":0,
+            "sale_button_visible":0,
+            "ver":2,
+            "view_order":0,
+            "pickup":""
+        },
+        "status":2,
+        "home_banner_image":80027,
+        "home_pickup_image":80027,
+        "pickup_image":80027,
+        "product_image":80027,
+        "title_image":80027,
+        "step_image":27,
+        "refs":["https://www.tiktok.com/@sumire.04_12/video/6726177479712607490"],
+        "comments":""
+    }
+]

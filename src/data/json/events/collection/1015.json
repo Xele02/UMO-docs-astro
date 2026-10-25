@@ -2219,5 +2219,545 @@
     "event_prologue_achv_key": "event_prologue_achv_m0_d4_19",
     "event_epilogue_achv_key": "event_epilogue_achv_m0_d4_20",
     "total_reward_feature_option": "vc,scene_4,scene_5"
-  }
+  },
+  "rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":10
+        },
+        {
+          "item_id":90324,
+          "number":1
+        },
+        {
+          "item_id":41179,
+          "number":10
+        },
+        {
+          "item_id":41177,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":20
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41179,
+          "number":7
+        },
+        {
+          "item_id":41177,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":501,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":30
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41179,
+          "number":6
+        },
+        {
+          "item_id":41177,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":25
+        },
+        {
+          "item_id":130005,
+          "number":15
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41179,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":25
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41179,
+          "number":4
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":5
+        },
+        {
+          "item_id":41179,
+          "number":3
+        }
+      ]
+    },
+    {
+      "ranking_threshold":10001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":130006,
+          "number":1
+        },
+        {
+          "item_id":41179,
+          "number":2
+        }
+      ]
+    },
+    {
+      "ranking_threshold":25001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":20
+        },
+        {
+          "item_id":130005,
+          "number":10
+        },
+        {
+          "item_id":41179,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":50001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":10
+        },
+        {
+          "item_id":130005,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":100001,
+      "rewards":[
+        {
+          "item_id":130004,
+          "number":5
+        }
+      ]
+    },
+    {
+      "ranking_threshold":500001,
+      "rewards":[]
+    }
+  ],
+  "song_rewards":[
+    {
+      "ranking_threshold":1,
+      "rewards":[
+        {
+          "item_id":90326,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":2,
+      "rewards":[
+        {
+          "item_id":90327,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":11,
+      "rewards":[
+        {
+          "item_id":90328,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":101,
+      "rewards":[
+        {
+          "item_id":90329,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":1001,
+      "rewards":[
+        {
+          "item_id":90330,
+          "number":1
+        }
+      ]
+    },
+    {
+      "ranking_threshold":5001,
+      "rewards":[]
+    }
+  ],
+  "players_results":[
+    {"rank":446, "point":768687},
+    {"rank":966, "point":659539},
+    {"rank":1206, "point":553375},
+    {"rank":1446, "point":442736},
+    {"rank":1120, "point":613271},
+    {"rank":368, "point":778989},
+    {"rank":932, "point":661888},
+    {"rank":93, "point":1669392},
+    {"rank":1040, "point":644330},
+    {"rank":243, "point":827487},
+    {"rank":689, "point":682881},
+    {"rank":113, "point":1519949},
+    {"rank":617, "point":700502},
+    {"rank":1293, "point":499408},
+    {"rank":1596, "point":401268},
+    {"rank":180, "point":880812},
+    {"rank":937, "point":661608},
+    {"rank":200, "point":857871},
+    {"rank":43, "point":1850045},
+    {"rank":4193, "point":180651},
+    {"rank":287, "point":800644},
+    {"rank":60, "point":1746997},
+    {"rank":804, "point":669877},
+    {"rank":6780, "point":125264},
+    {"rank":1289, "point":503848},
+    {"rank":575, "point":712792},
+    {"rank":94304, "point":131},
+    {"rank":111, "point":1571013},
+    {"rank":718, "point":678718},
+    {"rank":1969, "point":346748},
+    {"rank":8, "point":2765570},
+    {"rank":107, "point":1635254},
+    {"rank":2933, "point":241170},
+    {"rank":2206, "point":310795},
+    {"rank":680, "point":683986},
+    {"rank":1699, "point":378632},
+    {"rank":47382, "point":15908},
+    {"rank":61, "point":1745320},
+    {"rank":1617, "point":396474},
+    {"rank":1850, "point":357130},
+    {"rank":20566, "point":57145},
+    {"rank":1263, "point":518140},
+    {"rank":4083, "point":184132},
+    {"rank":4429, "point":174148},
+    {"rank":145, "point":964875},
+    {"rank":109, "point":1604511},
+    {"rank":14602, "point":73720},
+    {"rank":17, "point":2263530},
+    {"rank":930, "point":661998},
+    {"rank":646, "point":690969},
+    {"rank":307, "point":793316},
+    {"rank":309, "point":792243},
+    {"rank":70, "point":1717210},
+    {"rank":263, "point":811021},
+    {"rank":380, "point":777636},
+    {"rank":2517, "point":281536},
+    {"rank":926, "point":662152}, 
+    {"rank":377, "point":777787},
+    {"rank":21808, "point":54272},
+    {"rank":123, "point":1225237},
+    {"rank":415, "point":772068},
+    {"rank":433, "point":770333},
+    {"rank":1310, "point":492920},
+    {"rank":1142, "point":600044},
+    {"rank":2550, "point":277884},
+    {"rank":2155, "point":318298},
+    {"rank":18596, "point":63187},
+    {"rank":156, "point":928976},
+    {"rank":7802, "point":113495},
+    {"rank":2480, "point":285228},
+    {"rank":777, "point":672198},
+    {"rank":273, "point":807058},
+    {"rank":3946, "point":189572},
+    {"rank":7665, "point":114681},
+    {"rank":2314, "point":302369},
+    {"rank":1600, "point":399277},
+    {"rank":407, "point":773535},
+    {"rank":1220, "point":544720},
+    {"rank":341, "point":784753},
+    {"rank":24683, "point":49365},
+    {"rank":209, "point":850518},
+    {"rank":4114, "point":183265},
+    {"rank":11762, "point":85252},
+    {"rank":712, "point":679305},
+    {"rank":473, "point":764699},
+
+    {"rank":1, "point":    4567890},
+    {"rank":2, "point":    3033310},
+    {"rank":3, "point":    3001123},
+    {"rank":4, "point":    2953710},
+    {"rank":5, "point":    2924918},
+    {"rank":6, "point":    2806846},
+    {"rank":7, "point":2766192},
+
+    {"rank":9, "point":    2700040},
+    {"rank":10, "point":    2700040},
+    {"rank":11, "point":    2636373},
+    {"rank":12, "point":    2636363},
+    {"rank":13, "point":    2589290},
+    {"rank":14, "point":    2384459},
+    {"rank":15, "point":2329416},
+    {"rank":16, "point":    2300964},
+
+    {"rank":18, "point":    2249125},
+    {"rank":19, "point":    2141411},
+    {"rank":20, "point":    2138688},
+    {"rank":21, "point":    2112664},
+    {"rank":22, "point":    2106164},
+    {"rank":23, "point":    2091909},
+    {"rank":24, "point":    2040200},
+    {"rank":25, "point":    2040200},
+    {"rank":26, "point":    2023845},
+    {"rank":27, "point":    2023357},
+    {"rank":28, "point":    2000380},
+    {"rank":29, "point":2000179},
+
+    {"rank":32, "point":2000000},
+    {"rank":33, "point":    2000000},
+    {"rank":34, "point":    1993928},
+    {"rank":35, "point":    1950000},
+    {"rank":36, "point":    1947890},
+    {"rank":37, "point":    1914795},
+    {"rank":38, "point":    1912888},
+    {"rank":39, "point":    1903161},
+    {"rank":40, "point":    1900000},
+    {"rank":41, "point":    1874268},
+    {"rank":42, "point":    1858824},
+
+    {"rank":44, "point":    1837174},
+    {"rank":45, "point":    1814733},
+    {"rank":46, "point":    1809585},
+    {"rank":47, "point":    1800060},
+    {"rank":48, "point":    1799465},
+    {"rank":49, "point":    1795949},
+    {"rank":50, "point":    1788744},
+    {"rank":51, "point":    1777797},
+    {"rank":52, "point":    1773336},
+    {"rank":53, "point":    1765880},
+    {"rank":54, "point":    1763036},
+    {"rank":55, "point":    1759231},
+    {"rank":56, "point":    1758299},
+    {"rank":57, "point":    1755939},
+    {"rank":58, "point":    1750144},
+    {"rank":59, "point":    1750077},
+
+    {"rank":62, "point":    1741835},
+    {"rank":63, "point":    1741253},
+    {"rank":64, "point":    1737079},
+    {"rank":65, "point":    1734959},
+    {"rank":66, "point":    1733286},
+    {"rank":67, "point":1728461},
+    {"rank":68, "point":    1721793},
+    {"rank":69, "point":    1720180},
+    
+    {"rank":71, "point":    1713312},
+    {"rank":72, "point":    1710112},
+    {"rank":73, "point":    1704641},
+    {"rank":74, "point":    1704494},
+    {"rank":75, "point":    1703508},
+    {"rank":76, "point":    1701351},
+    {"rank":77, "point":    1701150},
+    {"rank":78, "point":    1700080},
+    {"rank":79, "point":    1695022},
+    {"rank":80, "point":    1693935},
+    {"rank":81, "point":    1691232},
+    {"rank":82, "point":    1688333},
+    {"rank":83, "point":1687240},
+    {"rank":84, "point":1683885},
+    {"rank":85, "point":    1682242},
+    {"rank":86, "point":    1679872},
+    {"rank":87, "point":    1678369},
+    {"rank":88, "point":    1677397},
+    {"rank":89, "point":    1675420},
+    {"rank":90, "point":    1673918},
+    {"rank":91, "point":    1672258},
+    {"rank":92, "point":    1670316},
+
+    {"rank":94, "point":    1667286},
+    {"rank":95, "point":    1666230},
+    {"rank":96, "point":    1664880},
+    {"rank":97, "point":    1663468},
+    {"rank":98, "point":    1663378},
+    {"rank":99, "point":    1661640},
+    {"rank":100, "point":    1661419},
+
+    {"rank":108, "point":   1629784},
+    {"rank":110, "point":   1578252},
+
+    {"rank":500, "point":    758797},
+    {"rank":1000, "point":    654718},
+    {"rank":2516, "point":    281536},
+    {"rank":2517, "point":    281536},
+    {"rank":2518, "point":    281451},
+    {"rank":30, "point":2000010},
+    {"rank":31, "point":    2000005},
+
+    {"rank":94743, "point":    0}
+  ],
+  "players_song_results":[
+    {"rank":3996, "point":2035395},
+    {"rank":42, "point":3314588},
+    {"rank":405, "point":2728232},
+    {"rank":530, "point":2665861},
+    {"rank":154, "point":2998280},
+    {"rank":2165, "point":2222270},
+    {"rank":1937, "point":2259965},
+    {"rank":587, "point":2641640},
+    {"rank":172, "point":2962003},
+    {"rank":61, "point":3219370},
+    {"rank":974, "point":2493019},
+    {"rank":770, "point":2564331},
+    {"rank":4681, "point":1987423},
+    {"rank":3725, "point":2057830},
+    {"rank":342, "point":2766015},
+    {"rank":1275, "point":2398810},
+    {"rank":3110, "point":2108138},
+    {"rank":160, "point":2985209},
+    {"rank":1838, "point":2278617},
+    {"rank":63, "point":3210950},
+    {"rank":2, "point":4528619},
+    {"rank":3542, "point":2070827},
+    {"rank":57, "point":3230134},
+    {"rank":101, "point":3114737},
+    {"rank":695, "point":2594947},
+    {"rank":35, "point":3358682},
+    {"rank":1370, "point":2373511},
+    {"rank":1465, "point":2353395},
+    {"rank":82, "point":3158728},
+    {"rank":2719, "point":2153110},
+    {"rank":1399, "point":2367008},
+    {"rank":17, "point":3535020},
+    {"rank":2302, "point":2202889},
+    {"rank":2789, "point":2144231},
+    {"rank":3788, "point":2052225},
+    {"rank":4055, "point":2031214},
+    {"rank":22, "point":3465080},
+    {"rank":89, "point":3143127},
+    {"rank":92, "point":3136165},
+    {"rank":1654, "point":2311400},
+    {"rank":2123, "point":2228219},
+    {"rank":1089, "point":2455475},
+    {"rank":1476, "point":2350234},
+    {"rank":37, "point":3345249},
+    {"rank":1032, "point":2474300},
+    {"rank":1843, "point":2278214},
+    {"rank":1215, "point":2415846},
+    {"rank":3122, "point":2106913},
+    {"rank":2196, "point":2217409},
+    {"rank":286, "point":2815999},
+    {"rank":415, "point":2725466},
+    {"rank":3556, "point":2069934},
+    {"rank":4652, "point":1989264},
+    {"rank":488, "point":2687692},
+    {"rank":4271, "point":2016303},
+    {"rank":1581, "point":2328190},
+    {"rank":765, "point":2566434},
+    {"rank":395, "point":2734068},
+    {"rank":2589, "point":2166609},
+
+    {"rank":1, "point": 4983097},
+    {"rank":100, "point": 3117718},
+    {"rank":500, "point": 2680885},
+    {"rank":1000, "point": 2484601},
+    {"rank":5523, "point":    1932952},
+    {"rank":5524, "point":    1932951},
+    {"rank":10015, "point":   1728169},
+    {"rank":10016, "point":   1728159}
+  ],
+  "status":2,
+  "media_banner":1015,
+  "banner":1015,
+  "home_pickup_image":1015,
+  "home_banner_image":1015,
+  "music_image":1015,
+  "media_title":1015,
+  "background":1015,
+  "refs":["2018-08-31T13-10-30_1035515172213862401_2.jpg"
+  ],
+  "sources_url":["https://utamacross.miraheze.org/wiki/New_Song_Live_~The_First_Shot~"],
+  "comments":"Players are now able to see the number of plates and gems earned from milestone rewards without having to scroll up and down the milestone rewards prize list."
 }

@@ -1,0 +1,47 @@
+[
+    {
+        "id":310350,
+        "productType":2,
+        "buy_limit":1,
+        "closed_at":-1,
+        "item_set_name_for_api":
+        [
+            "normal_lot_3_1035_0_assured"
+        ],
+        "label":-1,
+        "name":"---",
+        "original_name":"---",
+        "opened_at":-1,
+        "price_by_currency":{ "1001": 50 },
+        "description":
+        {
+            "bg_id":"gc=31035",
+            "day_count":0,
+            "disable_carousel":0,
+            "free_badge_mess":"---",
+            "free_multi":"---",
+            "free_only":0,
+            "free_texture_id":0,
+            "group_id":31900,
+            "label":"popup_gacha_pass_rate_warning",
+            "name":"---",
+            "original_name":"---",
+            "feature":[1009, 805, 913, 565],
+            "one_day":1,
+            "open_time":-1,
+            "sale_button_visible":0,
+            "show_popup":0,
+            "templ":"gacha_season_detail_31041",
+            "ver":2,
+            "view_order":-1
+        },
+        "refs":["2019-03-27T14-14-37_1110907983767044098_1.jpg", "2019-03-26T15-04-10_1110558065055559685_2.jpg", "2019-03-26T15-14-37_1110560696020824064_1.jpg"],
+        "status":2,
+        "home_banner_image":31035,
+        "home_pickup_image":31035,
+        "pickup_image":31035,
+        "product_image":31035,
+        "title_image":31035,
+        "comments":"Not sure it's this id"
+    }
+]
